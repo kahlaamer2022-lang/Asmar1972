@@ -211,11 +211,12 @@
       height: 220px;
       border-radius: 10px;
       overflow: hidden;
-      background: var(--purple-light);
-      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, var(--purple-dark), var(--green-dark));
+      border: 1px solid var(--yellow-main);
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
     }
 
     .cover-frame img {
@@ -223,6 +224,43 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .cover-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      text-align: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 55%, var(--green-dark) 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cover-frame.fallback-active img {
+      display: none;
+    }
+
+    .cover-frame.fallback-active .cover-fallback {
+      display: flex;
+    }
+
+    .cover-badge {
+      background: var(--yellow-main);
+      color: var(--purple-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .cover-fallback-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--yellow-light);
     }
 
     .book-title {
@@ -689,8 +727,17 @@
 
         card.innerHTML = `
           <div>
-            <div class="cover-frame">
-              <img src="${book.coverSrc}" alt="${book.title}" loading="lazy" />
+            <div class="cover-frame" id="frame-${book.id}">
+              <img
+                src="${book.coverSrc}"
+                alt="${book.title}"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('fallback-active')"
+              />
+              <div class="cover-fallback">
+                <span class="cover-badge">Asmar 1972 • إصدار #${idx + 1}</span>
+                <div class="cover-fallback-title">${book.title}</div>
+              </div>
             </div>
             <h3 class="book-title">${idx + 1}. ${book.title}</h3>
             <span class="book-price">${book.pricePi} Pi (${book.priceUsdLabel})</span>
