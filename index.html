@@ -510,7 +510,7 @@
 
     function isInsidePiBrowser() {
       const ua = navigator.userAgent || "";
-      return Boolean(window.Pi) || /PiBrowser/i.test(ua);
+     return /PiBrowser/i.test(ua);
     }
 
     function renderSessionStatus() {
