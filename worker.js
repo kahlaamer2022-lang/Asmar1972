@@ -9,41 +9,75 @@ export default {
       });
     }
 
-    if (request.method === "GET" && url.pathname === "/") {
-      return jsonResponse(
-        {
-          ok: true,
-          service: "Asmar 1972 Pi Ecosystem Worker",
-          endpoints: ["/api/pi/approve", "/api/pi/complete"]
-        },
-        200,
-        request
-      );
-    }
-
-    if (request.method !== "POST") {
-      return jsonResponse({ error: "Method not allowed" }, 405, request);
-    }
-
-    try {
-      const body = await request.json();
-
-      if (url.pathname === "/api/pi/approve") {
-        return await handleApprove(body, env, request);
+    // مسارات API الخاصة بـ Pi (POST فقط)
+    if (url.pathname === "/api/pi/approve" || url.pathname === "/api/pi/complete") {
+      if (request.method !== "POST") {
+        return jsonResponse({ error: "Method not allowed" }, 405, request);
       }
 
-      if (url.pathname === "/api/pi/complete") {
-        return await handleComplete(body, env, request);
+      try {
+        const body = await request.json();
+
+        if (url.pathname === "/api/pi/approve") {
+          return await handleApprove(body, env, request);
+        }
+
+        if (url.pathname === "/api/pi/complete") {
+          return await handleComplete(body, env, request);
+        }
+      } catch (err) {
+        return jsonResponse(
+          { error: "Invalid JSON body", details: err.message },
+          400,
+          request
+        );
+      }
+    }
+
+    // تمرير طلبات GET و HEAD الخاصة بالصور والملفات الثابتة إلى Assets
+    if (request.method === "GET" || request.method === "HEAD") {
+      if (url.pathname === "/" && !env.ASSETS) {
+        return jsonResponse(
+          {
+            ok: true,
+            service: "Asmar 1972 Pi Ecosystem Worker",
+            endpoints: ["/api/pi/approve", "/api/pi/complete"]
+          },
+          200,
+          request
+        );
+      }
+
+      if (env.ASSETS) {
+        const assetRequest = new Request(url.toString(), {
+          method: "GET",
+          headers: request.headers
+        });
+        const assetResponse = await env.ASSETS.fetch(assetRequest);
+
+        if (url.pathname === "/favicon.ico" && assetResponse.status === 404) {
+          return new Response(null, { status: 204 });
+        }
+
+        return assetResponse;
+      }
+
+      if (url.pathname === "/") {
+        return jsonResponse(
+          {
+            ok: true,
+            service: "Asmar 1972 Pi Ecosystem Worker",
+            endpoints: ["/api/pi/approve", "/api/pi/complete"]
+          },
+          200,
+          request
+        );
       }
 
       return jsonResponse({ error: "Not found" }, 404, request);
-    } catch (err) {
-      return jsonResponse(
-        { error: "Invalid JSON body", details: err.message },
-        400,
-        request
-      );
     }
+
+    return jsonResponse({ error: "Method not allowed" }, 405, request);
   }
 };
 
