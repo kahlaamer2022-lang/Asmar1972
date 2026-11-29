@@ -627,13 +627,12 @@
         alert("تعذر إتمام تسجيل الدخول عبر Pi: " + (err && err.message ? err.message : ""));
       }
     }
-
-    async function requestBookOrder(bookId) {
+async function requestBookOrder(bookId) {
       const book = BOOKS_CATALOG.find((item) => item.id === bookId);
       if (!book) return;
 
-     window.open("[https://minepi.com/pi-browser/](https://minepi.com/pi-browser/)", "_blank", "noopener,noreferrer");
-        openPiBrowserModal();
+      if (!isInsidePiBrowser() || !window.Pi) {
+        window.open("https://minepi.com/pi-browser/", "_blank", "noopener,noreferrer");
         return;
       }
 
@@ -651,8 +650,7 @@
           },
           {
             onReadyForServerApproval: function (paymentId) {
-              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
-                method: "POST",
+              return fetch(PI_BACKEND_URL + "/api/pi/approve", {               method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
               });
