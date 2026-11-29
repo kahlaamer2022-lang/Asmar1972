@@ -632,7 +632,7 @@
       const book = BOOKS_CATALOG.find((item) => item.id === bookId);
       if (!book) return;
 
-      if (!isInsidePiBrowser() || !window.Pi) {
+     window.open("[https://minepi.com/pi-browser/](https://minepi.com/pi-browser/)", "_blank", "noopener,noreferrer");
         openPiBrowserModal();
         return;
       }
