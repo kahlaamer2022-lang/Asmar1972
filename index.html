@@ -70,7 +70,18 @@
     }
 
     .banner-link {
-#completionSuccessBox {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: var(--gold-main);
+      color: var(--purple-dark);
+      font-weight: 800;
+      text-decoration: none;
+      border: 1.5px solid var(--purple-dark);
+    }
+
+    #completionSuccessBox {
       display: none;
       max-width: 640px;
       margin: 0 auto 18px;
@@ -110,16 +121,6 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
-    }
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      background: var(--gold-main);
-      color: var(--purple-dark);
-      font-weight: 800;
-      text-decoration: none;
-      border: 1.5px solid var(--purple-dark);
     }
 
     .top-ecosystem-bar {
@@ -428,6 +429,43 @@
       font-size: 0.88rem;
       cursor: pointer;
     }
+
+    .store-footer {
+      max-width: 960px;
+      margin: 28px auto 0;
+      background: var(--white);
+      border: 2px solid var(--purple-main);
+      border-top: 5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(59, 7, 100, 0.08);
+    }
+
+    .footer-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font-size: 0.86rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    .footer-copyright {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -439,7 +477,8 @@
         تحميل ملف PDF الآن
       </a>
     </div>
-<div id="completionSuccessBox" role="status">
+
+    <div id="completionSuccessBox" role="status">
       <div class="success-box-title">تمت العملية بنجاح</div>
       <div id="completionSuccessDetails" class="success-box-text">
         تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.
@@ -448,6 +487,7 @@
         إغلاق الإشعار
       </button>
     </div>
+
     <header class="top-ecosystem-bar">
       <div>متجر رقمي متكامل</div>
       <div class="ecosystem-pill">Ecosystem</div>
@@ -481,6 +521,19 @@
     </section>
 
     <main id="booksGrid" class="books-grid"></main>
+
+    <footer class="store-footer">
+      <div class="footer-title">سياسة الخصوصية وحقوق النشر</div>
+      <div class="footer-text">
+        <strong>سياسة الخصوصية:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية. تُستخدم بيانات الجلسة المحلية فقط لتسهيل تجربة التصفح ويمكن مسحها في أي وقت عبر زر «مسح الجلسة».
+      </div>
+      <div class="footer-text">
+        <strong>حقوق النشر:</strong> جميع القصص والكتب الإلكترونية والتصاميم الرقمية المعروضة محمية لصالح المؤلف والناشر <strong>سليم كحلة (KAHLA SALIM)</strong>، ويُمنع إعادة نشر أو توزيع الملفات بعد تحميلها دون إذن خطي مسبق.
+      </div>
+      <div class="footer-copyright">
+        © Asmar 1972 — جميع الحقوق محفوظة لسليم كحلة (KAHLA SALIM)
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -583,6 +636,7 @@
     ];
 
     let currentSession = null;
+    let lastOrderedBook = null;
 
     if (window.Pi) {
       Pi.init({ version: "2.0", sandbox: false });
@@ -618,13 +672,43 @@
       renderSessionStatus();
     }
 
+    function closeCompletionBox() {
+      const box = document.getElementById("completionSuccessBox");
+      if (box) {
+        box.classList.remove("active");
+        box.style.display = "none";
+      }
+    }
+
+    function showCompletionSuccessBox(book) {
+      const box = document.getElementById("completionSuccessBox");
+      const detailsEl = document.getElementById("completionSuccessDetails");
+      if (!box || !detailsEl) return;
+      if (book && book.title) {
+        detailsEl.textContent =
+          "تمت عملية الدفع وتحميل إصدار «" +
+          book.title +
+          "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+      } else {
+        detailsEl.textContent =
+          "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+      }
+      box.style.display = "block";
+      box.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function clearStoreSession() {
       currentSession = null;
+      lastOrderedBook = null;
       try {
         localStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (_) {}
-      hideDownloadBannerAfterClick();
-closeCompletionBox();
+      const banner = document.getElementById("topDownloadBanner");
+      if (banner) {
+        banner.classList.remove("active");
+      }
+      closeCompletionBox();
       renderSessionStatus("تم مسح بيانات الجلسة بنجاح.");
     }
 
@@ -646,8 +730,6 @@ closeCompletionBox();
       }
     }
 
-   let lastOrderedBook = null;
-
     function showPostPaymentDownloadBanner(book) {
       lastOrderedBook = book;
       closeCompletionBox();
@@ -666,28 +748,6 @@ closeCompletionBox();
       showCompletionSuccessBox(lastOrderedBook);
     }
 
-    function showCompletionSuccessBox(book) {
-      const box = document.getElementById("completionSuccessBox");
-      const detailsEl = document.getElementById("completionSuccessDetails");
-      if (book && book.title) {
-        detailsEl.textContent =
-          "تمت عملية الدفع وتحميل إصدار «" +
-          book.title +
-          "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
-      } else {
-        detailsEl.textContent =
-          "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
-      }
-      box.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function closeCompletionBox() {
-      const box = document.getElementById("completionSuccessBox");
-      if (box) {
-        box.classList.remove("active");
-      }
-    }
     function toggleBookDetails(bookId) {
       const panel = document.getElementById("details-" + bookId);
       if (panel) {
