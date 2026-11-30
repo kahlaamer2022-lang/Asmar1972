@@ -78,7 +78,6 @@
       border: 1.5px solid var(--purple-dark);
     }
 
-    /* 1. الشريط العلوي: متجر رقمي متكامل Pi Ecosystem */
     .top-ecosystem-bar {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
       color: var(--yellow-main);
@@ -105,7 +104,6 @@
       direction: ltr;
     }
 
-    /* 2. بطاقة التعريف والأزرار الرئيسية */
     .hero-card {
       max-width: 640px;
       margin: 0 auto 18px;
@@ -129,14 +127,21 @@
       margin-bottom: 10px;
     }
 
+    /* تصغير العبارة لتظهر في سطر واحد مرتب */
     .store-subtitle {
-      font-size: 1.12rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--purple-dark);
       margin-bottom: 8px;
+      white-space: nowrap;
     }
 
-    /* تصغير خط عبارة المؤلف والناشر : سليم كحلة */
+    @media (max-width: 420px) {
+      .store-subtitle {
+        font-size: 0.84rem;
+      }
+    }
+
     .author-name {
       font-size: 0.84rem;
       color: var(--green-main);
@@ -157,7 +162,6 @@
       direction: ltr;
     }
 
-    /* 3. الأزرار الرئيسية حسب الترتيب الجديد */
     .main-actions-stack {
       display: flex;
       flex-direction: column;
@@ -166,9 +170,9 @@
 
     .main-btn {
       width: 100%;
-      padding: 13px 18px;
+      padding: 12px 18px;
       border-radius: 999px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -179,10 +183,36 @@
       transform: scale(0.98);
     }
 
+    /* زر تسجيل الدخول على سطرين مع إطار واضح لـ Pi Browser */
     .btn-pi-login {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
       color: var(--yellow-main);
       border-color: var(--yellow-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 18px;
+    }
+
+    .pi-login-label {
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .pi-browser-box {
+      display: inline-block;
+      background: var(--yellow-main);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--yellow-soft);
+      border-radius: 10px;
+      padding: 3px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      direction: ltr;
+      line-height: 1.35;
     }
 
     .btn-share {
@@ -204,7 +234,6 @@
       color: var(--green-main);
     }
 
-    /* 4. قسم الإصدارات الرقمية */
     .catalog-header {
       max-width: 640px;
       margin: 0 auto 18px;
@@ -233,7 +262,6 @@
       font-size: 0.95rem;
     }
 
-    /* شبكة الكتب التسعة */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -282,6 +310,20 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.2s ease, padding 0.2s ease;
+    }
+
+    /* تصغير الصور الستة المطلوبة وإظهارها كاملة لتكون الكتابة بداخلها أوضح */
+    .cover-frame.compact-text-cover {
+      background: #faf5ff;
+      padding: 6px;
+    }
+
+    .cover-frame.compact-text-cover img {
+      width: 86%;
+      height: 86%;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
     .book-title {
@@ -375,7 +417,8 @@
 
       <div class="main-actions-stack">
         <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button" onclick="handleManualPiLogin()">
-          تسجيل الدخول عبر Pi Browser
+          <span class="pi-login-label">تسجيل الدخول عبر :</span>
+          <span class="pi-browser-box">Pi Browser</span>
         </button>
         <button class="main-btn btn-share" type="button" onclick="shareStoreLink()">
           مشاركة رابط المتجر
@@ -411,7 +454,8 @@
         editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
         summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
         coverSrc: "قصة دودو و دراجته الحمراء.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing",
+        compactCover: false
       },
       {
         id: "book-2",
@@ -421,7 +465,8 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم.",
         coverSrc: "عامر و ليلة النجوم عند الجدة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing",
+        compactCover: true
       },
       {
         id: "book-3",
@@ -431,7 +476,8 @@
         editionType: "سلسلة قصص أطفال — إصدار رقمي PDF",
         summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح.",
         coverSrc: "مغامرات الثلاثي المرح.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing",
+        compactCover: true
       },
       {
         id: "book-4",
@@ -441,7 +487,8 @@
         editionType: "قصة تربوية — إصدار رقمي PDF",
         summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر.",
         coverSrc: "هميمة و بدعة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing",
+        compactCover: true
       },
       {
         id: "book-5",
@@ -451,7 +498,8 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير.",
         coverSrc: "عامر البطل الصغير.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing",
+        compactCover: false
       },
       {
         id: "book-6",
@@ -461,7 +509,8 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة.",
         coverSrc: "عامر و بطولة الدراجة النارية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing",
+        compactCover: false
       },
       {
         id: "book-7",
@@ -471,7 +520,8 @@
         editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
         summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي.",
         coverSrc: "حكمة الأجداد في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing",
+        compactCover: true
       },
       {
         id: "book-8",
@@ -481,7 +531,8 @@
         editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
         summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة.",
         coverSrc: "كتاب-نصائح في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing",
+        compactCover: true
       },
       {
         id: "book-9",
@@ -491,7 +542,8 @@
         editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
         summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة.",
         coverSrc: "-حاسبة مشاريع البناء-.png",
-        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing",
+        compactCover: true
       }
     ];
 
@@ -683,10 +735,11 @@
       BOOKS_CATALOG.forEach((book, idx) => {
         const card = document.createElement("article");
         card.className = "book-card";
+        const frameClass = book.compactCover ? "cover-frame compact-text-cover" : "cover-frame";
 
         card.innerHTML = `
           <div>
-            <div class="cover-frame">
+            <div class="${frameClass}">
               <img src="${book.coverSrc}" alt="${book.title}" loading="lazy" onerror="this.style.display='none'" />
             </div>
             <h3 class="book-title">${idx + 1}. ${book.title}</h3>
