@@ -388,10 +388,11 @@
   </div>
 
   <script>
+  
     const PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
     const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
+    const PI_NETWORK_APP_LINK = "https://minepi.com/";
     const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
-
     const BOOKS_CATALOG = [
       {
         id: "book-1",
@@ -399,6 +400,7 @@
         pricePi: 1,
         priceUsdLabel: "$3 USD",
         editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
+
         summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
         coverSrc: "قصة دودو و دراجته الحمراء.jpg",
         pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
@@ -620,7 +622,7 @@
       if (!book) return;
 
       if (!isInsidePiBrowser() || !window.Pi) {
-        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+        window.location.href = PI_NETWORK_APP_LINK;
         return;
       }
 
