@@ -728,4 +728,152 @@
 
     function shareStoreLink() {
       const shareUrl = window.location.href;
-      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar
+      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar 1972 للكتب الإلكترونية وقصص الأطفال";
+      if (navigator.share) {
+        navigator.share({ title: shareText, url: shareUrl }).catch(() => {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          renderSessionStatus("تم نسخ رابط المتجر: " + shareUrl);
+        }).catch(() => {
+          prompt("انسخ رابط المتجر:", shareUrl);
+        });
+      } else {
+        prompt("انسخ رابط المتجر:", shareUrl);
+      }
+    }
+
+    function showPostPaymentDownloadBanner(book) {
+      lastOrderedBook = book;
+      closeCompletionBox();
+      const banner = document.getElementById("topDownloadBanner");
+      const nameEl = document.getElementById("bannerBookName");
+      const linkEl = document.getElementById("bannerDownloadLink");
+      nameEl.textContent = "الإصدار: " + book.title;
+      linkEl.href = book.pdfUrl;
+      banner.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideDownloadBannerAfterClick() {
+      const banner = document.getElementById("topDownloadBanner");
+      banner.classList.remove("active");
+      showCompletionSuccessBox(lastOrderedBook);
+    }
+
+    function toggleBookDetails(bookId) {
+      const panel = document.getElementById("details-" + bookId);
+      if (panel) {
+        panel.classList.toggle("open");
+      }
+    }
+
+    function onIncompletePaymentFound(payment) {
+      fetch(PI_BACKEND_URL + "/api/pi/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paymentId: payment.identifier,
+          txid: payment.transaction ? payment.transaction.txid : undefined
+        })
+      }).catch(() => {});
+    }
+
+    async function handleManualPiLogin() {
+      if (!isInsidePiBrowser() || !window.Pi) {
+        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+        return;
+      }
+
+      renderSessionStatus("جاري الاتصال بمحفظة Pi...");
+
+      const authWithTimeout = Promise.race([
+        Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("TIMEOUT")), 25000)
+        )
+      ]);
+
+      try {
+        const auth = await authWithTimeout;
+        currentSession = {
+          username: auth.user.username,
+          uid: auth.user.uid
+        };
+        try {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
+        } catch (_) {}
+        renderSessionStatus();
+      } catch (err) {
+        if (err && err.message === "TIMEOUT") {
+          renderSessionStatus("انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.");
+        } else {
+          renderSessionStatus("تم إلغاء تسجيل الدخول أو تعذر الاتصال.");
+        }
+      }
+    }
+
+    async function requestBookOrder(bookId) {
+      const book = BOOKS_CATALOG.find((item) => item.id === bookId);
+      if (!book) return;
+
+      if (!isInsidePiBrowser() || !window.Pi) {
+        window.location.href = PI_NETWORK_APP_LINK;
+        return;
+      }
+
+      try {
+        await Pi.createPayment(
+          {
+            amount: book.pricePi,
+            memo: "Asmar 1972 — " + book.title,
+            metadata: {
+              bookId: book.id,
+              title: book.title,
+              priceUsdLabel: book.priceUsdLabel,
+              author: "KAHLA SALIM"
+            }
+          },
+          {
+            onReadyForServerApproval: function (paymentId) {
+              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
+              });
+            },
+            onReadyForServerCompletion: function (paymentId, txid) {
+              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
+              }).then(() => {
+                showPostPaymentDownloadBanner(book);
+              });
+            },
+            onCancel: function () {
+              renderSessionStatus("تم إلغاء طلب الدفع.");
+            },
+            onError: function (error) {
+              renderSessionStatus("حدث خطأ أثناء معالجة الدفع: " + (error && error.message ? error.message : ""));
+            }
+          }
+        );
+      } catch (err) {
+        renderSessionStatus("تعذر بدء عملية الدفع عبر Pi: " + (err && err.message ? err.message : ""));
+      }
+    }
+
+    function renderBooksGrid() {
+      const grid = document.getElementById("booksGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      BOOKS_CATALOG.forEach(function (book, idx) {
+        const card = document.createElement("article");
+        card.className = "book-card";
+
+        const coverBox = document.createElement("div");
+
+        const coverFrame = document.createElement("div
