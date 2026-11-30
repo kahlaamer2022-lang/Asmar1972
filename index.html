@@ -663,6 +663,7 @@
 
     function renderSessionStatus(customMessage) {
       const bar = document.getElementById("sessionStatusBar");
+      if (!bar) return;
       if (customMessage) {
         bar.textContent = customMessage;
         return;
@@ -868,12 +869,39 @@
     function renderBooksGrid() {
       const grid = document.getElementById("booksGrid");
       if (!grid) return;
+      grid.style.display = "grid";
       grid.innerHTML = "";
 
-      BOOKS_CATALOG.forEach(function (book, idx) {
+      for (let i = 0; i < BOOKS_CATALOG.length; i++) {
+        const book = BOOKS_CATALOG[i];
         const card = document.createElement("article");
         card.className = "book-card";
 
-        const coverBox = document.createElement("div");
+        card.innerHTML =
+          "<div>" +
+            "<div class='cover-frame'>" +
+              "<img src=\"" + book.coverSrc + "\" alt=\"" + book.title + "\" onerror=\"this.style.display='none'\" />" +
+            "</div>" +
+            "<h3 class='book-title'>" + (i + 1) + ". " + book.title + "</h3>" +
+            "<span class='book-price'>" + book.pricePi + "Pi (" + book.priceUsdLabel + ")</span>" +
+            "<div id='details-" + book.id + "' class='book-details-panel'>" +
+              "<div><strong>النوع:</strong> " + book.editionType + "</div>" +
+              "<div style='margin-top:4px;'>" + book.summary + "</div>" +
+            "</div>" +
+          "</div>" +
+          "<div class='card-buttons-stack'>" +
+            "<button class='btn-order' type='button' onclick=\"requestBookOrder('" + book.id + "')\">طلب الإصدار</button>" +
+            "<button class='btn-details' type='button' onclick=\"toggleBookDetails('" + book.id + "')\">تفاصيل الإصدار</button>" +
+          "</div>";
 
-        const coverFrame = document.createElement("div
+        grid.appendChild(card);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      renderBooksGrid();
+      restoreSavedSession();
+    });
+  </script>
+</body>
+</html>
