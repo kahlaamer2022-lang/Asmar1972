@@ -70,6 +70,47 @@
     }
 
     .banner-link {
+#completionSuccessBox {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto 18px;
+      background: #f0fdf4;
+      color: var(--green-dark);
+      border: 2.5px solid var(--green-main);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.14);
+    }
+
+    #completionSuccessBox.active {
+      display: block;
+    }
+
+    .success-box-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+    }
+
+    .success-box-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .btn-close-success {
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--purple-dark);
+      background: var(--gold-main);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
       display: inline-block;
       margin-top: 8px;
       padding: 10px 22px;
@@ -398,7 +439,15 @@
         تحميل ملف PDF الآن
       </a>
     </div>
-
+<div id="completionSuccessBox" role="status">
+      <div class="success-box-title">تمت العملية بنجاح</div>
+      <div id="completionSuccessDetails" class="success-box-text">
+        تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.
+      </div>
+      <button class="btn-close-success" type="button" onclick="closeCompletionBox()">
+        إغلاق الإشعار
+      </button>
+    </div>
     <header class="top-ecosystem-bar">
       <div>متجر رقمي متكامل</div>
       <div class="ecosystem-pill">Ecosystem</div>
@@ -575,6 +624,7 @@
         localStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (_) {}
       hideDownloadBannerAfterClick();
+closeCompletionBox();
       renderSessionStatus("تم مسح بيانات الجلسة بنجاح.");
     }
 
@@ -596,7 +646,11 @@
       }
     }
 
+   let lastOrderedBook = null;
+
     function showPostPaymentDownloadBanner(book) {
+      lastOrderedBook = book;
+      closeCompletionBox();
       const banner = document.getElementById("topDownloadBanner");
       const nameEl = document.getElementById("bannerBookName");
       const linkEl = document.getElementById("bannerDownloadLink");
@@ -609,8 +663,31 @@
     function hideDownloadBannerAfterClick() {
       const banner = document.getElementById("topDownloadBanner");
       banner.classList.remove("active");
+      showCompletionSuccessBox(lastOrderedBook);
     }
 
+    function showCompletionSuccessBox(book) {
+      const box = document.getElementById("completionSuccessBox");
+      const detailsEl = document.getElementById("completionSuccessDetails");
+      if (book && book.title) {
+        detailsEl.textContent =
+          "تمت عملية الدفع وتحميل إصدار «" +
+          book.title +
+          "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+      } else {
+        detailsEl.textContent =
+          "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+      }
+      box.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeCompletionBox() {
+      const box = document.getElementById("completionSuccessBox");
+      if (box) {
+        box.classList.remove("active");
+      }
+    }
     function toggleBookDetails(bookId) {
       const panel = document.getElementById("details-" + bookId);
       if (panel) {
