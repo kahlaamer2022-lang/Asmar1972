@@ -503,25 +503,39 @@
         </article>
       `).join("");
     }
-
-    // تسجيل الدخول اليدوي فقط عند الضغط على الزر
+ 
+  // تسجيل الدخول اليدوي فقط عند الضغط على الزر
     async function manualPiLogin() {
+      const statusEl = document.getElementById("auth-status");
+
       if (!isPiBrowser()) {
+        statusEl.textContent = "";
         window.location.href = PI_BROWSER_DOWNLOAD_URL;
         return;
       }
-      const statusEl = document.getElementById("auth-status");
+
       statusEl.textContent = "جاري الاتصال بمحفظة Pi...";
+
+      const authWithTimeout = Promise.race([
+        window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("TIMEOUT")), 25000)
+        )
+      ]);
+
       try {
-        const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+        const auth = await authWithTimeout;
         currentUser = auth.user;
         localStorage.setItem("asmar_pi_user", JSON.stringify(currentUser));
         statusEl.textContent = `مرحباً بك: @${currentUser.username}`;
       } catch (err) {
-        statusEl.textContent = "تم إلغاء تسجيل الدخول أو تعذر الاتصال.";
+        if (err && err.message === "TIMEOUT") {
+          statusEl.textContent = "انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.";
+        } else {
+          statusEl.textContent = "تم إلغاء تسجيل الدخول أو تعذر الاتصال.";
+        }
       }
     }
-
     // طلب الإصدار أو التوجيه لتنزيل Pi Browser للزوار من متصفحات خارجية
     async function orderProduct(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
@@ -629,6 +643,7 @@
       currentUser = null;
       localStorage.removeItem("asmar_pi_user");
       sessionStorage.clear();
+
       document.getElementById("auth-status").textContent = "تم مسح الجلسة بنجاح.";
       document.getElementById("download-banner").style.display = "none";
     }
