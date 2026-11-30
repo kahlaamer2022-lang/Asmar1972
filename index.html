@@ -43,6 +43,39 @@
       margin: 0 auto;
     }
 
+    .lang-switcher-bar {
+      max-width: 640px;
+      margin: 0 auto 12px;
+      background: var(--white);
+      border: 2px solid var(--purple-main);
+      border-radius: 999px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(59, 7, 100, 0.08);
+    }
+
+    .lang-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--purple-main);
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--purple-dark);
+      color: var(--gold-main);
+      border-color: var(--gold-main);
+    }
+
     #topDownloadBanner {
       display: none;
       position: sticky;
@@ -177,13 +210,6 @@
       font-weight: 800;
       color: var(--purple-dark);
       margin-bottom: 8px;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 420px) {
-      .store-subtitle {
-        font-size: 0.84rem;
-      }
     }
 
     .author-name {
@@ -482,71 +508,64 @@
       border-radius: 14px;
       padding: 10px 12px;
       line-height: 1.6;
-      text-align: right;
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <div class="lang-switcher-bar" aria-label="Language switcher">
+      <button id="lang-ar" class="lang-btn active" type="button" onclick="setStoreLanguage('ar')">العربية</button>
+      <button id="lang-en" class="lang-btn" type="button" onclick="setStoreLanguage('en')">English</button>
+      <button id="lang-fr" class="lang-btn" type="button" onclick="setStoreLanguage('fr')">Français</button>
+    </div>
+
     <div id="topDownloadBanner" role="alert">
-      <div class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
+      <div id="bannerTitleText" class="banner-title"></div>
       <div id="bannerBookName"></div>
-      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer" onclick="hideDownloadBannerAfterClick()">
-        تحميل ملف PDF الآن
-      </a>
+      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer" onclick="hideDownloadBannerAfterClick()"></a>
     </div>
 
     <div id="completionSuccessBox" role="status">
-      <div class="success-box-title">تمت العملية بنجاح</div>
-      <div id="completionSuccessDetails" class="success-box-text">
-        تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.
-      </div>
-      <button class="btn-close-success" type="button" onclick="closeCompletionBox()">
-        إغلاق الإشعار
-      </button>
+      <div id="successBoxTitleText" class="success-box-title"></div>
+      <div id="completionSuccessDetails" class="success-box-text"></div>
+      <button id="closeSuccessBtnText" class="btn-close-success" type="button" onclick="closeCompletionBox()"></button>
     </div>
 
     <header class="top-ecosystem-bar">
-      <div>متجر رقمي متكامل</div>
+      <div id="topBarTitleText"></div>
       <div class="ecosystem-pill">Ecosystem</div>
     </header>
 
     <section class="hero-card">
       <div class="brand-pill">Asmar 1972</div>
-      <div class="store-subtitle">للكتب الإلكترونية وقصص الأطفال</div>
-      <div class="author-name">المؤلف والناشر : سليم كحلة</div>
+      <div id="storeSubtitleText" class="store-subtitle"></div>
+      <div id="authorNameText" class="author-name"></div>
       <div class="author-en-pill">KAHLA SALIM</div>
 
       <div class="main-actions-stack">
         <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button" onclick="handleManualPiLogin()">
-          <span class="pi-login-label">تسجيل الدخول عبر :</span>
+          <span id="piLoginLabelText" class="pi-login-label"></span>
           <span class="pi-browser-box">Pi Browser</span>
         </button>
-        <button class="main-btn btn-share" type="button" onclick="shareStoreLink()">
-          مشاركة رابط المتجر
-        </button>
-        <button class="main-btn btn-clear" type="button" onclick="clearStoreSession()">
-          مسح الجلسة
-        </button>
+        <button id="shareBtnText" class="main-btn btn-share" type="button" onclick="shareStoreLink()"></button>
+        <button id="clearSessionBtnText" class="main-btn btn-clear" type="button" onclick="clearStoreSession()"></button>
       </div>
 
       <div id="sessionStatusBar"></div>
     </section>
 
     <section class="catalog-header">
-      <h2>إصدارات المتجر الرقمية</h2>
-      <div class="count-badge">عدد المنتجات: 9</div>
+      <h2 id="catalogHeadingText"></h2>
+      <div id="countBadgeText" class="count-badge"></div>
     </section>
 
     <main id="booksGrid" class="books-grid"></main>
 
     <footer class="store-footer">
       <div class="footer-brand-pill">Asmar 1972 ©</div>
-      <div class="footer-rights-text">جميع الحقوق محفوظة لسليم كحلة</div>
+      <div id="footerRightsText" class="footer-rights-text"></div>
       <div class="footer-author-pill">KAHLA SALIM</div>
-      <div class="footer-policy-box">
-        <strong>سياسة الخصوصية وحقوق النشر:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق.
-      </div>
+      <div id="footerPolicyText" class="footer-policy-box"></div>
     </footer>
   </div>
 
@@ -555,6 +574,124 @@
     const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
     const PI_NETWORK_APP_LINK = "https://minepi.com/Asmar1972";
     const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
+    const LANG_STORAGE_KEY = "asmar1972_lang_v1";
+
+    const UI_TEXTS = {
+      ar: {
+        dir: "rtl",
+        langAttr: "ar",
+        pageTitle: "Asmar 1972 | متجر رقمي متكامل Pi Ecosystem",
+        topBarTitle: "متجر رقمي متكامل",
+        storeSubtitle: "للكتب الإلكترونية وقصص الأطفال",
+        authorName: "المؤلف والناشر : سليم كحلة",
+        piLoginLabel: "تسجيل الدخول عبر :",
+        shareBtn: "مشاركة رابط المتجر",
+        clearSessionBtn: "مسح الجلسة",
+        catalogHeading: "إصدارات المتجر الرقمية",
+        countBadge: "عدد المنتجات: 9",
+        orderBtn: "طلب الإصدار",
+        detailsBtn: "تفاصيل الإصدار",
+        typeLabel: "النوع:",
+        bannerTitle: "تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن",
+        bannerBookPrefix: "الإصدار: ",
+        bannerDownloadBtn: "تحميل ملف PDF الآن",
+        successTitle: "تمت العملية بنجاح",
+        successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
+        successWithBook: function (title) {
+          return "تمت عملية الدفع وتحميل إصدار «" + title + "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+        },
+        closeSuccessBtn: "إغلاق الإشعار",
+        sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
+        manualUserPrefix: "المستخدم المسجل يدوياً: @",
+        connectingPi: "جاري الاتصال بمحفظة Pi...",
+        timeoutPi: "انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.",
+        cancelledPi: "تم إلغاء تسجيل الدخول أو تعذر الاتصال.",
+        paymentCancelled: "تم إلغاء طلب الدفع.",
+        paymentErrorPrefix: "حدث خطأ أثناء معالجة الدفع: ",
+        paymentInitErrorPrefix: "تعذر بدء عملية الدفع عبر Pi: ",
+        shareText: "متجر رقمي متكامل Pi Ecosystem — Asmar 1972 للكتب الإلكترونية وقصص الأطفال",
+        copiedLinkPrefix: "تم نسخ رابط المتجر: ",
+        copyPrompt: "انسخ رابط المتجر:",
+        footerRights: "جميع الحقوق محفوظة لسليم كحلة",
+        footerPolicy: "<strong>سياسة الخصوصية وحقوق النشر:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق."
+      },
+      en: {
+        dir: "ltr",
+        langAttr: "en",
+        pageTitle: "Asmar 1972 | Complete Digital Store — Pi Ecosystem",
+        topBarTitle: "Complete Digital Store",
+        storeSubtitle: "For E-Books & Children's Stories",
+        authorName: "Author & Publisher: Salim Kahla",
+        piLoginLabel: "Sign in via:",
+        shareBtn: "Share Store Link",
+        clearSessionBtn: "Clear Session",
+        catalogHeading: "Digital Store Releases",
+        countBadge: "Products Count: 9",
+        orderBtn: "Order Edition",
+        detailsBtn: "Edition Details",
+        typeLabel: "Type:",
+        bannerTitle: "Payment Confirmed — Your File Is Ready to Download",
+        bannerBookPrefix: "Edition: ",
+        bannerDownloadBtn: "Download PDF Now",
+        successTitle: "Completed Successfully",
+        successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
+        successWithBook: function (title) {
+          return "Payment confirmed and edition \"" + title + "\" downloaded successfully. Thank you for choosing Asmar 1972.";
+        },
+        closeSuccessBtn: "Close Notice",
+        sessionCleared: "Session data cleared successfully.",
+        manualUserPrefix: "Signed in manually: @",
+        connectingPi: "Connecting to Pi wallet...",
+        timeoutPi: "Connection timed out. Please open the store inside Pi Browser and try again.",
+        cancelledPi: "Sign-in cancelled or connection failed.",
+        paymentCancelled: "Payment request cancelled.",
+        paymentErrorPrefix: "Error while processing payment: ",
+        paymentInitErrorPrefix: "Unable to start Pi payment: ",
+        shareText: "Complete Digital Store Pi Ecosystem — Asmar 1972 E-Books & Children's Stories",
+        copiedLinkPrefix: "Store link copied: ",
+        copyPrompt: "Copy store link:",
+        footerRights: "All Rights Reserved to Salim Kahla",
+        footerPolicy: "<strong>Privacy Policy & Copyright:</strong> Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
+      },
+      fr: {
+        dir: "ltr",
+        langAttr: "fr",
+        pageTitle: "Asmar 1972 | Boutique Numérique Complète — Pi Ecosystem",
+        topBarTitle: "Boutique Numérique Complète",
+        storeSubtitle: "Livres Numériques & Histoires pour Enfants",
+        authorName: "Auteur & Éditeur : Salim Kahla",
+        piLoginLabel: "Connexion via :",
+        shareBtn: "Partager le lien de la boutique",
+        clearSessionBtn: "Effacer la session",
+        catalogHeading: "Publications Numériques de la Boutique",
+        countBadge: "Nombre de produits : 9",
+        orderBtn: "Commander l'édition",
+        detailsBtn: "Détails de l'édition",
+        typeLabel: "Type :",
+        bannerTitle: "Paiement confirmé — Votre fichier est prêt au téléchargement",
+        bannerBookPrefix: "Édition : ",
+        bannerDownloadBtn: "Télécharger le PDF maintenant",
+        successTitle: "Opération réussie",
+        successDefault: "Paiement Pi confirmé et fichier téléchargé avec succès. Merci pour votre confiance envers Asmar 1972.",
+        successWithBook: function (title) {
+          return "Paiement confirmé et édition « " + title + " » téléchargée avec succès. Merci pour votre achat sur Asmar 1972.";
+        },
+        closeSuccessBtn: "Fermer la notification",
+        sessionCleared: "Données de session effacées avec succès.",
+        manualUserPrefix: "Utilisateur connecté manuellement : @",
+        connectingPi: "Connexion au portefeuille Pi...",
+        timeoutPi: "Délai dépassé. Ouvrez la boutique dans Pi Browser puis réessayez.",
+        cancelledPi: "Connexion annulée ou échec de connexion.",
+        paymentCancelled: "Demande de paiement annulée.",
+        paymentErrorPrefix: "Erreur lors du traitement du paiement : ",
+        paymentInitErrorPrefix: "Impossible de lancer le paiement Pi : ",
+        shareText: "Boutique Numérique Complète Pi Ecosystem — Asmar 1972 Livres & Histoires",
+        copiedLinkPrefix: "Lien de la boutique copié : ",
+        copyPrompt: "Copiez le lien de la boutique :",
+        footerRights: "Tous droits réservés à Salim Kahla",
+        footerPolicy: "<strong>Politique de confidentialité et droits d'auteur :</strong> Asmar 1972 ne stocke ni mots de passe ni données financières sensibles ; l'identité et les paiements sont vérifiés directement via le réseau officiel Pi Network. Les données de session sont enregistrées localement et peuvent être effacées à tout moment. Toutes les histoires, livres numériques et créations sont protégés et ne peuvent être republiés ou diffusés sans autorisation écrite préalable."
+      }
+    };
 
     const BOOKS_CATALOG = [
       {
@@ -562,99 +699,272 @@
         title: "قصة دودو و دراجته الحمراء",
         pricePi: 1,
         priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
-        summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
         coverSrc: "قصة دودو و دراجته الحمراء.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
+            summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار."
+          },
+          en: {
+            editionType: "Illustrated Children's Story — Digital PDF",
+            summary: "A joyful childhood adventure with Dodo and his red bicycle in a flower-filled garden."
+          },
+          fr: {
+            editionType: "Histoire illustrée pour enfants — PDF numérique",
+            summary: "Une joyeuse aventure d'enfance avec Dodo et son vélo rouge dans un jardin fleuri."
+          }
+        }
       },
       {
         id: "book-2",
         title: "عامر و ليلة النجوم عند الجدة",
         pricePi: 1,
         priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم.",
         coverSrc: "عامر و ليلة النجوم عند الجدة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "قصة أطفال — إصدار رقمي PDF",
+            summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم."
+          },
+          en: {
+            editionType: "Children's Story — Digital PDF",
+            summary: "A calm, imaginative night Amer spends at Grandma's under the starlight."
+          },
+          fr: {
+            editionType: "Histoire pour enfants — PDF numérique",
+            summary: "Une nuit paisible et pleine d'imagination passée chez grand-mère sous les étoiles."
+          }
+        }
       },
       {
         id: "book-3",
         title: "مغامرات الثلاثي المرح",
         pricePi: 1.5,
         priceUsdLabel: "$4 USD",
-        editionType: "سلسلة قصص أطفال — إصدار رقمي PDF",
-        summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح.",
         coverSrc: "مغامرات الثلاثي المرح.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "سلسلة قصص أطفال — إصدار رقمي PDF",
+            summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح."
+          },
+          en: {
+            editionType: "Children's Story Series — Digital PDF",
+            summary: "A day full of funny moments and teamwork among the joyful trio."
+          },
+          fr: {
+            editionType: "Série d'histoires pour enfants — PDF numérique",
+            summary: "Une journée pleine de moments drôles et d'entraide entre les héros du trio."
+          }
+        }
       },
       {
         id: "book-4",
         title: "هميمة و بدعة",
         pricePi: 1.5,
         priceUsdLabel: "$4 USD",
-        editionType: "قصة تربوية — إصدار رقمي PDF",
-        summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر.",
         coverSrc: "هميمة و بدعة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "قصة تربوية — إصدار رقمي PDF",
+            summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر."
+          },
+          en: {
+            editionType: "Educational Story — Digital PDF",
+            summary: "A story blending values, duty, and balance against the lure of appearances."
+          },
+          fr: {
+            editionType: "Récit éducatif — PDF numérique",
+            summary: "Un récit alliant valeurs, devoir et équilibre face à l'éclat des apparences."
+          }
+        }
       },
       {
         id: "book-5",
         title: "عامر البطل الصغير",
         pricePi: 1,
         priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير.",
         coverSrc: "عامر البطل الصغير.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "قصة أطفال — إصدار رقمي PDF",
+            summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير."
+          },
+          en: {
+            editionType: "Children's Story — Digital PDF",
+            summary: "Amer's first steps toward readiness and learning with a little hero's spirit."
+          },
+          fr: {
+            editionType: "Histoire pour enfants — PDF numérique",
+            summary: "Les premiers pas d'Amer vers l'apprentissage avec l'esprit d'un petit héros."
+          }
+        }
       },
       {
         id: "book-6",
         title: "عامر و بطولة الدراجة النارية",
         pricePi: 1.5,
         priceUsdLabel: "$4 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة.",
         coverSrc: "عامر و بطولة الدراجة النارية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "قصة أطفال — إصدار رقمي PDF",
+            summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة."
+          },
+          en: {
+            editionType: "Children's Story — Digital PDF",
+            summary: "Amer's passion for racing and challenge alongside his father in an exciting atmosphere."
+          },
+          fr: {
+            editionType: "Histoire pour enfants — PDF numérique",
+            summary: "La passion d'Amer pour la course et le défi aux côtés de son père."
+          }
+        }
       },
       {
         id: "book-7",
         title: "حكمة الأجداد في التغذية",
         pricePi: 2,
         priceUsdLabel: "$6 USD",
-        editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
-        summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي.",
         coverSrc: "حكمة الأجداد في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
+            summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي."
+          },
+          en: {
+            editionType: "Awareness & Nutrition Book — Digital PDF",
+            summary: "A look at traditional table habits and returning to natural nutritional balance."
+          },
+          fr: {
+            editionType: "Livre de sensibilisation et nutrition — PDF numérique",
+            summary: "Un regard sur les habitudes traditionnelles et l'équilibre nutritionnel naturel."
+          }
+        }
       },
       {
         id: "book-8",
         title: "كتاب-نصائح في التغذية",
         pricePi: 2,
         priceUsdLabel: "$6 USD",
-        editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
-        summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة.",
         coverSrc: "كتاب-نصائح في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
+            summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة."
+          },
+          en: {
+            editionType: "Practical Nutrition Guide — Digital PDF",
+            summary: "Natural recipes and practical tips built around simple ingredients from nature."
+          },
+          fr: {
+            editionType: "Guide pratique de nutrition — PDF numérique",
+            summary: "Recettes naturelles et conseils pratiques basés sur des ingrédients simples."
+          }
+        }
       },
       {
         id: "book-9",
         title: "-حاسبة مشاريع البناء-",
         pricePi: 3,
         priceUsdLabel: "$9 USD",
-        editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
-        summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة.",
         coverSrc: "-حاسبة مشاريع البناء-.png",
-        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing"
+        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing",
+        i18n: {
+          ar: {
+            editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
+            summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة."
+          },
+          en: {
+            editionType: "Project Cost & Planning Tool — Digital PDF",
+            summary: "A practical guide and tool for controlling costs, budgets, and project planning."
+          },
+          fr: {
+            editionType: "Outil de coûts et gestion de projet — PDF numérique",
+            summary: "Un guide et outil pratique pour maîtriser les coûts, budgets et projets."
+          }
+        }
       }
     ];
 
+    let currentLang = "ar";
     let currentSession = null;
     let lastOrderedBook = null;
     const bookDetailsTimers = {};
 
     if (window.Pi) {
       Pi.init({ version: "2.0", sandbox: false });
+    }
+
+    function getLangPack() {
+      return UI_TEXTS[currentLang] || UI_TEXTS.ar;
+    }
+
+    function applyLanguageTexts() {
+      const t = getLangPack();
+      document.documentElement.lang = t.langAttr;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      ["ar", "en", "fr"].forEach(function (code) {
+        const btn = document.getElementById("lang-" + code);
+        if (btn) {
+          btn.classList.toggle("active", code === currentLang);
+        }
+      });
+
+      document.getElementById("topBarTitleText").textContent = t.topBarTitle;
+      document.getElementById("storeSubtitleText").textContent = t.storeSubtitle;
+      document.getElementById("authorNameText").textContent = t.authorName;
+      document.getElementById("piLoginLabelText").textContent = t.piLoginLabel;
+      document.getElementById("shareBtnText").textContent = t.shareBtn;
+      document.getElementById("clearSessionBtnText").textContent = t.clearSessionBtn;
+      document.getElementById("catalogHeadingText").textContent = t.catalogHeading;
+      document.getElementById("countBadgeText").textContent = t.countBadge;
+      document.getElementById("bannerTitleText").textContent = t.bannerTitle;
+      document.getElementById("bannerDownloadLink").textContent = t.bannerDownloadBtn;
+      document.getElementById("successBoxTitleText").textContent = t.successTitle;
+      document.getElementById("closeSuccessBtnText").textContent = t.closeSuccessBtn;
+      document.getElementById("footerRightsText").textContent = t.footerRights;
+
+      const policyBox = document.getElementById("footerPolicyText");
+      policyBox.innerHTML = t.footerPolicy;
+      policyBox.style.textAlign = t.dir === "rtl" ? "right" : "left";
+
+      if (lastOrderedBook) {
+        document.getElementById("bannerBookName").textContent = t.bannerBookPrefix + lastOrderedBook.title;
+        document.getElementById("completionSuccessDetails").textContent = t.successWithBook(lastOrderedBook.title);
+      } else {
+        document.getElementById("completionSuccessDetails").textContent = t.successDefault;
+      }
+
+      renderSessionStatus();
+      renderBooksGrid();
+    }
+
+    function setStoreLanguage(langCode) {
+      if (!UI_TEXTS[langCode]) return;
+      currentLang = langCode;
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, langCode);
+      } catch (_) {}
+      applyLanguageTexts();
+    }
+
+    function restoreSavedLanguage() {
+      try {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved && UI_TEXTS[saved]) {
+          currentLang = saved;
+        }
+      } catch (_) {}
     }
 
     function isInsidePiBrowser() {
@@ -665,12 +975,13 @@
     function renderSessionStatus(customMessage) {
       const bar = document.getElementById("sessionStatusBar");
       if (!bar) return;
+      const t = getLangPack();
       if (customMessage) {
         bar.textContent = customMessage;
         return;
       }
       if (currentSession && currentSession.username) {
-        bar.textContent = "المستخدم المسجل يدوياً: @" + currentSession.username;
+        bar.textContent = t.manualUserPrefix + currentSession.username;
       } else {
         bar.textContent = "";
       }
@@ -700,14 +1011,11 @@
       const box = document.getElementById("completionSuccessBox");
       const detailsEl = document.getElementById("completionSuccessDetails");
       if (!box || !detailsEl) return;
+      const t = getLangPack();
       if (book && book.title) {
-        detailsEl.textContent =
-          "تمت عملية الدفع وتحميل إصدار «" +
-          book.title +
-          "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+        detailsEl.textContent = t.successWithBook(book.title);
       } else {
-        detailsEl.textContent =
-          "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+        detailsEl.textContent = t.successDefault;
       }
       box.style.display = "block";
       box.classList.add("active");
@@ -715,6 +1023,7 @@
     }
 
     function clearStoreSession() {
+      const t = getLangPack();
       currentSession = null;
       lastOrderedBook = null;
       try {
@@ -725,34 +1034,35 @@
         banner.classList.remove("active");
       }
       closeCompletionBox();
-      renderSessionStatus("تم مسح بيانات الجلسة بنجاح.");
+      renderSessionStatus(t.sessionCleared);
     }
 
     function shareStoreLink() {
+      const t = getLangPack();
       const shareUrl = window.location.href;
-      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar 1972 للكتب الإلكترونية وقصص الأطفال";
       if (navigator.share) {
-        navigator.share({ title: shareText, url: shareUrl }).catch(() => {});
+        navigator.share({ title: t.shareText, url: shareUrl }).catch(() => {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareUrl).then(() => {
-          renderSessionStatus("تم نسخ رابط المتجر: " + shareUrl);
+          renderSessionStatus(t.copiedLinkPrefix + shareUrl);
         }).catch(() => {
-          prompt("انسخ رابط المتجر:", shareUrl);
+          prompt(t.copyPrompt, shareUrl);
         });
       } else {
-        prompt("انسخ رابط المتجر:", shareUrl);
+        prompt(t.copyPrompt, shareUrl);
       }
     }
 
     function showPostPaymentDownloadBanner(book) {
+      const t = getLangPack();
       lastOrderedBook = book;
       closeCompletionBox();
       const banner = document.getElementById("topDownloadBanner");
       const nameEl = document.getElementById("bannerBookName");
       const linkEl = document.getElementById("bannerDownloadLink");
-      nameEl.textContent = "الإصدار: " + book.title;
+      nameEl.textContent = t.bannerBookPrefix + book.title;
       linkEl.href = book.pdfUrl;
       banner.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -793,129 +1103,3 @@
           txid: payment.transaction ? payment.transaction.txid : undefined
         })
       }).catch(() => {});
-    }
-
-    async function handleManualPiLogin() {
-      if (!isInsidePiBrowser() || !window.Pi) {
-        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-        return;
-      }
-
-      renderSessionStatus("جاري الاتصال بمحفظة Pi...");
-
-      const authWithTimeout = Promise.race([
-        Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("TIMEOUT")), 25000)
-        )
-      ]);
-
-      try {
-        const auth = await authWithTimeout;
-        currentSession = {
-          username: auth.user.username,
-          uid: auth.user.uid
-        };
-        try {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
-        } catch (_) {}
-        renderSessionStatus();
-      } catch (err) {
-        if (err && err.message === "TIMEOUT") {
-          renderSessionStatus("انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.");
-        } else {
-          renderSessionStatus("تم إلغاء تسجيل الدخول أو تعذر الاتصال.");
-        }
-      }
-    }
-
-    async function requestBookOrder(bookId) {
-      const book = BOOKS_CATALOG.find((item) => item.id === bookId);
-      if (!book) return;
-
-      if (!isInsidePiBrowser() || !window.Pi) {
-        window.location.href = PI_NETWORK_APP_LINK;
-        return;
-      }
-
-      try {
-        await Pi.createPayment(
-          {
-            amount: book.pricePi,
-            memo: "Asmar 1972 — " + book.title,
-            metadata: {
-              bookId: book.id,
-              title: book.title,
-              priceUsdLabel: book.priceUsdLabel,
-              author: "KAHLA SALIM"
-            }
-          },
-          {
-            onReadyForServerApproval: function (paymentId) {
-              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
-              });
-            },
-            onReadyForServerCompletion: function (paymentId, txid) {
-              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
-              }).then(() => {
-                showPostPaymentDownloadBanner(book);
-              });
-            },
-            onCancel: function () {
-              renderSessionStatus("تم إلغاء طلب الدفع.");
-            },
-            onError: function (error) {
-              renderSessionStatus("حدث خطأ أثناء معالجة الدفع: " + (error && error.message ? error.message : ""));
-            }
-          }
-        );
-      } catch (err) {
-        renderSessionStatus("تعذر بدء عملية الدفع عبر Pi: " + (err && err.message ? err.message : ""));
-      }
-    }
-
-    function renderBooksGrid() {
-      const grid = document.getElementById("booksGrid");
-      if (!grid) return;
-      grid.style.display = "grid";
-      grid.innerHTML = "";
-
-      for (let i = 0; i < BOOKS_CATALOG.length; i++) {
-        const book = BOOKS_CATALOG[i];
-        const card = document.createElement("article");
-        card.className = "book-card";
-
-        card.innerHTML =
-          "<div>" +
-            "<div class='cover-frame'>" +
-              "<img src=\"" + book.coverSrc + "\" alt=\"" + book.title + "\" onerror=\"this.style.display='none'\" />" +
-            "</div>" +
-            "<h3 class='book-title'>" + (i + 1) + ". " + book.title + "</h3>" +
-            "<span class='book-price'>" + book.pricePi + "Pi (" + book.priceUsdLabel + ")</span>" +
-            "<div id='details-" + book.id + "' class='book-details-panel'>" +
-              "<div><strong>النوع:</strong> " + book.editionType + "</div>" +
-              "<div style='margin-top:4px;'>" + book.summary + "</div>" +
-            "</div>" +
-          "</div>" +
-          "<div class='card-buttons-stack'>" +
-            "<button class='btn-order' type='button' onclick=\"requestBookOrder('" + book.id + "')\">طلب الإصدار</button>" +
-            "<button class='btn-details' type='button' onclick=\"toggleBookDetails('" + book.id + "')\">تفاصيل الإصدار</button>" +
-          "</div>";
-
-        grid.appendChild(card);
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", function () {
-      renderBooksGrid();
-      restoreSavedSession();
-    });
-  </script>
-</body>
-</html>
