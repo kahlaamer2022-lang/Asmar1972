@@ -368,18 +368,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 5px 14px;
+      padding: 6px 20px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--gold-soft), var(--gold-bright));
-      color: var(--gold-text);
-      border: 1.5px solid var(--gold-border);
-      font-weight: 800;
-      font-size: 0.85rem;
+      color: var(--purple-dark);
+      border: 2px solid var(--purple-dark);
+      font-weight: 900;
+      font-size: 0.9rem;
       line-height: 1.25;
-      letter-spacing: 0.2px;
       white-space: nowrap;
       margin-bottom: 8px;
+      box-shadow: 0 3px 8px rgba(59, 7, 100, 0.1);
     }
 
     .book-details-panel {
@@ -431,40 +430,59 @@
     }
 
     .store-footer {
-      max-width: 960px;
+      max-width: 640px;
       margin: 28px auto 0;
       background: var(--white);
-      border: 2px solid var(--purple-main);
-      border-top: 5px solid var(--gold-main);
-      border-radius: 18px;
-      padding: 18px 20px;
+      border: 2.5px solid var(--purple-main);
+      border-radius: 26px;
+      padding: 20px 18px;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(59, 7, 100, 0.08);
+      box-shadow: 0 8px 20px rgba(59, 7, 100, 0.1);
     }
 
-    .footer-title {
+    .footer-brand-pill {
+      display: inline-block;
+      background: var(--purple-dark);
+      color: var(--gold-main);
+      border: 2px solid var(--gold-main);
+      border-radius: 999px;
+      padding: 5px 22px;
       font-size: 1rem;
       font-weight: 900;
-      color: var(--purple-dark);
-      margin-bottom: 8px;
-    }
-
-    .footer-text {
-      font-size: 0.86rem;
-      color: var(--text-dark);
       margin-bottom: 10px;
-      line-height: 1.65;
+      direction: ltr;
     }
 
-    .footer-copyright {
+    .footer-rights-text {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .footer-author-pill {
       display: inline-block;
       background: var(--gold-soft);
-      color: var(--gold-text);
-      border: 1px solid var(--gold-border);
+      color: var(--purple-dark);
+      border: 2px solid var(--purple-main);
       border-radius: 999px;
-      padding: 4px 16px;
+      padding: 4px 20px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .footer-policy-box {
       font-size: 0.82rem;
-      font-weight: 800;
+      color: var(--text-dark);
+      background: #faf5ff;
+      border: 1px dashed var(--purple-main);
+      border-radius: 14px;
+      padding: 10px 12px;
+      line-height: 1.6;
+      text-align: right;
     }
   </style>
 </head>
@@ -523,15 +541,11 @@
     <main id="booksGrid" class="books-grid"></main>
 
     <footer class="store-footer">
-      <div class="footer-title">سياسة الخصوصية وحقوق النشر</div>
-      <div class="footer-text">
-        <strong>سياسة الخصوصية:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية. تُستخدم بيانات الجلسة المحلية فقط لتسهيل تجربة التصفح ويمكن مسحها في أي وقت عبر زر «مسح الجلسة».
-      </div>
-      <div class="footer-text">
-        <strong>حقوق النشر:</strong> جميع القصص والكتب الإلكترونية والتصاميم الرقمية المعروضة محمية لصالح المؤلف والناشر <strong>سليم كحلة (KAHLA SALIM)</strong>، ويُمنع إعادة نشر أو توزيع الملفات بعد تحميلها دون إذن خطي مسبق.
-      </div>
-      <div class="footer-copyright">
-        © Asmar 1972 — جميع الحقوق محفوظة لسليم كحلة (KAHLA SALIM)
+      <div class="footer-brand-pill">Asmar 1972 ©</div>
+      <div class="footer-rights-text">جميع الحقوق محفوظة لسليم كحلة</div>
+      <div class="footer-author-pill">KAHLA SALIM</div>
+      <div class="footer-policy-box">
+        <strong>سياسة الخصوصية وحقوق النشر:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق.
       </div>
     </footer>
   </div>
@@ -714,179 +728,4 @@
 
     function shareStoreLink() {
       const shareUrl = window.location.href;
-      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar 1972 للكتب الإلكترونية وقصص الأطفال";
-      if (navigator.share) {
-        navigator.share({ title: shareText, url: shareUrl }).catch(() => {});
-        return;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          renderSessionStatus("تم نسخ رابط المتجر: " + shareUrl);
-        }).catch(() => {
-          prompt("انسخ رابط المتجر:", shareUrl);
-        });
-      } else {
-        prompt("انسخ رابط المتجر:", shareUrl);
-      }
-    }
-
-    function showPostPaymentDownloadBanner(book) {
-      lastOrderedBook = book;
-      closeCompletionBox();
-      const banner = document.getElementById("topDownloadBanner");
-      const nameEl = document.getElementById("bannerBookName");
-      const linkEl = document.getElementById("bannerDownloadLink");
-      nameEl.textContent = "الإصدار: " + book.title;
-      linkEl.href = book.pdfUrl;
-      banner.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function hideDownloadBannerAfterClick() {
-      const banner = document.getElementById("topDownloadBanner");
-      banner.classList.remove("active");
-      showCompletionSuccessBox(lastOrderedBook);
-    }
-
-    function toggleBookDetails(bookId) {
-      const panel = document.getElementById("details-" + bookId);
-      if (panel) {
-        panel.classList.toggle("open");
-      }
-    }
-
-    function onIncompletePaymentFound(payment) {
-      fetch(PI_BACKEND_URL + "/api/pi/complete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paymentId: payment.identifier,
-          txid: payment.transaction ? payment.transaction.txid : undefined
-        })
-      }).catch(() => {});
-    }
-
-    async function handleManualPiLogin() {
-      if (!isInsidePiBrowser() || !window.Pi) {
-        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-        return;
-      }
-
-      renderSessionStatus("جاري الاتصال بمحفظة Pi...");
-
-      const authWithTimeout = Promise.race([
-        Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error("TIMEOUT")), 25000)
-        )
-      ]);
-
-      try {
-        const auth = await authWithTimeout;
-        currentSession = {
-          username: auth.user.username,
-          uid: auth.user.uid
-        };
-        try {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
-        } catch (_) {}
-        renderSessionStatus();
-      } catch (err) {
-        if (err && err.message === "TIMEOUT") {
-          renderSessionStatus("انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.");
-        } else {
-          renderSessionStatus("تم إلغاء تسجيل الدخول أو تعذر الاتصال.");
-        }
-      }
-    }
-
-    async function requestBookOrder(bookId) {
-      const book = BOOKS_CATALOG.find((item) => item.id === bookId);
-      if (!book) return;
-
-      if (!isInsidePiBrowser() || !window.Pi) {
-        window.location.href = PI_NETWORK_APP_LINK;
-        return;
-      }
-
-      try {
-        await Pi.createPayment(
-          {
-            amount: book.pricePi,
-            memo: "Asmar 1972 — " + book.title,
-            metadata: {
-              bookId: book.id,
-              title: book.title,
-              priceUsdLabel: book.priceUsdLabel,
-              author: "KAHLA SALIM"
-            }
-          },
-          {
-            onReadyForServerApproval: function (paymentId) {
-              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
-              });
-            },
-            onReadyForServerCompletion: function (paymentId, txid) {
-              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
-              }).then(() => {
-                showPostPaymentDownloadBanner(book);
-              });
-            },
-            onCancel: function () {
-              renderSessionStatus("تم إلغاء طلب الدفع.");
-            },
-            onError: function (error) {
-              renderSessionStatus("حدث خطأ أثناء معالجة الدفع: " + (error && error.message ? error.message : ""));
-            }
-          }
-        );
-      } catch (err) {
-        renderSessionStatus("تعذر بدء عملية الدفع عبر Pi: " + (err && err.message ? err.message : ""));
-      }
-    }
-
-    function renderBooksGrid() {
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-
-      BOOKS_CATALOG.forEach((book, idx) => {
-        const card = document.createElement("article");
-        card.className = "book-card";
-
-        card.innerHTML = `
-          <div>
-            <div class="cover-frame">
-              <img src="${book.coverSrc}" alt="${book.title}" loading="lazy" onerror="this.style.display='none'" />
-            </div>
-            <h3 class="book-title">${idx + 1}. ${book.title}</h3>
-            <span class="book-price">${book.pricePi} Pi (${book.priceUsdLabel})</span>
-            <div id="details-${book.id}" class="book-details-panel">
-              <div><strong>النوع:</strong> ${book.editionType}</div>
-              <div style="margin-top:4px;">${book.summary}</div>
-            </div>
-          </div>
-          <div class="card-buttons-stack">
-            <button class="btn-order" type="button" onclick="requestBookOrder('${book.id}')">
-              طلب الإصدار
-            </button>
-            <button class="btn-details" type="button" onclick="toggleBookDetails('${book.id}')">
-              تفاصيل الإصدار
-            </button>
-          </div>
-        `;
-
-        grid.appendChild(card);
-      });
-    }
-
-    renderBooksGrid();
-    restoreSavedSession();
-  </script>
-</body>
-</html>
+      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar
