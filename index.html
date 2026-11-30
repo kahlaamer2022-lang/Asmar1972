@@ -613,7 +613,7 @@
         copiedLinkPrefix: "تم نسخ رابط المتجر: ",
         copyPrompt: "انسخ رابط المتجر:",
         footerRights: "جميع الحقوق محفوظة لسليم كحلة",
-        footerPolicy: "<strong>سياسة الخصوصية وحقوق النشر:</strong> لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق."
+        footerPolicy: "سياسة الخصوصية وحقوق النشر: لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق."
       },
       en: {
         dir: "ltr",
@@ -636,7 +636,7 @@
         successTitle: "Completed Successfully",
         successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
         successWithBook: function (title) {
-          return "Payment confirmed and edition \"" + title + "\" downloaded successfully. Thank you for choosing Asmar 1972.";
+          return "Payment confirmed and edition (" + title + ") downloaded successfully. Thank you for choosing Asmar 1972.";
         },
         closeSuccessBtn: "Close Notice",
         sessionCleared: "Session data cleared successfully.",
@@ -647,11 +647,11 @@
         paymentCancelled: "Payment request cancelled.",
         paymentErrorPrefix: "Error while processing payment: ",
         paymentInitErrorPrefix: "Unable to start Pi payment: ",
-        shareText: "Complete Digital Store Pi Ecosystem — Asmar 1972 E-Books & Children's Stories",
+        shareText: "Complete Digital Store Pi Ecosystem - Asmar 1972 E-Books & Children's Stories",
         copiedLinkPrefix: "Store link copied: ",
         copyPrompt: "Copy store link:",
         footerRights: "All Rights Reserved to Salim Kahla",
-        footerPolicy: "<strong>Privacy Policy & Copyright:</strong> Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
+        footerPolicy: "Privacy Policy & Copyright: Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
       },
       fr: {
         dir: "ltr",
@@ -674,7 +674,7 @@
         successTitle: "Opération réussie",
         successDefault: "Paiement Pi confirmé et fichier téléchargé avec succès. Merci pour votre confiance envers Asmar 1972.",
         successWithBook: function (title) {
-          return "Paiement confirmé et édition « " + title + " » téléchargée avec succès. Merci pour votre achat sur Asmar 1972.";
+          return "Paiement confirmé et édition (" + title + ") téléchargée avec succès. Merci pour votre achat sur Asmar 1972.";
         },
         closeSuccessBtn: "Fermer la notification",
         sessionCleared: "Données de session effacées avec succès.",
@@ -685,11 +685,11 @@
         paymentCancelled: "Demande de paiement annulée.",
         paymentErrorPrefix: "Erreur lors du traitement du paiement : ",
         paymentInitErrorPrefix: "Impossible de lancer le paiement Pi : ",
-        shareText: "Boutique Numérique Complète Pi Ecosystem — Asmar 1972 Livres & Histoires",
+        shareText: "Boutique Numérique Complète Pi Ecosystem - Asmar 1972 Livres & Histoires",
         copiedLinkPrefix: "Lien de la boutique copié : ",
         copyPrompt: "Copiez le lien de la boutique :",
         footerRights: "Tous droits réservés à Salim Kahla",
-        footerPolicy: "<strong>Politique de confidentialité et droits d'auteur :</strong> Asmar 1972 ne stocke ni mots de passe ni données financières sensibles ; l'identité et les paiements sont vérifiés directement via le réseau officiel Pi Network. Les données de session sont enregistrées localement et peuvent être effacées à tout moment. Toutes les histoires, livres numériques et créations sont protégés et ne peuvent être republiés ou diffusés sans autorisation écrite préalable."
+        footerPolicy: "Politique de confidentialité et droits d'auteur : Asmar 1972 ne stocke ni mots de passe ni données financières sensibles ; l'identité et les paiements sont vérifiés directement via le réseau officiel Pi Network. Les données de session sont enregistrées localement et peuvent être effacées à tout moment. Toutes les histoires, livres numériques et créations sont protégés et ne peuvent être republiés ou diffusés sans autorisation écrite préalable."
       }
     };
 
@@ -925,181 +925,4 @@
       document.getElementById("authorNameText").textContent = t.authorName;
       document.getElementById("piLoginLabelText").textContent = t.piLoginLabel;
       document.getElementById("shareBtnText").textContent = t.shareBtn;
-      document.getElementById("clearSessionBtnText").textContent = t.clearSessionBtn;
-      document.getElementById("catalogHeadingText").textContent = t.catalogHeading;
-      document.getElementById("countBadgeText").textContent = t.countBadge;
-      document.getElementById("bannerTitleText").textContent = t.bannerTitle;
-      document.getElementById("bannerDownloadLink").textContent = t.bannerDownloadBtn;
-      document.getElementById("successBoxTitleText").textContent = t.successTitle;
-      document.getElementById("closeSuccessBtnText").textContent = t.closeSuccessBtn;
-      document.getElementById("footerRightsText").textContent = t.footerRights;
-
-      const policyBox = document.getElementById("footerPolicyText");
-      policyBox.innerHTML = t.footerPolicy;
-      policyBox.style.textAlign = t.dir === "rtl" ? "right" : "left";
-
-      if (lastOrderedBook) {
-        document.getElementById("bannerBookName").textContent = t.bannerBookPrefix + lastOrderedBook.title;
-        document.getElementById("completionSuccessDetails").textContent = t.successWithBook(lastOrderedBook.title);
-      } else {
-        document.getElementById("completionSuccessDetails").textContent = t.successDefault;
-      }
-
-      renderSessionStatus();
-      renderBooksGrid();
-    }
-
-    function setStoreLanguage(langCode) {
-      if (!UI_TEXTS[langCode]) return;
-      currentLang = langCode;
-      try {
-        localStorage.setItem(LANG_STORAGE_KEY, langCode);
-      } catch (_) {}
-      applyLanguageTexts();
-    }
-
-    function restoreSavedLanguage() {
-      try {
-        const saved = localStorage.getItem(LANG_STORAGE_KEY);
-        if (saved && UI_TEXTS[saved]) {
-          currentLang = saved;
-        }
-      } catch (_) {}
-    }
-
-    function isInsidePiBrowser() {
-      const ua = navigator.userAgent || "";
-      return /PiBrowser/i.test(ua);
-    }
-
-    function renderSessionStatus(customMessage) {
-      const bar = document.getElementById("sessionStatusBar");
-      if (!bar) return;
-      const t = getLangPack();
-      if (customMessage) {
-        bar.textContent = customMessage;
-        return;
-      }
-      if (currentSession && currentSession.username) {
-        bar.textContent = t.manualUserPrefix + currentSession.username;
-      } else {
-        bar.textContent = "";
-      }
-    }
-
-    function restoreSavedSession() {
-      try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        if (raw) {
-          currentSession = JSON.parse(raw);
-        }
-      } catch (_) {
-        currentSession = null;
-      }
-      renderSessionStatus();
-    }
-
-    function closeCompletionBox() {
-      const box = document.getElementById("completionSuccessBox");
-      if (box) {
-        box.classList.remove("active");
-        box.style.display = "none";
-      }
-    }
-
-    function showCompletionSuccessBox(book) {
-      const box = document.getElementById("completionSuccessBox");
-      const detailsEl = document.getElementById("completionSuccessDetails");
-      if (!box || !detailsEl) return;
-      const t = getLangPack();
-      if (book && book.title) {
-        detailsEl.textContent = t.successWithBook(book.title);
-      } else {
-        detailsEl.textContent = t.successDefault;
-      }
-      box.style.display = "block";
-      box.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function clearStoreSession() {
-      const t = getLangPack();
-      currentSession = null;
-      lastOrderedBook = null;
-      try {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-      } catch (_) {}
-      const banner = document.getElementById("topDownloadBanner");
-      if (banner) {
-        banner.classList.remove("active");
-      }
-      closeCompletionBox();
-      renderSessionStatus(t.sessionCleared);
-    }
-
-    function shareStoreLink() {
-      const t = getLangPack();
-      const shareUrl = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: t.shareText, url: shareUrl }).catch(() => {});
-        return;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          renderSessionStatus(t.copiedLinkPrefix + shareUrl);
-        }).catch(() => {
-          prompt(t.copyPrompt, shareUrl);
-        });
-      } else {
-        prompt(t.copyPrompt, shareUrl);
-      }
-    }
-
-    function showPostPaymentDownloadBanner(book) {
-      const t = getLangPack();
-      lastOrderedBook = book;
-      closeCompletionBox();
-      const banner = document.getElementById("topDownloadBanner");
-      const nameEl = document.getElementById("bannerBookName");
-      const linkEl = document.getElementById("bannerDownloadLink");
-      nameEl.textContent = t.bannerBookPrefix + book.title;
-      linkEl.href = book.pdfUrl;
-      banner.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function hideDownloadBannerAfterClick() {
-      const banner = document.getElementById("topDownloadBanner");
-      banner.classList.remove("active");
-      showCompletionSuccessBox(lastOrderedBook);
-    }
-
-    function toggleBookDetails(bookId) {
-      const panel = document.getElementById("details-" + bookId);
-      if (!panel) return;
-
-      if (bookDetailsTimers[bookId]) {
-        clearTimeout(bookDetailsTimers[bookId]);
-        delete bookDetailsTimers[bookId];
-      }
-
-      const willOpen = !panel.classList.contains("open");
-      panel.classList.toggle("open", willOpen);
-
-      if (willOpen) {
-        bookDetailsTimers[bookId] = setTimeout(function () {
-          panel.classList.remove("open");
-          delete bookDetailsTimers[bookId];
-        }, 10000);
-      }
-    }
-
-    function onIncompletePaymentFound(payment) {
-      fetch(PI_BACKEND_URL + "/api/pi/complete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paymentId: payment.identifier,
-          txid: payment.transaction ? payment.transaction.txid : undefined
-        })
-      }).catch(() => {});
+      document.getElementById("clear
