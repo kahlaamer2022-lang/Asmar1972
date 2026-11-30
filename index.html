@@ -514,9 +514,9 @@
 <body>
   <div class="container">
     <div class="lang-switcher-bar" aria-label="Language switcher">
-      <button id="lang-ar" class="lang-btn active" type="button" onclick="setStoreLanguage('ar')">العربية</button>
-      <button id="lang-en" class="lang-btn" type="button" onclick="setStoreLanguage('en')">English</button>
-      <button id="lang-fr" class="lang-btn" type="button" onclick="setStoreLanguage('fr')">Français</button>
+      <button id="lang-ar" class="lang-btn active" type="button" onclick="setStoreLanguage(&#39;ar&#39;)">العربية</button>
+      <button id="lang-en" class="lang-btn" type="button" onclick="setStoreLanguage(&#39;en&#39;)">English</button>
+      <button id="lang-fr" class="lang-btn" type="button" onclick="setStoreLanguage(&#39;fr&#39;)">Français</button>
     </div>
 
     <div id="topDownloadBanner" role="alert">
@@ -570,13 +570,13 @@
   </div>
 
   <script>
-    const PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
-    const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
-    const PI_NETWORK_APP_LINK = "https://minepi.com/Asmar1972";
-    const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
-    const LANG_STORAGE_KEY = "asmar1972_lang_v1";
+    var PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
+    var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
+    var PI_NETWORK_APP_LINK = "https://minepi.com/Asmar1972";
+    var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
+    var LANG_STORAGE_KEY = "asmar1972_lang_v1";
 
-    const UI_TEXTS = {
+    var UI_TEXTS = {
       ar: {
         dir: "rtl",
         langAttr: "ar",
@@ -597,9 +597,6 @@
         bannerDownloadBtn: "تحميل ملف PDF الآن",
         successTitle: "تمت العملية بنجاح",
         successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
-        successWithBook: function (title) {
-          return "تمت عملية الدفع وتحميل إصدار «" + title + "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
-        },
         closeSuccessBtn: "إغلاق الإشعار",
         sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
         manualUserPrefix: "المستخدم المسجل يدوياً: @",
@@ -618,10 +615,10 @@
       en: {
         dir: "ltr",
         langAttr: "en",
-        pageTitle: "Asmar 1972 | Complete Digital Store — Pi Ecosystem",
+        pageTitle: "Asmar 1972 | Complete Digital Store - Pi Ecosystem",
         topBarTitle: "Complete Digital Store",
-        storeSubtitle: "For E-Books & Children's Stories",
-        authorName: "Author & Publisher: Salim Kahla",
+        storeSubtitle: "For E-Books and Children Stories",
+        authorName: "Author and Publisher: Salim Kahla",
         piLoginLabel: "Sign in via:",
         shareBtn: "Share Store Link",
         clearSessionBtn: "Clear Session",
@@ -630,14 +627,11 @@
         orderBtn: "Order Edition",
         detailsBtn: "Edition Details",
         typeLabel: "Type:",
-        bannerTitle: "Payment Confirmed — Your File Is Ready to Download",
+        bannerTitle: "Payment Confirmed - Your File Is Ready to Download",
         bannerBookPrefix: "Edition: ",
         bannerDownloadBtn: "Download PDF Now",
         successTitle: "Completed Successfully",
         successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
-        successWithBook: function (title) {
-          return "Payment confirmed and edition (" + title + ") downloaded successfully. Thank you for choosing Asmar 1972.";
-        },
         closeSuccessBtn: "Close Notice",
         sessionCleared: "Session data cleared successfully.",
         manualUserPrefix: "Signed in manually: @",
@@ -647,53 +641,50 @@
         paymentCancelled: "Payment request cancelled.",
         paymentErrorPrefix: "Error while processing payment: ",
         paymentInitErrorPrefix: "Unable to start Pi payment: ",
-        shareText: "Complete Digital Store Pi Ecosystem - Asmar 1972 E-Books & Children's Stories",
+        shareText: "Complete Digital Store Pi Ecosystem - Asmar 1972 E-Books and Children Stories",
         copiedLinkPrefix: "Store link copied: ",
         copyPrompt: "Copy store link:",
         footerRights: "All Rights Reserved to Salim Kahla",
-        footerPolicy: "Privacy Policy & Copyright: Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
+        footerPolicy: "Privacy Policy and Copyright: Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
       },
       fr: {
         dir: "ltr",
         langAttr: "fr",
-        pageTitle: "Asmar 1972 | Boutique Numérique Complète — Pi Ecosystem",
-        topBarTitle: "Boutique Numérique Complète",
-        storeSubtitle: "Livres Numériques & Histoires pour Enfants",
-        authorName: "Auteur & Éditeur : Salim Kahla",
+        pageTitle: "Asmar 1972 | Boutique Numerique Complete - Pi Ecosystem",
+        topBarTitle: "Boutique Numerique Complete",
+        storeSubtitle: "Livres Numeriques et Histoires pour Enfants",
+        authorName: "Auteur et Editeur : Salim Kahla",
         piLoginLabel: "Connexion via :",
         shareBtn: "Partager le lien de la boutique",
         clearSessionBtn: "Effacer la session",
-        catalogHeading: "Publications Numériques de la Boutique",
+        catalogHeading: "Publications Numeriques de la Boutique",
         countBadge: "Nombre de produits : 9",
-        orderBtn: "Commander l'édition",
-        detailsBtn: "Détails de l'édition",
+        orderBtn: "Commander l edition",
+        detailsBtn: "Details de l edition",
         typeLabel: "Type :",
-        bannerTitle: "Paiement confirmé — Votre fichier est prêt au téléchargement",
-        bannerBookPrefix: "Édition : ",
-        bannerDownloadBtn: "Télécharger le PDF maintenant",
-        successTitle: "Opération réussie",
-        successDefault: "Paiement Pi confirmé et fichier téléchargé avec succès. Merci pour votre confiance envers Asmar 1972.",
-        successWithBook: function (title) {
-          return "Paiement confirmé et édition (" + title + ") téléchargée avec succès. Merci pour votre achat sur Asmar 1972.";
-        },
+        bannerTitle: "Paiement confirme - Votre fichier est pret au telechargement",
+        bannerBookPrefix: "Edition : ",
+        bannerDownloadBtn: "Telecharger le PDF maintenant",
+        successTitle: "Operation reussie",
+        successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
         closeSuccessBtn: "Fermer la notification",
-        sessionCleared: "Données de session effacées avec succès.",
-        manualUserPrefix: "Utilisateur connecté manuellement : @",
+        sessionCleared: "Donnees de session effacees avec succes.",
+        manualUserPrefix: "Utilisateur connecte manuellement : @",
         connectingPi: "Connexion au portefeuille Pi...",
-        timeoutPi: "Délai dépassé. Ouvrez la boutique dans Pi Browser puis réessayez.",
-        cancelledPi: "Connexion annulée ou échec de connexion.",
-        paymentCancelled: "Demande de paiement annulée.",
+        timeoutPi: "Delai depasse. Ouvrez la boutique dans Pi Browser puis reessayez.",
+        cancelledPi: "Connexion annulee ou echec de connexion.",
+        paymentCancelled: "Demande de paiement annulee.",
         paymentErrorPrefix: "Erreur lors du traitement du paiement : ",
         paymentInitErrorPrefix: "Impossible de lancer le paiement Pi : ",
-        shareText: "Boutique Numérique Complète Pi Ecosystem - Asmar 1972 Livres & Histoires",
-        copiedLinkPrefix: "Lien de la boutique copié : ",
+        shareText: "Boutique Numerique Complete Pi Ecosystem - Asmar 1972 Livres et Histoires",
+        copiedLinkPrefix: "Lien de la boutique copie : ",
         copyPrompt: "Copiez le lien de la boutique :",
-        footerRights: "Tous droits réservés à Salim Kahla",
-        footerPolicy: "Politique de confidentialité et droits d'auteur : Asmar 1972 ne stocke ni mots de passe ni données financières sensibles ; l'identité et les paiements sont vérifiés directement via le réseau officiel Pi Network. Les données de session sont enregistrées localement et peuvent être effacées à tout moment. Toutes les histoires, livres numériques et créations sont protégés et ne peuvent être republiés ou diffusés sans autorisation écrite préalable."
+        footerRights: "Tous droits reserves a Salim Kahla",
+        footerPolicy: "Politique de confidentialite et droits d auteur : Asmar 1972 ne stocke ni mots de passe ni donnees financieres sensibles ; l identite et les paiements sont verifies directement via le reseau officiel Pi Network. Les donnees de session sont enregistrees localement et peuvent etre effacees a tout moment. Toutes les histoires, livres numeriques et creations sont proteges et ne peuvent etre republies ou diffuses sans autorisation ecrite prealable."
       }
     };
 
-    const BOOKS_CATALOG = [
+    var BOOKS_CATALOG = [
       {
         id: "book-1",
         title: "قصة دودو و دراجته الحمراء",
@@ -707,12 +698,12 @@
             summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار."
           },
           en: {
-            editionType: "Illustrated Children's Story — Digital PDF",
+            editionType: "Illustrated Children Story - Digital PDF",
             summary: "A joyful childhood adventure with Dodo and his red bicycle in a flower-filled garden."
           },
           fr: {
-            editionType: "Histoire illustrée pour enfants — PDF numérique",
-            summary: "Une joyeuse aventure d'enfance avec Dodo et son vélo rouge dans un jardin fleuri."
+            editionType: "Histoire illustree pour enfants - PDF numerique",
+            summary: "Une joyeuse aventure d enfance avec Dodo et son velo rouge dans un jardin fleuri."
           }
         }
       },
@@ -729,12 +720,12 @@
             summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم."
           },
           en: {
-            editionType: "Children's Story — Digital PDF",
-            summary: "A calm, imaginative night Amer spends at Grandma's under the starlight."
+            editionType: "Children Story - Digital PDF",
+            summary: "A calm, imaginative night Amer spends at Grandma under the starlight."
           },
           fr: {
-            editionType: "Histoire pour enfants — PDF numérique",
-            summary: "Une nuit paisible et pleine d'imagination passée chez grand-mère sous les étoiles."
+            editionType: "Histoire pour enfants - PDF numerique",
+            summary: "Une nuit paisible et pleine d imagination passee chez grand-mere sous les etoiles."
           }
         }
       },
@@ -751,12 +742,12 @@
             summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح."
           },
           en: {
-            editionType: "Children's Story Series — Digital PDF",
+            editionType: "Children Story Series - Digital PDF",
             summary: "A day full of funny moments and teamwork among the joyful trio."
           },
           fr: {
-            editionType: "Série d'histoires pour enfants — PDF numérique",
-            summary: "Une journée pleine de moments drôles et d'entraide entre les héros du trio."
+            editionType: "Serie d histoires pour enfants - PDF numerique",
+            summary: "Une journee pleine de moments droles et d entraide entre les heros du trio."
           }
         }
       },
@@ -773,12 +764,12 @@
             summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر."
           },
           en: {
-            editionType: "Educational Story — Digital PDF",
+            editionType: "Educational Story - Digital PDF",
             summary: "A story blending values, duty, and balance against the lure of appearances."
           },
           fr: {
-            editionType: "Récit éducatif — PDF numérique",
-            summary: "Un récit alliant valeurs, devoir et équilibre face à l'éclat des apparences."
+            editionType: "Recit educatif - PDF numerique",
+            summary: "Un recit alliant valeurs, devoir et equilibre face a l eclat des apparences."
           }
         }
       },
@@ -795,12 +786,12 @@
             summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير."
           },
           en: {
-            editionType: "Children's Story — Digital PDF",
-            summary: "Amer's first steps toward readiness and learning with a little hero's spirit."
+            editionType: "Children Story - Digital PDF",
+            summary: "Amer first steps toward readiness and learning with a little hero spirit."
           },
           fr: {
-            editionType: "Histoire pour enfants — PDF numérique",
-            summary: "Les premiers pas d'Amer vers l'apprentissage avec l'esprit d'un petit héros."
+            editionType: "Histoire pour enfants - PDF numerique",
+            summary: "Les premiers pas d Amer vers l apprentissage avec l esprit d un petit heros."
           }
         }
       },
@@ -817,112 +808,11 @@
             summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة."
           },
           en: {
-            editionType: "Children's Story — Digital PDF",
-            summary: "Amer's passion for racing and challenge alongside his father in an exciting atmosphere."
+            editionType: "Children Story - Digital PDF",
+            summary: "Amer passion for racing and challenge alongside his father in an exciting atmosphere."
           },
           fr: {
-            editionType: "Histoire pour enfants — PDF numérique",
-            summary: "La passion d'Amer pour la course et le défi aux côtés de son père."
+            editionType: "Histoire pour enfants - PDF numerique",
+            summary: "La passion d Amer pour la course et le defi aux cotes de son pere."
           }
         }
-      },
-      {
-        id: "book-7",
-        title: "حكمة الأجداد في التغذية",
-        pricePi: 2,
-        priceUsdLabel: "$6 USD",
-        coverSrc: "حكمة الأجداد في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing",
-        i18n: {
-          ar: {
-            editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
-            summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي."
-          },
-          en: {
-            editionType: "Awareness & Nutrition Book — Digital PDF",
-            summary: "A look at traditional table habits and returning to natural nutritional balance."
-          },
-          fr: {
-            editionType: "Livre de sensibilisation et nutrition — PDF numérique",
-            summary: "Un regard sur les habitudes traditionnelles et l'équilibre nutritionnel naturel."
-          }
-        }
-      },
-      {
-        id: "book-8",
-        title: "كتاب-نصائح في التغذية",
-        pricePi: 2,
-        priceUsdLabel: "$6 USD",
-        coverSrc: "كتاب-نصائح في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing",
-        i18n: {
-          ar: {
-            editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
-            summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة."
-          },
-          en: {
-            editionType: "Practical Nutrition Guide — Digital PDF",
-            summary: "Natural recipes and practical tips built around simple ingredients from nature."
-          },
-          fr: {
-            editionType: "Guide pratique de nutrition — PDF numérique",
-            summary: "Recettes naturelles et conseils pratiques basés sur des ingrédients simples."
-          }
-        }
-      },
-      {
-        id: "book-9",
-        title: "-حاسبة مشاريع البناء-",
-        pricePi: 3,
-        priceUsdLabel: "$9 USD",
-        coverSrc: "-حاسبة مشاريع البناء-.png",
-        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing",
-        i18n: {
-          ar: {
-            editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
-            summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة."
-          },
-          en: {
-            editionType: "Project Cost & Planning Tool — Digital PDF",
-            summary: "A practical guide and tool for controlling costs, budgets, and project planning."
-          },
-          fr: {
-            editionType: "Outil de coûts et gestion de projet — PDF numérique",
-            summary: "Un guide et outil pratique pour maîtriser les coûts, budgets et projets."
-          }
-        }
-      }
-    ];
-
-    let currentLang = "ar";
-    let currentSession = null;
-    let lastOrderedBook = null;
-    const bookDetailsTimers = {};
-
-    if (window.Pi) {
-      Pi.init({ version: "2.0", sandbox: false });
-    }
-
-    function getLangPack() {
-      return UI_TEXTS[currentLang] || UI_TEXTS.ar;
-    }
-
-    function applyLanguageTexts() {
-      const t = getLangPack();
-      document.documentElement.lang = t.langAttr;
-      document.documentElement.dir = t.dir;
-      document.title = t.pageTitle;
-
-      ["ar", "en", "fr"].forEach(function (code) {
-        const btn = document.getElementById("lang-" + code);
-        if (btn) {
-          btn.classList.toggle("active", code === currentLang);
-        }
-      });
-
-      document.getElementById("topBarTitleText").textContent = t.topBarTitle;
-      document.getElementById("storeSubtitleText").textContent = t.storeSubtitle;
-      document.getElementById("authorNameText").textContent = t.authorName;
-      document.getElementById("piLoginLabelText").textContent = t.piLoginLabel;
-      document.getElementById("shareBtnText").textContent = t.shareBtn;
-      document.getElementById("clear
