@@ -651,6 +651,7 @@
 
     let currentSession = null;
     let lastOrderedBook = null;
+    const bookDetailsTimers = {};
 
     if (window.Pi) {
       Pi.init({ version: "2.0", sandbox: false });
@@ -765,8 +766,21 @@
 
     function toggleBookDetails(bookId) {
       const panel = document.getElementById("details-" + bookId);
-      if (panel) {
-        panel.classList.toggle("open");
+      if (!panel) return;
+
+      if (bookDetailsTimers[bookId]) {
+        clearTimeout(bookDetailsTimers[bookId]);
+        delete bookDetailsTimers[bookId];
+      }
+
+      const willOpen = !panel.classList.contains("open");
+      panel.classList.toggle("open", willOpen);
+
+      if (willOpen) {
+        bookDetailsTimers[bookId] = setTimeout(function () {
+          panel.classList.remove("open");
+          delete bookDetailsTimers[bookId];
+        }, 10000);
       }
     }
 
