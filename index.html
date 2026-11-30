@@ -3,975 +3,637 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر رقمي متكامل Pi Ecosystem — Asmar 1972</title>
+  <title>Asmar 1972 | متجر رقمي متكامل Pi Ecosystem</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --purple-dark: #4c1d95;
-      --purple-main: #6d28d9;
+      --purple-dark: #3b0764;
+      --purple-main: #6b21a8;
       --purple-light: #f3e8ff;
-      --green-dark: #065f46;
       --green-main: #15803d;
-      --green-light: #dcfce7;
-      --yellow-dark: #854d0e;
-      --yellow-main: #eab308;
-      --yellow-light: #fef9c3;
-      --bg-page: #f5f3ff;
-      --bg-card: #ffffff;
-      --text-main: #18181b;
-      --text-muted: #52525b;
-      --border-soft: #ddd6fe;
+      --green-bright: #22c55e;
+      --yellow-main: #facc15;
+      --yellow-soft: #fef9c3;
+      --text-dark: #1f2937;
+      --white: #ffffff;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
     body {
-      margin: 0;
-      padding: 0 14px 40px;
-      font-family: Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--purple-light) 0%, var(--bg-page) 35%, var(--green-light) 100%);
-      color: var(--text-main);
-      line-height: 1.65;
+      background: linear-gradient(135deg, #f3e8ff 0%, #fefce8 50%, #dcfce7 100%);
+      color: var(--text-dark);
       min-height: 100vh;
+      padding: 16px;
     }
 
-    #topDownloadBanner {
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* إشعار التحميل العلوي بعد الدفع */
+    #download-banner {
       display: none;
       position: sticky;
       top: 10px;
-      z-index: 999;
-      max-width: 1040px;
-      margin: 12px auto 0;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
-      color: #ffffff;
-      border: 2px solid var(--yellow-main);
-      box-shadow: 0 8px 24px rgba(6, 95, 70, 0.25);
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--green-main), #16a34a);
+      color: var(--white);
+      border: 3px solid var(--yellow-main);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
     }
 
-    #topDownloadBanner.active {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    #download-banner h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+      color: var(--yellow-soft);
     }
 
-    .banner-title {
-      font-weight: bold;
-      font-size: 1rem;
-      color: var(--yellow-light);
-    }
-
-    .banner-link {
+    #download-link-btn {
       display: inline-block;
-      padding: 8px 16px;
-      border-radius: 10px;
+      margin-top: 8px;
       background: var(--yellow-main);
       color: var(--purple-dark);
       font-weight: bold;
-      text-decoration: none;
-      border: 1px solid var(--yellow-light);
-    }
-
-    .wrap {
-      max-width: 1040px;
-      margin: 16px auto 0;
-    }
-
-    .header-box {
-      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-main) 65%, var(--green-dark) 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 18px;
-      border: 2px solid var(--yellow-main);
-      box-shadow: 0 6px 20px rgba(76, 29, 149, 0.16);
-    }
-
-    .ecosystem-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--yellow-light);
-      color: var(--purple-dark);
-      font-weight: bold;
-      font-size: 0.9rem;
-      border: 1px solid var(--yellow-main);
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 1.95rem;
-      color: #ffffff;
-    }
-
-    .author-line {
-      margin: 6px 0 14px;
-      color: var(--yellow-light);
-      font-weight: bold;
-      font-size: 0.98rem;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
+      padding: 10px 22px;
       border-radius: 10px;
-      font-weight: bold;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      text-decoration: none;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
-    button:active {
+    /* 1. الشريط العلوي */
+    .top-ecosystem-bar {
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
+      color: var(--yellow-main);
+      border: 2px solid var(--yellow-main);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(59, 7, 100, 0.2);
+    }
+
+    /* 2. بطاقة التعريف والهوية */
+    .hero-card {
+      background: var(--white);
+      border: 2px solid var(--purple-main);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(107, 33, 168, 0.12);
+    }
+
+    .brand-pill {
+      display: inline-block;
+      background: var(--yellow-main);
+      color: var(--purple-dark);
+      border: 2px solid var(--purple-dark);
+      font-size: 1.5rem;
+      font-weight: 900;
+      padding: 6px 26px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .store-subtitle {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .author-name {
+      font-size: 0.98rem;
+      color: var(--green-main);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .author-en-pill {
+      display: inline-block;
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--purple-main);
+      padding: 4px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      direction: ltr;
+    }
+
+    /* 3. الأزرار الرئيسية حسب الترتيب في الورقة */
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 2px solid transparent;
+    }
+
+    .main-btn:active {
       transform: scale(0.98);
     }
 
     .btn-pi-login {
-      padding: 10px 18px;
-      background: var(--yellow-main);
-      color: var(--purple-dark);
-      border: 2px solid var(--yellow-light);
-      font-size: 0.95rem;
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
+      color: var(--yellow-main);
+      border-color: var(--yellow-main);
     }
 
     .btn-share {
-      padding: 10px 16px;
       background: var(--green-main);
-      color: #ffffff;
-      border: 1px solid var(--green-light);
-      font-size: 0.9rem;
+      color: var(--white);
+      border-color: #14532d;
     }
 
-    .btn-clear-session {
-      padding: 10px 16px;
-      background: var(--purple-light);
+    .btn-clear {
+      background: var(--yellow-soft);
       color: var(--purple-dark);
-      border: 1px solid var(--yellow-main);
+      border-color: var(--purple-main);
+    }
+
+    #auth-status {
+      margin-top: 10px;
       font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-main);
     }
 
-    .user-bar {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(254, 249, 195, 0.45);
-      color: #ffffff;
-      font-size: 0.92rem;
-    }
-
-    .catalog-box {
-      background: var(--bg-card);
-      border: 2px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 4px 16px rgba(76, 29, 149, 0.08);
-    }
-
-    .catalog-heading {
-      margin: 0 0 6px;
-      color: var(--purple-dark);
-      font-size: 1.35rem;
-    }
-
-    .catalog-sub {
-      margin: 0 0 18px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-
-    .book-card {
-      background: #ffffff;
-      border: 2px solid var(--border-soft);
-      border-top: 5px solid var(--purple-main);
-      border-radius: 14px;
+    /* 4. عنوان قسم الإصدارات وعدد المنتجات */
+    .catalog-header {
+      background: var(--purple-dark);
+      color: var(--white);
+      border: 2px solid var(--green-bright);
+      border-radius: 16px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      text-align: center;
+      margin-bottom: 18px;
     }
 
-    .cover-frame {
-      width: 100%;
-      height: 220px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--purple-light);
-      border: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cover-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .book-title {
-      margin: 10px 0 6px;
-      font-size: 1.08rem;
-      color: var(--purple-dark);
-    }
-
-    .book-price {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--yellow-light);
-      color: var(--yellow-dark);
-      border: 1px solid var(--yellow-main);
-      font-weight: bold;
-      font-size: 0.85rem;
+    .catalog-header h2 {
+      font-size: 1.25rem;
+      color: var(--yellow-main);
       margin-bottom: 8px;
     }
 
-    .book-details-panel {
-      display: none;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--purple-light);
-      border: 1px dashed var(--purple-main);
+    .count-badge {
+      display: inline-block;
+      background: var(--green-main);
+      color: var(--white);
+      border: 1.5px solid var(--yellow-main);
+      padding: 4px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* شبكة المنتجات التسعة */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 2px solid var(--purple-main);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-tag {
+      align-self: flex-start;
+      background: var(--yellow-soft);
       color: var(--purple-dark);
-      font-size: 0.88rem;
+      border: 1px solid var(--yellow-main);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
 
-    .book-details-panel.open {
-      display: block;
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
-    .actions-stack {
+    .product-price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--green-main);
+      margin-bottom: 14px;
+    }
+
+    .product-buttons {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
     .btn-order {
-      width: 100%;
-      padding: 10px 14px;
       background: var(--green-main);
-      color: #ffffff;
-      border: 1px solid var(--green-dark);
+      color: var(--white);
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 800;
       font-size: 0.95rem;
-    }
-
-    .btn-order:hover {
-      background: var(--green-dark);
+      cursor: pointer;
     }
 
     .btn-details {
-      width: 100%;
-      padding: 8px 12px;
-      background: var(--yellow-light);
+      background: var(--purple-light);
       color: var(--purple-dark);
-      border: 1px solid var(--yellow-main);
-      font-size: 0.88rem;
+      border: 1.5px solid var(--purple-main);
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .modal-backdrop {
+    /* نافذة تفاصيل الإصدار */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 1000;
-      background: rgba(24, 24, 27, 0.65);
+      background: rgba(24, 6, 44, 0.72);
+      z-index: 2000;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      max-width: 460px;
+    .modal-box {
+      background: var(--white);
+      border: 3px solid var(--yellow-main);
+      border-radius: 18px;
+      max-width: 440px;
       width: 100%;
-      background: #ffffff;
-      border-radius: 16px;
       padding: 20px;
-      border: 2px solid var(--purple-main);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      text-align: right;
     }
 
-    .modal-card h3 {
-      margin: 0 0 8px;
+    .modal-box h3 {
       color: var(--purple-dark);
+      margin-bottom: 10px;
     }
 
-    .modal-card p {
-      margin: 0 0 16px;
-      color: var(--text-muted);
+    .modal-box p {
+      line-height: 1.6;
+      margin-bottom: 14px;
+      color: #374151;
     }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-install-pi {
-      flex: 1;
-      padding: 10px 14px;
-      background: var(--purple-main);
-      color: #ffffff;
+    .modal-close {
+      width: 100%;
+      background: var(--purple-dark);
+      color: var(--yellow-main);
       border: none;
-      text-align: center;
-      text-decoration: none;
+      padding: 10px;
       border-radius: 10px;
-      font-weight: bold;
-    }
-
-    .btn-close-modal {
-      padding: 10px 14px;
-      background: var(--yellow-light);
-      color: var(--purple-dark);
-      border: 1px solid var(--yellow-main);
-    }
-.toolbar {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 12px !important;
-      margin-top: 16px !important;
-    }
-
-    .toolbar button,
-    .toolbar a,
-    .btn-pi-login {
-      min-height: 44px !important;
-      padding: 10px 18px !important;
-      border-radius: 12px !important;
-      font-size: 0.98rem !important;
-      font-weight: 700 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 8px !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-    }
-
-    .toolbar button:hover,
-    .btn-pi-login:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16) !important;
-    }
-
-    .books-grid,
-    .catalog-grid,
-    .products-grid,
-    #booksGrid,
-    #catalogGrid {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 22px !important;
-      padding: 18px 0 32px !important;
-      align-items: stretch !important;
-    }
-
-    @media (max-width: 960px) {
-      .books-grid,
-      .catalog-grid,
-      .products-grid,
-      #booksGrid,
-      #catalogGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 16px !important;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .books-grid,
-      .catalog-grid,
-      .products-grid,
-      #booksGrid,
-      #catalogGrid {
-        grid-template-columns: 1fr !important;
-        gap: 14px !important;
-      }
-    }
-
-    .book-card,
-    .product-card,
-    .card {
-      border-radius: 18px !important;
-      padding: 16px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 12px !important;
-      box-shadow: 0 8px 22px rgba(45, 18, 85, 0.08) !important;
-    }
-
-    .book-card img,
-    .product-card img,
-    .card img {
-      width: 100% !important;
-      height: 250px !important;
-      object-fit: cover !important;
-      border-radius: 14px !important;
-      display: block !important;
-    }
-
-    body {
-      font-size: 16px !important;
-      line-height: 1.65 !important;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
-      line-height: 1.3 !important;
-      margin-bottom: 10px !important;
-    }
-
-    h2 {
-      font-size: clamp(1.35rem, 2.4vw, 1.85rem) !important;
-      line-height: 1.35 !important;
-      margin-bottom: 10px !important;
-    }
-
-    h3 {
-      font-size: clamp(1.1rem, 1.8vw, 1.35rem) !important;
-      line-height: 1.4 !important;
-      margin-bottom: 8px !important;
-    }
-
-    p {
-      margin-bottom: 10px !important;
-    }
-/* إصلاح تناسق النصوص والعبارات والأزرار في متجر Asmar 1972 */
-    .header-box,
-    .author-line,
-    .ecosystem-badge,
-    .header-box h1,
-    .header-box p,
-    .header-box div {
-      max-width: 100% !important;
-      white-space: normal !important;
-      word-break: normal !important;
-      overflow-wrap: normal !important;
-      line-height: 1.45 !important;
-    }
-
-    .author-line {
-      display: block !important;
-      text-align: center !important;
-      font-size: 1.05rem !important;
-      margin-top: 8px !important;
-    }
-
-    .toolbar {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 10px !important;
-      margin-top: 16px !important;
-      width: 100% !important;
-    }
-
-    .toolbar button,
-    .toolbar a,
-    .btn-pi-login {
-      width: auto !important;
-      flex: 0 1 auto !important;
-      min-height: 42px !important;
-      padding: 9px 16px !important;
-      border-radius: 12px !important;
-      font-size: 0.92rem !important;
-      font-weight: 700 !important;
-      white-space: nowrap !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 6px !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-    }
-
-    .toolbar button:hover,
-    .btn-pi-login:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16) !important;
-    }
-
-    .books-grid,
-    .catalog-grid,
-    .products-grid,
-    #booksGrid,
-    #catalogGrid {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 22px !important;
-      padding: 18px 0 32px !important;
-      align-items: stretch !important;
-    }
-
-    @media (max-width: 960px) {
-      .books-grid,
-      .catalog-grid,
-      .products-grid,
-      #booksGrid,
-      #catalogGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 16px !important;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .books-grid,
-      .catalog-grid,
-      .products-grid,
-      #booksGrid,
-      #catalogGrid {
-        grid-template-columns: 1fr !important;
-        gap: 14px !important;
-      }
-
-      .toolbar button,
-      .toolbar a,
-      .btn-pi-login {
-        white-space: normal !important;
-        text-align: center !important;
-      }
-    }
-
-    .book-card,
-    .product-card,
-    .card {
-      border-radius: 18px !important;
-      padding: 16px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 12px !important;
-      box-shadow: 0 8px 22px rgba(45, 18, 85, 0.08) !important;
-    }
-
-    .book-card img,
-    .product-card img,
-    .card img {
-      width: 100% !important;
-      height: 250px !important;
-      object-fit: cover !important;
-      border-radius: 14px !important;
-      display: block !important;
-    }
-
-    body {
-      font-size: 16px !important;
-      line-height: 1.65 !important;
-    }
-
-    h1 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem) !important;
-      line-height: 1.35 !important;
-      margin-bottom: 10px !important;
-      white-space: normal !important;
-      word-break: normal !important;
-    }
-
-    h2 {
-      font-size: clamp(1.3rem, 2.2vw, 1.8rem) !important;
-      line-height: 1.35 !important;
-      margin-bottom: 10px !important;
-    }
-
-    h3 {
-      font-size: clamp(1.08rem, 1.7vw, 1.3rem) !important;
-      line-height: 1.4 !important;
-      margin-bottom: 8px !important;
-    }
-
-    p {
-      margin-bottom: 10px !important;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div id="topDownloadBanner" role="alert">
-    <div>
-      <div class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
-      <div id="bannerBookName"></div>
+  <div class="container">
+    <!-- إشعار التحميل العلوي يظهر بعد الدفع ويختفي عند الضغط على التحميل -->
+    <div id="download-banner">
+      <h3>تم الدفع بنجاح! نسختك جاهزة للتحميل</h3>
+      <p id="purchased-title"></p>
+      <a id="download-link-btn" href="#" target="_blank" onclick="hideDownloadBanner()">اضغط هنا لتحميل ملف PDF الآن</a>
     </div>
-    <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer" onclick="hideDownloadBannerAfterClick()">
-      تحميل ملف PDF الآن
-    </a>
-  </div>
 
-  <div class="wrap">
-    <header class="header-box">
-      <div class="ecosystem-badge">متجر رقمي متكامل Pi Ecosystem</div>
-      <h1>Asmar 1972 للكتب الإلكترونية وقصص الأطفال</h1>
-      <div class="author-line">المؤلف والناشر: سليم كحلة (KAHLA SALIM)</div>
+    <!-- 1. الشريط العلوي -->
+    <header class="top-ecosystem-bar">
+      متجر رقمي متكامل Pi Ecosystem
+    </header>
 
-      <div class="toolbar">
-        <button id="manualLoginBtn" class="btn-pi-login" type="button" onclick="handleManualPiLogin()">
-          تسجيل الدخول عبر Pi
+    <!-- 2. بطاقة التعريف والأزرار الرئيسية -->
+    <section class="hero-card">
+      <div class="brand-pill">Asmar 1972</div>
+      <div class="store-subtitle">للكتب الإلكترونية وقصص الأطفال</div>
+      <div class="author-name">المؤلف والناشر: سليم كحلة</div>
+      <div class="author-en-pill">KAHLA SALIM</div>
+
+      <!-- 3. الأزرار الرئيسية حسب ترتيب الرسم -->
+      <div class="actions-stack">
+        <button id="pi-login-btn" class="main-btn btn-pi-login" onclick="manualPiLogin()">
+          تسجيل الدخول عبر Pi Browser
         </button>
-        <button class="btn-share" type="button" onclick="shareStoreLink()">
+        <button class="main-btn btn-share" onclick="shareStoreLink()">
           مشاركة رابط المتجر
         </button>
-        <button class="btn-clear-session" type="button" onclick="clearStoreSession()">
+        <button class="main-btn btn-clear" onclick="clearSession()">
           مسح الجلسة
         </button>
       </div>
+      <div id="auth-status"></div>
+    </section>
 
-      <div id="sessionStatusBar" class="user-bar">
-        حالة الجلسة: غير مسجل الدخول بعد (اضغط «تسجيل الدخول عبر Pi» يدوياً عند الحاجة).
-      </div>
-    </header>
+    <!-- 4. قسم الإصدارات الرقمية -->
+    <section class="catalog-header">
+      <h2>إصدارات المتجر الرقمية</h2>
+      <div class="count-badge">عدد المنتجات: 9</div>
+    </section>
 
-    <main class="catalog-box">
-      <h2 class="catalog-heading">إصدارات المتجر الرقمية (9 منتجات)</h2>
-      <p class="catalog-sub">اختر الإصدار المطلوب لعرض تفاصيله أو طلب الشراء عبر Pi داخل متصفح Pi Browser.</p>
-      <div id="booksGrid" class="books-grid"></div>
-    </main>
+    <main id="products-grid" class="products-grid"></main>
   </div>
 
-  <div id="piBrowserRedirectModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card">
-      <h3>متصفح Pi Browser مطلوب لإتمام الطلب</h3>
-      <p>
-        لإتمام طلب الإصدار وربط الدفع عبر عملة Pi، يُرجى فتح المتجر وتنزيل متصفح Pi Browser الرسمي.
-      </p>
-      <div class="modal-actions">
-        <a id="piBrowserDownloadUrl" class="btn-install-pi" href="https://minepi.com/pi-browser/" target="_blank" rel="noopener noreferrer">
-          تنزيل متصفح Pi Browser
-        </a>
-        <button class="btn-close-modal" type="button" onclick="closePiBrowserModal()">
-          إغلاق
-        </button>
-      </div>
+  <!-- نافذة تفاصيل الإصدار -->
+  <div id="details-modal" class="modal-overlay" onclick="closeDetailsModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <p><strong>السعر:</strong> <span id="modal-price"></span> Pi</p>
+      <button class="modal-close" onclick="closeDetailsModal()">إغلاق</button>
     </div>
   </div>
 
   <script>
-    const PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
-    const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
-    const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
+    const BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
+    const PI_BROWSER_DOWNLOAD_URL = "https://minepi.com/get";
 
-    const BOOKS_CATALOG = [
+    // قائمة المنتجات التسعة (ضع روابط Google Drive المباشرة مكان # في حقل downloadUrl)
+    const PRODUCTS = [
       {
         id: "book-1",
-        title: "قصة دودو و دراجته الحمراء",
-        pricePi: 1,
-        priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
-        summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
-        coverSrc: "قصة دودو و دراجته الحمراء.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "هميمة وبدعة: بريق الذهب وصدى الواجب",
+        price: 1.5,
+        details: "قصة أطفال تربوية مصورة بصيغة PDF تعزز قيم الأمانة والواجب بأسلوب شيق ومناسب للناشئة.",
+        downloadUrl: "#"
       },
       {
         id: "book-2",
-        title: "عامر و ليلة النجوم عند الجدة",
-        pricePi: 1,
-        priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم.",
-        coverSrc: "عامر و ليلة النجوم عند الجدة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "دودو ودراجته الحمراء",
+        price: 1.0,
+        details: "مغامرة ممتعة للأطفال حول الشجاعة والمثابرة والتعاون مع الأصدقاء.",
+        downloadUrl: "#"
       },
       {
         id: "book-3",
-        title: "مغامرات الثلاثي المرح",
-        pricePi: 1.5,
-        priceUsdLabel: "$4 USD",
-        editionType: "سلسلة قصص أطفال — إصدار رقمي PDF",
-        summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح.",
-        coverSrc: "مغامرات الثلاثي المرح.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "عامر البطل الصغير",
+        price: 1.0,
+        details: "قصة ملهمة للأطفال تشجع على الثقة بالنفس ومساعدة الآخرين في المواقف اليومية.",
+        downloadUrl: "#"
       },
       {
         id: "book-4",
-        title: "هميمة و بدعة",
-        pricePi: 1.5,
-        priceUsdLabel: "$4 USD",
-        editionType: "قصة تربوية — إصدار رقمي PDF",
-        summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر.",
-        coverSrc: "هميمة و بدعة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "عامر وبطولة الدراجة النارية",
+        price: 1.2,
+        details: "حكاية حماسية حول الروح الرياضية والانضباط واحترام قواعد السلامة.",
+        downloadUrl: "#"
       },
       {
         id: "book-5",
-        title: "عامر البطل الصغير",
-        pricePi: 1,
-        priceUsdLabel: "$3 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير.",
-        coverSrc: "عامر البطل الصغير.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "عامر وليلة النجوم عند الجدة",
+        price: 1.0,
+        details: "قصة دافئة تروي حكايات الأجداد وتأمل السماء والنجوم في أجواء عائلية.",
+        downloadUrl: "#"
       },
       {
         id: "book-6",
-        title: "عامر و بطولة الدراجة النارية",
-        pricePi: 1.5,
-        priceUsdLabel: "$4 USD",
-        editionType: "قصة أطفال — إصدار رقمي PDF",
-        summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة.",
-        coverSrc: "عامر و بطولة الدراجة النارية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing"
+        category: "قصة أطفال مصورة",
+        title: "مغامرات الثلاثي المرح",
+        price: 1.2,
+        details: "سلسلة مواقف طريفة ومفيدة لثلاثة أصدقاء يتعلمون حل المشكلات بروح الفريق.",
+        downloadUrl: "#"
       },
       {
         id: "book-7",
+        category: "التغذية والصحة",
         title: "حكمة الأجداد في التغذية",
-        pricePi: 2,
-        priceUsdLabel: "$6 USD",
-        editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
-        summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي.",
-        coverSrc: "حكمة الأجداد في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing"
+        price: 2.0,
+        details: "كتاب إلكتروني يجمع العادات الغذائية الأصيلة وفوائد الأغذية الطبيعية المتوارثة.",
+        downloadUrl: "#"
       },
       {
         id: "book-8",
-        title: "كتاب-نصائح في التغذية",
-        pricePi: 2,
-        priceUsdLabel: "$6 USD",
-        editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
-        summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة.",
-        coverSrc: "كتاب-نصائح في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing"
+        category: "الصحة والطبيعة",
+        title: "دليل الطب الطبيعي: وصفات وتركيبات لصحة وحيوية",
+        price: 2.5,
+        details: "دليل عملي منظم يضم وصفات وتركيبات طبيعية لتعزيز الحيوية والصحة اليومية.",
+        downloadUrl: "#"
       },
       {
         id: "book-9",
-        title: "-حاسبة مشاريع البناء-",
-        pricePi: 3,
-        priceUsdLabel: "$9 USD",
-        editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
-        summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة.",
-        coverSrc: "-حاسبة مشاريع البناء-.png",
-        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing"
+        category: "أدوات عملية",
+        title: "حاسبة مشاريع البناء",
+        price: 3.0,
+        details: "أداة عملية مبسطة تساعد في تقدير وحساب متطلبات وتكاليف مشاريع البناء.",
+        downloadUrl: "#"
       }
     ];
 
-    let currentSession = null;
+    let currentUser = null;
 
+    // تهيئة Pi SDK دون تسجيل دخول تلقائي
     if (window.Pi) {
-      Pi.init({ version: "2.0", sandbox: false });
-    }
-
-    function isInsidePiBrowser() {
-      const ua = navigator.userAgent || "";
-     return /PiBrowser/i.test(ua);
-    }
-
-    function renderSessionStatus() {
-      const bar = document.getElementById("sessionStatusBar");
-      if (currentSession && currentSession.username) {
-        bar.textContent = "المستخدم المسجل يدوياً: " + currentSession.username;
-      } else {
-        bar.textContent = "حالة الجلسة: غير مسجل الدخول بعد (اضغط «تسجيل الدخول عبر Pi» يدوياً عند الحاجة).";
+      try {
+        window.Pi.init({ version: "2.0", sandbox: true }); // اجعل sandbox: false عند الإطلاق الرسمي على Mainnet
+      } catch (e) {
+        console.warn("Pi SDK init warning:", e);
       }
     }
 
-    function restoreSavedSession() {
-      try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        if (raw) {
-          currentSession = JSON.parse(raw);
-        }
-      } catch (_) {
-        currentSession = null;
-      }
-      renderSessionStatus();
+    function isPiBrowser() {
+      return /PiBrowser/i.test(navigator.userAgent) || Boolean(window.Pi && typeof window.Pi.authenticate === "function");
     }
 
-    function clearStoreSession() {
-      currentSession = null;
-      try {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-      } catch (_) {}
-      hideDownloadBannerAfterClick();
-      renderSessionStatus();
-      alert("تم مسح بيانات الجلسة بنجاح.");
+    // رسم بطاقات المنتجات التسعة
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = PRODUCTS.map(product => `
+        <article class="product-card">
+          <div>
+            <span class="product-tag">${product.category}</span>
+            <h3 class="product-title">${product.title}</h3>
+            <div class="product-price">السعر: ${product.price} Pi</div>
+          </div>
+          <div class="product-buttons">
+            <button class="btn-order" onclick="orderProduct('${product.id}')">طلب الإصدار</button>
+            <button class="btn-details" onclick="openDetailsModal('${product.id}')">تفاصيل الإصدار</button>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function shareStoreLink() {
-      const shareUrl = window.location.href;
-      const shareText = "متجر رقمي متكامل Pi Ecosystem — Asmar 1972 للكتب الإلكترونية وقصص الأطفال";
-      if (navigator.share) {
-        navigator.share({ title: shareText, url: shareUrl }).catch(() => {});
+    // تسجيل الدخول اليدوي فقط عند الضغط على الزر
+    async function manualPiLogin() {
+      if (!isPiBrowser()) {
+        window.location.href = PI_BROWSER_DOWNLOAD_URL;
         return;
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          alert("تم نسخ رابط المتجر: " + shareUrl);
-        }).catch(() => {
-          prompt("انسخ رابط المتجر:", shareUrl);
-        });
-      } else {
-        prompt("انسخ رابط المتجر:", shareUrl);
+      const statusEl = document.getElementById("auth-status");
+      statusEl.textContent = "جاري الاتصال بمحفظة Pi...";
+      try {
+        const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+        currentUser = auth.user;
+        localStorage.setItem("asmar_pi_user", JSON.stringify(currentUser));
+        statusEl.textContent = `مرحباً بك: @${currentUser.username}`;
+      } catch (err) {
+        statusEl.textContent = "تم إلغاء تسجيل الدخول أو تعذر الاتصال.";
       }
     }
 
-    function openPiBrowserModal() {
-      const modal = document.getElementById("piBrowserRedirectModal");
-      document.getElementById("piBrowserDownloadUrl").href = PI_BROWSER_DOWNLOAD_LINK;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-    }
+    // طلب الإصدار أو التوجيه لتنزيل Pi Browser للزوار من متصفحات خارجية
+    async function orderProduct(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
 
-    function closePiBrowserModal() {
-      const modal = document.getElementById("piBrowserRedirectModal");
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    }
+      if (!isPiBrowser()) {
+        window.location.href = PI_BROWSER_DOWNLOAD_URL;
+        return;
+      }
 
-    function showPostPaymentDownloadBanner(book) {
-      const banner = document.getElementById("topDownloadBanner");
-      const nameEl = document.getElementById("bannerBookName");
-      const linkEl = document.getElementById("bannerDownloadLink");
-      nameEl.textContent = "الإصدار: " + book.title;
-      linkEl.href = book.pdfUrl;
-      banner.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+      if (!currentUser) {
+        await manualPiLogin();
+        if (!currentUser) return;
+      }
 
-    function hideDownloadBannerAfterClick() {
-      const banner = document.getElementById("topDownloadBanner");
-      banner.classList.remove("active");
-    }
-
-    function toggleBookDetails(bookId) {
-      const panel = document.getElementById("details-" + bookId);
-      if (panel) {
-        panel.classList.toggle("open");
+      try {
+        window.Pi.createPayment(
+          {
+            amount: product.price,
+            memo: `شراء: ${product.title} - Asmar 1972`,
+            metadata: { productId: product.id, title: product.title }
+          },
+          {
+            onReadyForServerApproval: async function (paymentId) {
+              await fetch(`${BACKEND_URL}/approve`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId })
+              });
+            },
+            onReadyForServerCompletion: async function (paymentId, txid) {
+              await fetch(`${BACKEND_URL}/complete`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId, txid })
+              });
+              showDownloadBanner(product);
+            },
+            onCancel: function () {
+              alert("تم إلغاء عملية الدفع.");
+            },
+            onError: function (error) {
+              alert("حدث خطأ أثناء الدفع: " + error.message);
+            }
+          }
+        );
+      } catch (e) {
+        alert("يرجى فتح المتجر داخل تطبيق Pi Browser لإتمام الدفع.");
       }
     }
 
     function onIncompletePaymentFound(payment) {
-      fetch(PI_BACKEND_URL + "/api/pi/complete", {
+      return fetch(`${BACKEND_URL}/complete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paymentId: payment.identifier,
-          txid: payment.transaction ? payment.transaction.txid : undefined
-        })
-      }).catch(() => {});
-    }
-
-    async function handleManualPiLogin() {
-      if (!isInsidePiBrowser() || !window.Pi) {
-        openPiBrowserModal();
-        return;
-      }
-      try {
-        const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
-        currentSession = {
-          username: auth.user.username,
-          uid: auth.user.uid
-        };
-        try {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession));
-        } catch (_) {}
-        renderSessionStatus();
-      } catch (err) {
-        alert("تعذر إتمام تسجيل الدخول عبر Pi: " + (err && err.message ? err.message : ""));
-      }
-    }
-async function requestBookOrder(bookId) {
-      const book = BOOKS_CATALOG.find((item) => item.id === bookId);
-      if (!book) return;
-
-      if (!isInsidePiBrowser() || !window.Pi) {
-        window.open("https://minepi.com/pi-browser/", "_blank", "noopener,noreferrer");
-        return;
-      }
-
-      try {
-        await Pi.createPayment(
-          {
-            amount: book.pricePi,
-            memo: "Asmar 1972 — " + book.title,
-            metadata: {
-              bookId: book.id,
-              title: book.title,
-              priceUsdLabel: book.priceUsdLabel,
-              author: "KAHLA SALIM"
-            }
-          },
-          {
-            onReadyForServerApproval: function (paymentId) {
-              return fetch(PI_BACKEND_URL + "/api/pi/approve", {               method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
-              });
-            },
-            onReadyForServerCompletion: function (paymentId, txid) {
-              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
-              }).then(() => {
-                showPostPaymentDownloadBanner(book);
-              });
-            },
-            onCancel: function () {
-              alert("تم إلغاء طلب الدفع.");
-            },
-            onError: function (error) {
-              alert("حدث خطأ أثناء معالجة الدفع: " + (error && error.message ? error.message : ""));
-            }
-          }
-        );
-      } catch (err) {
-        alert("تعذر بدء عملية الدفع عبر Pi: " + (err && err.message ? err.message : ""));
-      }
-    }
-
-    function renderBooksGrid() {
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-
-      BOOKS_CATALOG.forEach((book, idx) => {
-        const card = document.createElement("article");
-        card.className = "book-card";
-
-        card.innerHTML = `
-          <div>
-            <div class="cover-frame">
-              <img src="${book.coverSrc}" alt="${book.title}" loading="lazy" onerror="this.style.display='none'" />
-            </div>
-            <h3 class="book-title">${idx + 1}. ${book.title}</h3>
-            <span class="book-price">${book.pricePi} Pi (${book.priceUsdLabel})</span>
-            <div id="details-${book.id}" class="book-details-panel">
-              <div><strong>النوع:</strong> ${book.editionType}</div>
-              <div style="margin-top:4px;">${book.summary}</div>
-            </div>
-          </div>
-          <div class="actions-stack">
-            <button class="btn-order" type="button" onclick="requestBookOrder('${book.id}')">
-              طلب الإصدار
-            </button>
-            <button class="btn-details" type="button" onclick="toggleBookDetails('${book.id}')">
-              تفاصيل الإصدار
-            </button>
-          </div>
-        `;
-
-        grid.appendChild(card);
+        body: JSON.stringify({ paymentId: payment.identifier, txid: payment.transaction?.txid || "" })
       });
     }
 
-    renderBooksGrid();
-    restoreSavedSession();
+    function showDownloadBanner(product) {
+      const banner = document.getElementById("download-banner");
+      document.getElementById("purchased-title").textContent = product.title;
+      const linkBtn = document.getElementById("download-link-btn");
+      linkBtn.href = product.downloadUrl;
+      banner.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideDownloadBanner() {
+      setTimeout(() => {
+        document.getElementById("download-banner").style.display = "none";
+      }, 400);
+    }
+
+    function openDetailsModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      document.getElementById("modal-title").textContent = product.title;
+      document.getElementById("modal-desc").textContent = product.details;
+      document.getElementById("modal-price").textContent = product.price;
+      document.getElementById("details-modal").style.display = "flex";
+    }
+
+    function closeDetailsModal() {
+      document.getElementById("details-modal").style.display = "none";
+    }
+
+    async function shareStoreLink() {
+      const shareData = {
+        title: "Asmar 1972 للكتب الإلكترونية وقصص الأطفال",
+        text: "تصفح إصدارات المؤلف سليم كحلة الرقمية على شبكة Pi Ecosystem",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        alert("تم نسخ رابط المتجر بنجاح!");
+      }
+    }
+
+    function clearSession() {
+      currentUser = null;
+      localStorage.removeItem("asmar_pi_user");
+      sessionStorage.clear();
+      document.getElementById("auth-status").textContent = "تم مسح الجلسة بنجاح.";
+      document.getElementById("download-banner").style.display = "none";
+    }
+
+    renderProducts();
   </script>
 </body>
 </html>
