@@ -40,7 +40,6 @@
       margin: 0 auto;
     }
 
-    /* إشعار التحميل العلوي يظهر بعد الدفع ويختفي عند الضغط على التحميل */
     #topDownloadBanner {
       display: none;
       position: sticky;
@@ -79,12 +78,12 @@
       border: 1.5px solid var(--purple-dark);
     }
 
-    /* 1. الشريط العلوي */
+    /* 1. الشريط العلوي: متجر رقمي متكامل Pi Ecosystem */
     .top-ecosystem-bar {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
       color: var(--yellow-main);
       border: 2px solid var(--yellow-main);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px 20px;
       text-align: center;
       font-size: 1.2rem;
@@ -93,13 +92,26 @@
       box-shadow: 0 4px 12px rgba(59, 7, 100, 0.2);
     }
 
-    /* 2. بطاقة التعريف والهوية */
+    .ecosystem-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--yellow-soft);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--yellow-main);
+      padding: 3px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    /* 2. بطاقة التعريف والأزرار الرئيسية */
     .hero-card {
       max-width: 640px;
       margin: 0 auto 18px;
       background: var(--white);
       border: 2px solid var(--purple-main);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 22px 18px;
       text-align: center;
       box-shadow: 0 6px 18px rgba(107, 33, 168, 0.12);
@@ -124,10 +136,11 @@
       margin-bottom: 8px;
     }
 
+    /* تصغير خط عبارة المؤلف والناشر : سليم كحلة */
     .author-name {
-      font-size: 0.98rem;
+      font-size: 0.84rem;
       color: var(--green-main);
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
@@ -139,12 +152,12 @@
       padding: 4px 18px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 18px;
       direction: ltr;
     }
 
-    /* 3. الأزرار الرئيسية حسب ترتيب الرسم */
+    /* 3. الأزرار الرئيسية حسب الترتيب الجديد */
     .main-actions-stack {
       display: flex;
       flex-direction: column;
@@ -155,7 +168,7 @@
       width: 100%;
       padding: 13px 18px;
       border-radius: 999px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -341,7 +354,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- إشعار التحميل العلوي بعد الدفع -->
     <div id="topDownloadBanner" role="alert">
       <div class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
       <div id="bannerBookName"></div>
@@ -350,19 +362,17 @@
       </a>
     </div>
 
-    <!-- 1. الشريط العلوي -->
     <header class="top-ecosystem-bar">
-      متجر رقمي متكامل Pi Ecosystem
+      <div>متجر رقمي متكامل</div>
+      <div class="ecosystem-pill">Ecosystem</div>
     </header>
 
-    <!-- 2. بطاقة التعريف والأزرار الرئيسية -->
     <section class="hero-card">
       <div class="brand-pill">Asmar 1972</div>
       <div class="store-subtitle">للكتب الإلكترونية وقصص الأطفال</div>
-      <div class="author-name">المؤلف والناشر: سليم كحلة</div>
+      <div class="author-name">المؤلف والناشر : سليم كحلة</div>
       <div class="author-en-pill">KAHLA SALIM</div>
 
-      <!-- 3. الأزرار الرئيسية حسب ترتيب الورقة -->
       <div class="main-actions-stack">
         <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button" onclick="handleManualPiLogin()">
           تسجيل الدخول عبر Pi Browser
@@ -378,7 +388,6 @@
       <div id="sessionStatusBar"></div>
     </section>
 
-    <!-- 4. قسم الإصدارات الرقمية -->
     <section class="catalog-header">
       <h2>إصدارات المتجر الرقمية</h2>
       <div class="count-badge">عدد المنتجات: 9</div>
@@ -388,11 +397,11 @@
   </div>
 
   <script>
-  
     const PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
     const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
     const PI_NETWORK_APP_LINK = "https://minepi.com/";
     const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
+
     const BOOKS_CATALOG = [
       {
         id: "book-1",
@@ -400,7 +409,6 @@
         pricePi: 1,
         priceUsdLabel: "$3 USD",
         editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
-
         summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
         coverSrc: "قصة دودو و دراجته الحمراء.jpg",
         pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
