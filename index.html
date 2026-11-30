@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asmar 1972 | متجر رقمي متكامل Pi Ecosystem</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b0764'/><text x='50' y='68' font-size='58' font-weight='bold' text-anchor='middle' fill='%23facc15'>A</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b0764'/><text x='50' y='68' font-size='58' font-weight='bold' text-anchor='middle' fill='%23f5b301'>A</text></svg>" />
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -14,8 +14,11 @@
       --green-dark: #065f46;
       --green-main: #15803d;
       --green-bright: #22c55e;
-      --yellow-main: #facc15;
-      --yellow-soft: #fef9c3;
+      --gold-main: #f5b301;
+      --gold-bright: #f7c331;
+      --gold-soft: #fef6d8;
+      --gold-border: #d99b00;
+      --gold-text: #6b4400;
       --text-dark: #1f2937;
       --white: #ffffff;
     }
@@ -28,7 +31,7 @@
     }
 
     body {
-      background: linear-gradient(135deg, #f3e8ff 0%, #fefce8 50%, #dcfce7 100%);
+      background: linear-gradient(135deg, #f3e8ff 0%, #fef8e2 50%, #dcfce7 100%);
       color: var(--text-dark);
       min-height: 100vh;
       padding: 16px 14px 40px;
@@ -47,7 +50,7 @@
       z-index: 1000;
       background: linear-gradient(135deg, var(--green-dark), var(--green-main));
       color: var(--white);
-      border: 3px solid var(--yellow-main);
+      border: 3px solid var(--gold-main);
       border-radius: 16px;
       padding: 16px 18px;
       margin-bottom: 16px;
@@ -62,7 +65,7 @@
     .banner-title {
       font-weight: 800;
       font-size: 1.08rem;
-      color: var(--yellow-soft);
+      color: var(--gold-soft);
       margin-bottom: 6px;
     }
 
@@ -71,7 +74,7 @@
       margin-top: 8px;
       padding: 10px 22px;
       border-radius: 10px;
-      background: var(--yellow-main);
+      background: var(--gold-main);
       color: var(--purple-dark);
       font-weight: 800;
       text-decoration: none;
@@ -80,8 +83,8 @@
 
     .top-ecosystem-bar {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
-      color: var(--yellow-main);
-      border: 2px solid var(--yellow-main);
+      color: var(--gold-main);
+      border: 2px solid var(--gold-main);
       border-radius: 18px;
       padding: 14px 20px;
       text-align: center;
@@ -94,9 +97,9 @@
     .ecosystem-pill {
       display: inline-block;
       margin-top: 8px;
-      background: var(--yellow-soft);
+      background: var(--gold-soft);
       color: var(--purple-dark);
-      border: 1.5px solid var(--yellow-main);
+      border: 1.5px solid var(--gold-main);
       padding: 3px 16px;
       border-radius: 999px;
       font-size: 0.92rem;
@@ -117,7 +120,7 @@
 
     .brand-pill {
       display: inline-block;
-      background: var(--yellow-main);
+      background: var(--gold-main);
       color: var(--purple-dark);
       border: 2px solid var(--purple-dark);
       font-size: 1.55rem;
@@ -127,7 +130,6 @@
       margin-bottom: 10px;
     }
 
-    /* تصغير العبارة لتظهر في سطر واحد مرتب */
     .store-subtitle {
       font-size: 0.94rem;
       font-weight: 800;
@@ -183,11 +185,10 @@
       transform: scale(0.98);
     }
 
-    /* زر تسجيل الدخول على سطرين مع إطار واضح لـ Pi Browser */
     .btn-pi-login {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
-      color: var(--yellow-main);
-      border-color: var(--yellow-main);
+      color: var(--gold-main);
+      border-color: var(--gold-main);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -204,9 +205,9 @@
 
     .pi-browser-box {
       display: inline-block;
-      background: var(--yellow-main);
+      background: var(--gold-main);
       color: var(--purple-dark);
-      border: 1.5px solid var(--yellow-soft);
+      border: 1.5px solid var(--gold-soft);
       border-radius: 10px;
       padding: 3px 16px;
       font-size: 0.92rem;
@@ -222,9 +223,9 @@
     }
 
     .btn-clear {
-      background: var(--yellow-soft);
+      background: var(--gold-soft);
       color: var(--purple-dark);
-      border-color: var(--purple-main);
+      border-color: var(--gold-border);
     }
 
     #sessionStatusBar {
@@ -247,7 +248,7 @@
 
     .catalog-header h2 {
       font-size: 1.25rem;
-      color: var(--yellow-main);
+      color: var(--gold-main);
       margin-bottom: 8px;
     }
 
@@ -255,7 +256,7 @@
       display: inline-block;
       background: var(--green-main);
       color: var(--white);
-      border: 1.5px solid var(--yellow-main);
+      border: 1.5px solid var(--gold-main);
       padding: 4px 20px;
       border-radius: 999px;
       font-weight: 800;
@@ -298,32 +299,20 @@
       height: 230px;
       border-radius: 12px;
       overflow: hidden;
-      background: var(--purple-light);
+      background: #faf5ff;
       border: 1px solid #ddd6fe;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .cover-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.2s ease, padding 0.2s ease;
-    }
-
-    /* تصغير الصور الستة المطلوبة وإظهارها كاملة لتكون الكتابة بداخلها أوضح */
-    .cover-frame.compact-text-cover {
-      background: #faf5ff;
-      padding: 6px;
-    }
-
-    .cover-frame.compact-text-cover img {
       width: 86%;
       height: 86%;
       object-fit: contain;
       border-radius: 8px;
+      display: block;
     }
 
     .book-title {
@@ -334,14 +323,20 @@
     }
 
     .book-price {
-      display: inline-block;
-      padding: 4px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: var(--yellow-soft);
-      color: #854d0e;
-      border: 1px solid var(--yellow-main);
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold-bright));
+      color: var(--gold-text);
+      border: 1.5px solid var(--gold-border);
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
       margin-bottom: 8px;
     }
 
@@ -384,9 +379,9 @@
     .btn-details {
       width: 100%;
       padding: 8px 12px;
-      background: var(--yellow-soft);
+      background: var(--gold-soft);
       color: var(--purple-dark);
-      border: 1px solid var(--yellow-main);
+      border: 1px solid var(--gold-border);
       border-radius: 10px;
       font-weight: 800;
       font-size: 0.88rem;
@@ -442,7 +437,7 @@
   <script>
     const PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
     const PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
-    const PI_NETWORK_APP_LINK = "https://minepi.com/";
+    const PI_NETWORK_APP_LINK = "https://minepi.com/Asmar1972";
     const SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
 
     const BOOKS_CATALOG = [
@@ -454,8 +449,7 @@
         editionType: "قصة أطفال مصورة — إصدار رقمي PDF",
         summary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
         coverSrc: "قصة دودو و دراجته الحمراء.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing",
-        compactCover: false
+        pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing"
       },
       {
         id: "book-2",
@@ -465,8 +459,7 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم.",
         coverSrc: "عامر و ليلة النجوم عند الجدة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/1heKtMMDgCJaf0kQLWyEs97Nn76L5HYe3/view?usp=sharing"
       },
       {
         id: "book-3",
@@ -476,8 +469,7 @@
         editionType: "سلسلة قصص أطفال — إصدار رقمي PDF",
         summary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح.",
         coverSrc: "مغامرات الثلاثي المرح.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/1yagYTeMQIN7ps3hY_AHixmsetx0X3L-4/view?usp=sharing"
       },
       {
         id: "book-4",
@@ -487,8 +479,7 @@
         editionType: "قصة تربوية — إصدار رقمي PDF",
         summary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر.",
         coverSrc: "هميمة و بدعة.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/1m-PEmBbwFD-0gnWvPkwPLgfWxAilm27Q/view?usp=sharing"
       },
       {
         id: "book-5",
@@ -498,8 +489,7 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير.",
         coverSrc: "عامر البطل الصغير.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing",
-        compactCover: false
+        pdfUrl: "https://drive.google.com/file/d/1uoZhpSm5DlBcfDCZ-dmoFjuBfo7nd3jr/view?usp=sharing"
       },
       {
         id: "book-6",
@@ -509,8 +499,7 @@
         editionType: "قصة أطفال — إصدار رقمي PDF",
         summary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة.",
         coverSrc: "عامر و بطولة الدراجة النارية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing",
-        compactCover: false
+        pdfUrl: "https://drive.google.com/file/d/1siC-LZfmgG9-oPrxt6ZPrafUwM50fPVf/view?usp=sharing"
       },
       {
         id: "book-7",
@@ -520,8 +509,7 @@
         editionType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
         summary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي.",
         coverSrc: "حكمة الأجداد في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing"
       },
       {
         id: "book-8",
@@ -531,8 +519,7 @@
         editionType: "دليل عملي للتغذية — إصدار رقمي PDF",
         summary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة.",
         coverSrc: "كتاب-نصائح في التغذية.jpg",
-        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing"
       },
       {
         id: "book-9",
@@ -542,8 +529,7 @@
         editionType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
         summary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة.",
         coverSrc: "-حاسبة مشاريع البناء-.png",
-        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing",
-        compactCover: true
+        pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing"
       }
     ];
 
@@ -735,11 +721,10 @@
       BOOKS_CATALOG.forEach((book, idx) => {
         const card = document.createElement("article");
         card.className = "book-card";
-        const frameClass = book.compactCover ? "cover-frame compact-text-cover" : "cover-frame";
 
         card.innerHTML = `
           <div>
-            <div class="${frameClass}">
+            <div class="cover-frame">
               <img src="${book.coverSrc}" alt="${book.title}" loading="lazy" onerror="this.style.display='none'" />
             </div>
             <h3 class="book-title">${idx + 1}. ${book.title}</h3>
