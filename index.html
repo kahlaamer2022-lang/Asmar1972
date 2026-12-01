@@ -558,7 +558,6 @@
     (function () {
       var PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
       var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
-      var PI_NETWORK_APP_LINK = "https://minepi.com/Asmar1972";
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
 
@@ -941,7 +940,7 @@
 
       function orderBook(book) {
         if (!isPiBrowser() || !window.Pi) {
-          window.location.href = PI_NETWORK_APP_LINK;
+          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
           return;
         }
         var t = pack();
