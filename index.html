@@ -338,14 +338,14 @@
       background: var(--gold-main);
       color: var(--purple-dark);
       border: 2.5px solid var(--purple-dark);
-      border-radius: 999px;
+      border-radius: 36px;
       padding: 16px 24px;
       text-align: center;
       box-shadow: 0 6px 16px rgba(59, 7, 100, 0.1);
     }
 
     .catalog-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--purple-dark);
       font-weight: 900;
       margin-bottom: 8px;
@@ -353,13 +353,14 @@
 
     .count-badge {
       display: inline-block;
+      min-width: 150px;
       background: var(--green-main);
       color: var(--white);
       border: 2px solid var(--purple-dark);
-      padding: 4px 20px;
+      padding: 5px 20px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .books-grid {
@@ -576,61 +577,61 @@
     </div>
 
     <div id="topDownloadBanner">
-      <div id="bannerTitleText" class="banner-title"></div>
+      <div id="bannerTitleText" class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
       <div id="bannerBookName"></div>
-      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
     </div>
 
     <div id="completionSuccessBox">
-      <div id="successBoxTitleText" class="success-box-title"></div>
-      <div id="completionSuccessDetails" class="success-box-text"></div>
-      <button id="closeSuccessBtnText" class="btn-close-success" type="button"></button>
+      <div id="successBoxTitleText" class="success-box-title">تمت العملية بنجاح</div>
+      <div id="completionSuccessDetails" class="success-box-text">تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.</div>
+      <button id="closeSuccessBtnText" class="btn-close-success" type="button">إغلاق الإشعار</button>
     </div>
 
     <header class="top-ecosystem-bar">
-      <div id="topBarTitleText"></div>
+      <div id="topBarTitleText">متجر رقمي متكامل</div>
       <div class="ecosystem-pill">Ecosystem</div>
     </header>
 
     <section class="hero-card">
       <div class="brand-pill">Asmar 1972</div>
-      <div id="storeSubtitleText" class="store-subtitle"></div>
-      <div id="authorNameText" class="author-name"></div>
+      <div id="storeSubtitleText" class="store-subtitle">للكتب الإلكترونية وقصص الأطفال</div>
+      <div id="authorNameText" class="author-name">المؤلف والناشر : سليم كحلة</div>
       <div class="author-en-pill">KAHLA SALIM</div>
 
       <div class="main-actions-stack">
         <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button">
-          <span id="piLoginLabelText" class="pi-login-label"></span>
+          <span id="piLoginLabelText" class="pi-login-label">تسجيل الدخول عبر :</span>
           <span class="pi-browser-box">Pi Browser</span>
         </button>
-        <button id="shareBtnText" class="main-btn btn-share" type="button"></button>
-        <button id="categoriesBtnText" class="main-btn btn-categories" type="button"></button>
+        <button id="shareBtnText" class="main-btn btn-share" type="button">مشاركة رابط المتجر</button>
+        <button id="categoriesBtnText" class="main-btn btn-categories" type="button">أقسام الكتب</button>
         <div id="categoryDrawer" class="category-drawer"></div>
-        <button id="clearSessionBtnText" class="main-btn btn-clear" type="button"></button>
+        <button id="clearSessionBtnText" class="main-btn btn-clear" type="button">مسح الجلسة</button>
       </div>
 
       <div id="sessionStatusBar"></div>
     </section>
 
     <section class="catalog-header">
-      <h2 id="catalogHeadingText"></h2>
-      <div id="countBadgeText" class="count-badge"></div>
+      <h2 id="catalogHeadingText">إصدارات المتجر الرقمية</h2>
+      <div id="countBadgeText" class="count-badge">عدد المنتجات: 9</div>
     </section>
 
     <main id="booksGrid" class="books-grid"></main>
 
     <footer class="store-footer">
       <div class="footer-brand-pill">Asmar 1972 ©</div>
-      <div id="footerRightsText" class="footer-rights-text"></div>
+      <div id="footerRightsText" class="footer-rights-text">جميع الحقوق محفوظة لسليم كحلة</div>
       <div class="footer-author-pill">KAHLA SALIM</div>
       <div class="footer-legal-grid">
         <div class="footer-legal-box">
-          <div id="privacyTitleText" class="footer-legal-title"></div>
-          <div id="privacyBodyText" class="footer-legal-body"></div>
+          <div id="privacyTitleText" class="footer-legal-title">سياسة الخصوصية</div>
+          <div id="privacyBodyText" class="footer-legal-body">لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت.</div>
         </div>
         <div class="footer-legal-box">
-          <div id="termsTitleText" class="footer-legal-title"></div>
-          <div id="termsBodyText" class="footer-legal-body"></div>
+          <div id="termsTitleText" class="footer-legal-title">شروط الاستخدام</div>
+          <div id="termsBodyText" class="footer-legal-body">جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية بحقوق النشر والملكية الفكرية، ولا يجوز إعادة نشرها أو نسخها أو توزيعها بأي شكل دون إذن خطي مسبق.</div>
         </div>
       </div>
     </footer>
@@ -916,8 +917,17 @@
       var lastOrderedBook = null;
       var detailsTimers = {};
 
-      if (window.Pi) {
-        Pi.init({ version: "2.0", sandbox: false });
+      try {
+        if (window.Pi && typeof Pi.init === "function") {
+          Pi.init({ version: "2.0", sandbox: false });
+        }
+      } catch (_) {}
+
+      function setText(id, val) {
+        try {
+          var el = document.getElementById(id);
+          if (el && val !== undefined) el.textContent = val;
+        } catch (_) {}
       }
 
       function pack() {
@@ -964,10 +974,8 @@
 
       function updateCountBadge() {
         var t = pack();
-        var countEl = document.getElementById("countBadgeText");
-        if (!countEl) return;
         var filtered = getFilteredBooks();
-        countEl.textContent = t.countPrefix + filtered.length;
+        setText("countBadgeText", t.countPrefix + filtered.length);
       }
 
       function successMsg(title) {
@@ -1060,9 +1068,9 @@
         var banner = document.getElementById("topDownloadBanner");
         var nameEl = document.getElementById("bannerBookName");
         var linkEl = document.getElementById("bannerDownloadLink");
-        nameEl.textContent = t.bannerPrefix + book.title;
-        linkEl.href = book.pdfUrl;
-        banner.classList.add("active");
+        if (nameEl) nameEl.textContent = t.bannerPrefix + book.title;
+        if (linkEl) linkEl.href = book.pdfUrl;
+        if (banner) banner.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1230,4 +1238,130 @@
             detailsBtn.textContent = t.details;
             detailsBtn.addEventListener("click", function () {
               if (detailsTimers[book.id]) {
-                clearTimeout(details
+                clearTimeout(detailsTimers[book.id]);
+                delete detailsTimers[book.id];
+              }
+              var openNow = panel.classList.contains("open");
+              if (openNow) {
+                panel.classList.remove("open");
+              } else {
+                panel.classList.add("open");
+                detailsTimers[book.id] = setTimeout(function () {
+                  panel.classList.remove("open");
+                  delete detailsTimers[book.id];
+                }, 10000);
+              }
+            });
+
+            btns.appendChild(orderBtn);
+            btns.appendChild(detailsBtn);
+
+            card.appendChild(topDiv);
+            card.appendChild(btns);
+            grid.appendChild(card);
+          })(list[i], i);
+        }
+      }
+
+      function applyLang() {
+        var t = pack();
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.title = t.title;
+
+        ["ar", "en", "fr"].forEach(function (code) {
+          var b = document.getElementById("lang-" + code);
+          if (b) {
+            if (code === currentLang) b.classList.add("active");
+            else b.classList.remove("active");
+          }
+        });
+
+        setText("topBarTitleText", t.topBar);
+        setText("storeSubtitleText", t.subtitle);
+        setText("authorNameText", t.author);
+        setText("piLoginLabelText", t.loginLabel);
+        setText("shareBtnText", t.share);
+        setText("categoriesBtnText", t.categoriesBtn);
+        setText("clearSessionBtnText", t.clear);
+        setText("catalogHeadingText", t.catalogTitle);
+        setText("bannerTitleText", t.bannerTitle);
+        setText("bannerDownloadLink", t.bannerBtn);
+        setText("successBoxTitleText", t.successTitle);
+        setText("closeSuccessBtnText", t.closeSuccess);
+        setText("footerRightsText", t.rights);
+        setText("privacyTitleText", t.privacyTitle);
+        setText("privacyBodyText", t.privacyBody);
+        setText("termsTitleText", t.termsTitle);
+        setText("termsBodyText", t.termsBody);
+
+        var policyEl = document.getElementById("privacyBodyText");
+        var termsEl = document.getElementById("termsBodyText");
+        if (policyEl) policyEl.style.textAlign = t.dir === "rtl" ? "right" : "left";
+        if (termsEl) termsEl.style.textAlign = t.dir === "rtl" ? "right" : "left";
+
+        if (lastOrderedBook) {
+          setText("bannerBookName", t.bannerPrefix + lastOrderedBook.title);
+          setText("completionSuccessDetails", successMsg(lastOrderedBook.title));
+        } else {
+          setText("completionSuccessDetails", t.successDefault);
+        }
+
+        setStatus();
+        renderCategoryDrawer();
+        updateCountBadge();
+        renderBooks();
+      }
+
+      function switchLang(code) {
+        if (!UI[code]) return;
+        currentLang = code;
+        try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (_) {}
+        applyLang();
+      }
+
+      function bindEvents() {
+        var pairs = [
+          ["lang-ar", function () { switchLang("ar"); }],
+          ["lang-en", function () { switchLang("en"); }],
+          ["lang-fr", function () { switchLang("fr"); }],
+          ["manualLoginBtn", loginPi],
+          ["shareBtnText", shareLink],
+          ["categoriesBtnText", toggleCategoryDrawer],
+          ["clearSessionBtnText", clearSession],
+          ["closeSuccessBtnText", closeSuccess]
+        ];
+
+        pairs.forEach(function (item) {
+          var el = document.getElementById(item[0]);
+          if (el) el.addEventListener("click", item[1]);
+        });
+
+        var dlLink = document.getElementById("bannerDownloadLink");
+        if (dlLink) {
+          dlLink.addEventListener("click", function () {
+            var banner = document.getElementById("topDownloadBanner");
+            if (banner) banner.classList.remove("active");
+            showSuccess(lastOrderedBook);
+          });
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", function () {
+        try {
+          var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang && UI[savedLang]) currentLang = savedLang;
+        } catch (_) {}
+
+        try {
+          var savedSess = localStorage.getItem(SESSION_STORAGE_KEY);
+          if (savedSess) currentSession = JSON.parse(savedSess);
+        } catch (_) {}
+
+        bindEvents();
+        applyLang();
+      });
+    })();
+  </script>
+</body>
+</html>
