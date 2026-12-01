@@ -280,10 +280,49 @@
       border-color: var(--green-dark);
     }
 
+    .btn-categories {
+      background: linear-gradient(90deg, var(--purple-main), var(--green-main));
+      color: var(--gold-soft);
+      border-color: var(--gold-main);
+    }
+
     .btn-clear {
       background: var(--gold-soft);
       color: var(--purple-dark);
       border-color: var(--gold-border);
+    }
+
+    .category-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--purple-light);
+      border: 2px solid var(--purple-main);
+    }
+
+    .category-drawer.open {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .category-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--purple-dark);
+      background: var(--white);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .category-chip.active {
+      background: var(--green-main);
+      color: var(--white);
+      border-color: var(--gold-main);
     }
 
     #sessionStatusBar {
@@ -533,6 +572,8 @@
           <span class="pi-browser-box">Pi Browser</span>
         </button>
         <button id="shareBtnText" class="main-btn btn-share" type="button"></button>
+        <button id="categoriesBtnText" class="main-btn btn-categories" type="button"></button>
+        <div id="categoryDrawer" class="category-drawer"></div>
         <button id="clearSessionBtnText" class="main-btn btn-clear" type="button"></button>
       </div>
 
@@ -561,6 +602,14 @@
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
 
+      var CATEGORIES = [
+        { key: "all", ar: "الكل", en: "All", fr: "Tous" },
+        { key: "children", ar: "قصص الأطفال", en: "Children Stories", fr: "Histoires Enfants" },
+        { key: "educational", ar: "قصص تربوية", en: "Educational Stories", fr: "Recits Educatifs" },
+        { key: "nutrition", ar: "التغذية والصحة", en: "Nutrition & Health", fr: "Nutrition & Sante" },
+        { key: "projects", ar: "أدوات ومشاريع", en: "Tools & Projects", fr: "Outils & Projets" }
+      ];
+
       var UI = {
         ar: {
           dir: "rtl",
@@ -571,9 +620,10 @@
           author: "المؤلف والناشر : سليم كحلة",
           loginLabel: "تسجيل الدخول عبر :",
           share: "مشاركة رابط المتجر",
+          categoriesBtn: "أقسام الكتب",
           clear: "مسح الجلسة",
           catalogTitle: "إصدارات المتجر الرقمية",
-          count: "عدد المنتجات: 9",
+          countPrefix: "عدد المنتجات: ",
           order: "طلب الإصدار",
           details: "تفاصيل الإصدار",
           typePrefix: "النوع: ",
@@ -606,9 +656,10 @@
           author: "Author and Publisher: Salim Kahla",
           loginLabel: "Sign in via:",
           share: "Share Store Link",
+          categoriesBtn: "Book Categories",
           clear: "Clear Session",
           catalogTitle: "Digital Store Releases",
-          count: "Products Count: 9",
+          countPrefix: "Products Count: ",
           order: "Order Edition",
           details: "Edition Details",
           typePrefix: "Type: ",
@@ -641,9 +692,10 @@
           author: "Auteur et Editeur : Salim Kahla",
           loginLabel: "Connexion via :",
           share: "Partager le lien de la boutique",
+          categoriesBtn: "Categories de livres",
           clear: "Effacer la session",
           catalogTitle: "Publications Numeriques de la Boutique",
-          count: "Nombre de produits : 9",
+          countPrefix: "Nombre de produits : ",
           order: "Commander l edition",
           details: "Details de l edition",
           typePrefix: "Type : ",
@@ -672,6 +724,7 @@
       var BOOKS = [
         {
           id: "book-1",
+          category: "children",
           title: "قصة دودو و دراجته الحمراء",
           pricePi: 1,
           priceUsdLabel: "$3 USD",
@@ -686,6 +739,7 @@
         },
         {
           id: "book-2",
+          category: "children",
           title: "عامر و ليلة النجوم عند الجدة",
           pricePi: 1,
           priceUsdLabel: "$3 USD",
@@ -700,6 +754,7 @@
         },
         {
           id: "book-3",
+          category: "children",
           title: "مغامرات الثلاثي المرح",
           pricePi: 1.5,
           priceUsdLabel: "$4 USD",
@@ -714,6 +769,7 @@
         },
         {
           id: "book-4",
+          category: "educational",
           title: "هميمة و بدعة",
           pricePi: 1.5,
           priceUsdLabel: "$4 USD",
@@ -728,6 +784,7 @@
         },
         {
           id: "book-5",
+          category: "children",
           title: "عامر البطل الصغير",
           pricePi: 1,
           priceUsdLabel: "$3 USD",
@@ -742,6 +799,7 @@
         },
         {
           id: "book-6",
+          category: "children",
           title: "عامر و بطولة الدراجة النارية",
           pricePi: 1.5,
           priceUsdLabel: "$4 USD",
@@ -756,6 +814,7 @@
         },
         {
           id: "book-7",
+          category: "nutrition",
           title: "حكمة الأجداد في التغذية",
           pricePi: 2,
           priceUsdLabel: "$6 USD",
@@ -770,6 +829,7 @@
         },
         {
           id: "book-8",
+          category: "nutrition",
           title: "كتاب-نصائح في التغذية",
           pricePi: 2,
           priceUsdLabel: "$6 USD",
@@ -784,6 +844,7 @@
         },
         {
           id: "book-9",
+          category: "projects",
           title: "-حاسبة مشاريع البناء-",
           pricePi: 3,
           priceUsdLabel: "$9 USD",
@@ -799,6 +860,8 @@
       ];
 
       var currentLang = "ar";
+      var currentCategory = "all";
+      var drawerOpen = false;
       var currentSession = null;
       var lastOrderedBook = null;
       var detailsTimers = {};
@@ -809,6 +872,52 @@
 
       function pack() {
         return UI[currentLang] || UI.ar;
+      }
+
+      function getCategoryLabel(cat) {
+        if (currentLang === "en") return cat.en;
+        if (currentLang === "fr") return cat.fr;
+        return cat.ar;
+      }
+
+      function getFilteredBooks() {
+        if (currentCategory === "all") return BOOKS;
+        return BOOKS.filter(function (b) { return b.category === currentCategory; });
+      }
+
+      function renderCategoryDrawer() {
+        var drawer = document.getElementById("categoryDrawer");
+        if (!drawer) return;
+        drawer.innerHTML = "";
+        if (drawerOpen) drawer.classList.add("open");
+        else drawer.classList.remove("open");
+
+        CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "category-chip" + (currentCategory === cat.key ? " active" : "");
+          btn.textContent = getCategoryLabel(cat);
+          btn.addEventListener("click", function () {
+            currentCategory = cat.key;
+            renderCategoryDrawer();
+            updateCountBadge();
+            renderBooks();
+          });
+          drawer.appendChild(btn);
+        });
+      }
+
+      function toggleCategoryDrawer() {
+        drawerOpen = !drawerOpen;
+        renderCategoryDrawer();
+      }
+
+      function updateCountBadge() {
+        var t = pack();
+        var countEl = document.getElementById("countBadgeText");
+        if (!countEl) return;
+        var filtered = getFilteredBooks();
+        countEl.textContent = t.countPrefix + filtered.length;
       }
 
       function successMsg(title) {
@@ -864,10 +973,15 @@
         var t = pack();
         currentSession = null;
         lastOrderedBook = null;
+        currentCategory = "all";
+        drawerOpen = false;
         try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
         var banner = document.getElementById("topDownloadBanner");
         if (banner) banner.classList.remove("active");
         closeSuccess();
+        renderCategoryDrawer();
+        updateCountBadge();
+        renderBooks();
         setStatus(t.sessionCleared);
       }
 
@@ -1001,10 +1115,11 @@
         var grid = document.getElementById("booksGrid");
         if (!grid) return;
         var t = pack();
+        var list = getFilteredBooks();
         grid.style.display = "grid";
         grid.innerHTML = "";
 
-        for (var i = 0; i < BOOKS.length; i++) {
+        for (var i = 0; i < list.length; i++) {
           (function (book, idx) {
             var card = document.createElement("article");
             card.className = "book-card";
@@ -1086,7 +1201,7 @@
             card.appendChild(topDiv);
             card.appendChild(btns);
             grid.appendChild(card);
-          })(BOOKS[i], i);
+          })(list[i], i);
         }
       }
 
@@ -1109,9 +1224,9 @@
         document.getElementById("authorNameText").textContent = t.author;
         document.getElementById("piLoginLabelText").textContent = t.loginLabel;
         document.getElementById("shareBtnText").textContent = t.share;
+        document.getElementById("categoriesBtnText").textContent = t.categoriesBtn;
         document.getElementById("clearSessionBtnText").textContent = t.clear;
         document.getElementById("catalogHeadingText").textContent = t.catalogTitle;
-        document.getElementById("countBadgeText").textContent = t.count;
         document.getElementById("bannerTitleText").textContent = t.bannerTitle;
         document.getElementById("bannerDownloadLink").textContent = t.bannerBtn;
         document.getElementById("successBoxTitleText").textContent = t.successTitle;
@@ -1130,6 +1245,8 @@
         }
 
         setStatus();
+        renderCategoryDrawer();
+        updateCountBadge();
         renderBooks();
       }
 
@@ -1156,6 +1273,7 @@
         document.getElementById("lang-fr").addEventListener("click", function () { switchLang("fr"); });
         document.getElementById("manualLoginBtn").addEventListener("click", loginPi);
         document.getElementById("shareBtnText").addEventListener("click", shareLink);
+        document.getElementById("categoriesBtnText").addEventListener("click", toggleCategoryDrawer);
         document.getElementById("clearSessionBtnText").addEventListener("click", clearSession);
         document.getElementById("closeSuccessBtnText").addEventListener("click", closeSuccess);
         document.getElementById("bannerDownloadLink").addEventListener("click", function () {
