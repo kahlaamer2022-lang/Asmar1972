@@ -335,17 +335,19 @@
     .catalog-header {
       max-width: 640px;
       margin: 0 auto 18px;
-      background: var(--purple-dark);
-      color: var(--white);
-      border: 2px solid var(--green-bright);
-      border-radius: 16px;
-      padding: 14px;
+      background: var(--gold-main);
+      color: var(--purple-dark);
+      border: 2.5px solid var(--purple-dark);
+      border-radius: 999px;
+      padding: 16px 24px;
       text-align: center;
+      box-shadow: 0 6px 16px rgba(59, 7, 100, 0.1);
     }
 
     .catalog-header h2 {
       font-size: 1.25rem;
-      color: var(--gold-main);
+      color: var(--purple-dark);
+      font-weight: 900;
       margin-bottom: 8px;
     }
 
@@ -353,7 +355,7 @@
       display: inline-block;
       background: var(--green-main);
       color: var(--white);
-      border: 1.5px solid var(--gold-main);
+      border: 2px solid var(--purple-dark);
       padding: 4px 20px;
       border-radius: 999px;
       font-weight: 800;
@@ -1228,111 +1230,4 @@
             detailsBtn.textContent = t.details;
             detailsBtn.addEventListener("click", function () {
               if (detailsTimers[book.id]) {
-                clearTimeout(detailsTimers[book.id]);
-                delete detailsTimers[book.id];
-              }
-              var openNow = panel.classList.contains("open");
-              if (openNow) {
-                panel.classList.remove("open");
-              } else {
-                panel.classList.add("open");
-                detailsTimers[book.id] = setTimeout(function () {
-                  panel.classList.remove("open");
-                  delete detailsTimers[book.id];
-                }, 10000);
-              }
-            });
-
-            btns.appendChild(orderBtn);
-            btns.appendChild(detailsBtn);
-
-            card.appendChild(topDiv);
-            card.appendChild(btns);
-            grid.appendChild(card);
-          })(list[i], i);
-        }
-      }
-
-      function applyLang() {
-        var t = pack();
-        document.documentElement.lang = t.lang;
-        document.documentElement.dir = t.dir;
-        document.title = t.title;
-
-        ["ar", "en", "fr"].forEach(function (code) {
-          var b = document.getElementById("lang-" + code);
-          if (b) {
-            if (code === currentLang) b.classList.add("active");
-            else b.classList.remove("active");
-          }
-        });
-
-        document.getElementById("topBarTitleText").textContent = t.topBar;
-        document.getElementById("storeSubtitleText").textContent = t.subtitle;
-        document.getElementById("authorNameText").textContent = t.author;
-        document.getElementById("piLoginLabelText").textContent = t.loginLabel;
-        document.getElementById("shareBtnText").textContent = t.share;
-        document.getElementById("categoriesBtnText").textContent = t.categoriesBtn;
-        document.getElementById("clearSessionBtnText").textContent = t.clear;
-        document.getElementById("catalogHeadingText").textContent = t.catalogTitle;
-        document.getElementById("bannerTitleText").textContent = t.bannerTitle;
-        document.getElementById("bannerDownloadLink").textContent = t.bannerBtn;
-        document.getElementById("successBoxTitleText").textContent = t.successTitle;
-        document.getElementById("closeSuccessBtnText").textContent = t.closeSuccess;
-        document.getElementById("footerRightsText").textContent = t.rights;
-        document.getElementById("privacyTitleText").textContent = t.privacyTitle;
-        document.getElementById("privacyBodyText").textContent = t.privacyBody;
-        document.getElementById("termsTitleText").textContent = t.termsTitle;
-        document.getElementById("termsBodyText").textContent = t.termsBody;
-
-        if (lastOrderedBook) {
-          document.getElementById("bannerBookName").textContent = t.bannerPrefix + lastOrderedBook.title;
-          document.getElementById("completionSuccessDetails").textContent = successMsg(lastOrderedBook.title);
-        } else {
-          document.getElementById("completionSuccessDetails").textContent = t.successDefault;
-        }
-
-        setStatus();
-        renderCategoryDrawer();
-        updateCountBadge();
-        renderBooks();
-      }
-
-      function switchLang(code) {
-        if (!UI[code]) return;
-        currentLang = code;
-        try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (_) {}
-        applyLang();
-      }
-
-      window.addEventListener("DOMContentLoaded", function () {
-        try {
-          var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
-          if (savedLang && UI[savedLang]) currentLang = savedLang;
-        } catch (_) {}
-
-        try {
-          var savedSess = localStorage.getItem(SESSION_STORAGE_KEY);
-          if (savedSess) currentSession = JSON.parse(savedSess);
-        } catch (_) {}
-
-        document.getElementById("lang-ar").addEventListener("click", function () { switchLang("ar"); });
-        document.getElementById("lang-en").addEventListener("click", function () { switchLang("en"); });
-        document.getElementById("lang-fr").addEventListener("click", function () { switchLang("fr"); });
-        document.getElementById("manualLoginBtn").addEventListener("click", loginPi);
-        document.getElementById("shareBtnText").addEventListener("click", shareLink);
-        document.getElementById("categoriesBtnText").addEventListener("click", toggleCategoryDrawer);
-        document.getElementById("clearSessionBtnText").addEventListener("click", clearSession);
-        document.getElementById("closeSuccessBtnText").addEventListener("click", closeSuccess);
-        document.getElementById("bannerDownloadLink").addEventListener("click", function () {
-          var banner = document.getElementById("topDownloadBanner");
-          if (banner) banner.classList.remove("active");
-          showSuccess(lastOrderedBook);
-        });
-
-        applyLang();
-      });
-    })();
-  </script>
-</body>
-</html>
+                clearTimeout(details
