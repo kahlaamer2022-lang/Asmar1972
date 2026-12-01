@@ -283,7 +283,8 @@
     .btn-categories {
       background: linear-gradient(90deg, var(--purple-main), var(--green-main));
       color: var(--gold-soft);
-      border-color: var(--gold-main);
+      border: 2.5px solid var(--gold-main);
+      box-shadow: 0 0 0 1px var(--gold-border);
     }
 
     .btn-clear {
@@ -298,7 +299,7 @@
       padding: 12px;
       border-radius: 16px;
       background: var(--purple-light);
-      border: 2px solid var(--purple-main);
+      border: 2px solid var(--gold-main);
     }
 
     .category-drawer.open {
@@ -520,18 +521,40 @@
       padding: 4px 20px;
       font-size: 0.88rem;
       font-weight: 900;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       direction: ltr;
     }
 
-    .footer-policy-box {
+    .footer-legal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      text-align: start;
+    }
+
+    @media (max-width: 560px) {
+      .footer-legal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-legal-box {
       font-size: 0.82rem;
       color: var(--text-dark);
       background: #faf5ff;
-      border: 1px dashed var(--purple-main);
+      border: 1.5px solid var(--purple-main);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 12px;
       line-height: 1.6;
+    }
+
+    .footer-legal-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--gold-main);
     }
   </style>
 </head>
@@ -591,7 +614,16 @@
       <div class="footer-brand-pill">Asmar 1972 ©</div>
       <div id="footerRightsText" class="footer-rights-text"></div>
       <div class="footer-author-pill">KAHLA SALIM</div>
-      <div id="footerPolicyText" class="footer-policy-box"></div>
+      <div class="footer-legal-grid">
+        <div class="footer-legal-box">
+          <div id="privacyTitleText" class="footer-legal-title"></div>
+          <div id="privacyBodyText"></div>
+        </div>
+        <div class="footer-legal-box">
+          <div id="termsTitleText" class="footer-legal-title"></div>
+          <div id="termsBodyText"></div>
+        </div>
+      </div>
     </footer>
   </div>
 
@@ -645,7 +677,10 @@
           copied: "تم نسخ رابط المتجر: ",
           copyPrompt: "انسخ رابط المتجر:",
           rights: "جميع الحقوق محفوظة لسليم كحلة",
-          policy: "سياسة الخصوصية وحقوق النشر: لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت. جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية ولا يجوز إعادة نشرها أو توزيعها دون إذن خطي مسبق."
+          privacyTitle: "سياسة الخصوصية",
+          privacyBody: "لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت.",
+          termsTitle: "شروط الاستخدام",
+          termsBody: "جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية بحقوق النشر والملكية الفكرية، ولا يجوز إعادة نشرها أو نسخها أو توزيعها بأي شكل دون إذن خطي مسبق."
         },
         en: {
           dir: "ltr",
@@ -681,7 +716,10 @@
           copied: "Store link copied: ",
           copyPrompt: "Copy store link:",
           rights: "All Rights Reserved to Salim Kahla",
-          policy: "Privacy Policy and Copyright: Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network. Session data is stored locally and can be cleared anytime. All stories, e-books, and digital designs are protected and may not be republished or redistributed without prior written permission."
+          privacyTitle: "Privacy Policy",
+          privacyBody: "Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network, and session data is stored locally and can be cleared anytime.",
+          termsTitle: "Terms of Use",
+          termsBody: "All stories, e-books, and digital designs are protected by copyright and intellectual property rights, and may not be republished, copied, or redistributed without prior written permission."
         },
         fr: {
           dir: "ltr",
@@ -717,7 +755,10 @@
           copied: "Lien de la boutique copie : ",
           copyPrompt: "Copiez le lien de la boutique :",
           rights: "Tous droits reserves a Salim Kahla",
-          policy: "Politique de confidentialite et droits d auteur : Asmar 1972 ne stocke ni mots de passe ni donnees financieres sensibles ; l identite et les paiements sont verifies directement via le reseau officiel Pi Network. Les donnees de session sont enregistrees localement et peuvent etre effacees a tout moment. Toutes les histoires, livres numeriques et creations sont proteges et ne peuvent etre republies ou diffuses sans autorisation ecrite prealable."
+          privacyTitle: "Politique de confidentialite",
+          privacyBody: "Asmar 1972 ne stocke ni mots de passe ni donnees financieres sensibles ; l identite et les paiements sont verifies directement via le reseau officiel Pi Network, et les donnees de session sont enregistrees localement et peuvent etre effacees a tout moment.",
+          termsTitle: "Conditions d'utilisation",
+          termsBody: "Toutes les histoires, livres numeriques et creations sont proteges par le droit d auteur et la propriete intellectuelle, et ne peuvent etre republies, copies ou diffuses sans autorisation ecrite prealable."
         }
       };
 
@@ -1232,10 +1273,10 @@
         document.getElementById("successBoxTitleText").textContent = t.successTitle;
         document.getElementById("closeSuccessBtnText").textContent = t.closeSuccess;
         document.getElementById("footerRightsText").textContent = t.rights;
-
-        var policyEl = document.getElementById("footerPolicyText");
-        policyEl.textContent = t.policy;
-        policyEl.style.textAlign = t.dir === "rtl" ? "right" : "left";
+        document.getElementById("privacyTitleText").textContent = t.privacyTitle;
+        document.getElementById("privacyBodyText").textContent = t.privacyBody;
+        document.getElementById("termsTitleText").textContent = t.termsTitle;
+        document.getElementById("termsBodyText").textContent = t.termsBody;
 
         if (lastOrderedBook) {
           document.getElementById("bannerBookName").textContent = t.bannerPrefix + lastOrderedBook.title;
