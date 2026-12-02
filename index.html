@@ -18,6 +18,7 @@
       --gold-bright: #f7c331;
       --gold-soft: #fef6d8;
       --gold-border: #d99b00;
+      --red-badge: #dc2626;
       --text-dark: #1f2937;
       --white: #ffffff;
     }
@@ -335,18 +336,18 @@
     .catalog-header {
       max-width: 640px;
       margin: 0 auto 18px;
-      background: var(--gold-main);
-      color: var(--purple-dark);
-      border: 2.5px solid var(--purple-dark);
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
+      color: var(--gold-main);
+      border: 2.5px solid var(--gold-main);
       border-radius: 36px;
       padding: 16px 24px;
       text-align: center;
-      box-shadow: 0 6px 16px rgba(59, 7, 100, 0.1);
+      box-shadow: 0 6px 16px rgba(59, 7, 100, 0.14);
     }
 
     .catalog-header h2 {
       font-size: 1.2rem;
-      color: var(--purple-dark);
+      color: var(--white);
       font-weight: 900;
       margin-bottom: 8px;
     }
@@ -354,9 +355,9 @@
     .count-badge {
       display: inline-block;
       min-width: 150px;
-      background: var(--green-main);
+      background: var(--red-badge);
       color: var(--white);
-      border: 2px solid var(--purple-dark);
+      border: 2px solid var(--white);
       padding: 5px 20px;
       border-radius: 999px;
       font-weight: 800;
