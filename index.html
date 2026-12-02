@@ -717,6 +717,7 @@ share: "Share Store Link",
           successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
           closeSuccess: "Close Notice",
           sessionCleared: "Session data cleared successfully.",
+
           userPrefix: "Signed in manually: @",
           connecting: "Connecting to Pi wallet...",
           timeout: "Connection timed out. Please open the store inside Pi Browser and try again.",
@@ -1089,6 +1090,12 @@ share: "Share Store Link",
         var t = pack();
         setStatus(t.connecting);
 
+        if (typeof Pi.init === "function") {
+          try {
+            Pi.init({ version: "2.0" });
+          } catch (_) {}
+        }
+
         var timer = setTimeout(function () {
           setStatus(t.timeout);
         }, 25000);
@@ -1100,9 +1107,13 @@ share: "Share Store Link",
             try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
             setStatus();
           })
-          .catch(function () {
+          .catch(function (err) {
             clearTimeout(timer);
-            setStatus(t.cancelled);
+            var detail = "";
+            if (err) {
+              detail = err.message || err.code || (typeof err === "string" ? err : "");
+            }
+            setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
           });
       }
 
