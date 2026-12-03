@@ -1357,12 +1357,20 @@
         var catBtn = document.getElementById("categoriesBtnText");
         var clearBtn = document.getElementById("clearSessionBtnText");
         var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
+        var bannerDownloadLink = document.getElementById("bannerDownloadLink");
 
         if (loginBtn) loginBtn.addEventListener("click", loginPi);
         if (shareBtn) shareBtn.addEventListener("click", shareLink);
         if (catBtn) catBtn.addEventListener("click", toggleCategoryDrawer);
         if (clearBtn) clearBtn.addEventListener("click", clearSession);
         if (closeSuccessBtn) closeSuccessBtn.addEventListener("click", closeSuccess);
+        if (bannerDownloadLink) {
+          bannerDownloadLink.addEventListener("click", function () {
+            if (lastOrderedBook) {
+              showSuccess(lastOrderedBook);
+            }
+          });
+        }
 
         applyLang();
       }
