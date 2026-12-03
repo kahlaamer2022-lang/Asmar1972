@@ -649,6 +649,7 @@
       var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
+      var PENDING_COMPLETION_KEY = "asmar1972_pending_completion_v1";
 
       var CATEGORIES = [
         { key: "all", ar: "الكل", en: "All", fr: "Tous" },
@@ -1014,6 +1015,7 @@
 
       function closeSuccess() {
         var box = document.getElementById("completionSuccessBox");
+        try { localStorage.removeItem(PENDING_COMPLETION_KEY); } catch (_) {}
         if (box) {
           box.classList.remove("active");
           box.style.display = "none";
@@ -1024,10 +1026,42 @@
         var box = document.getElementById("completionSuccessBox");
         var txt = document.getElementById("completionSuccessDetails");
         if (!box || !txt) return;
-        txt.textContent = successMsg(book && book.title ? book.title : "");
+        var targetBook = book || lastOrderedBook;
+        if (targetBook) {
+          lastOrderedBook = targetBook;
+        }
+        txt.textContent = successMsg(targetBook && targetBook.title ? targetBook.title : "");
         box.style.display = "block";
         box.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function markPendingCompletion(book) {
+        if (!book) return;
+        lastOrderedBook = book;
+        try {
+          localStorage.setItem(PENDING_COMPLETION_KEY, JSON.stringify({
+            id: book.id,
+            title: book.title
+          }));
+        } catch (_) {}
+      }
+
+      function checkPendingCompletionOnReturn() {
+        if (document.hidden) return;
+        try {
+          var raw = localStorage.getItem(PENDING_COMPLETION_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          localStorage.removeItem(PENDING_COMPLETION_KEY);
+          var bookObj = lastOrderedBook;
+          if (!bookObj && parsed) {
+            bookObj = BOOKS.find(function (b) { return b.id === parsed.id; }) || { title: parsed.title || "" };
+          }
+          var banner = document.getElementById("topDownloadBanner");
+          if (banner) banner.classList.remove("active");
+          showSuccess(bookObj);
+        } catch (_) {}
       }
 
       function clearSession() {
@@ -1036,7 +1070,10 @@
         lastOrderedBook = null;
         currentCategory = "all";
         drawerOpen = false;
-        try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+        try {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(PENDING_COMPLETION_KEY);
+        } catch (_) {}
         var banner = document.getElementById("topDownloadBanner");
         if (banner) banner.classList.remove("active");
         closeSuccess();
@@ -1367,12 +1404,21 @@
         if (bannerDownloadLink) {
           bannerDownloadLink.addEventListener("click", function () {
             if (lastOrderedBook) {
-              showSuccess(lastOrderedBook);
+              markPendingCompletion(lastOrderedBook);
+              setTimeout(function () {
+                if (!document.hidden) {
+                  checkPendingCompletionOnReturn();
+                }
+              }, 800);
             }
           });
         }
 
+        document.addEventListener("visibilitychange", checkPendingCompletionOnReturn);
+        window.addEventListener("focus", checkPendingCompletionOnReturn);
+
         applyLang();
+        checkPendingCompletionOnReturn();
       }
 
       if (document.readyState === "loading") {
