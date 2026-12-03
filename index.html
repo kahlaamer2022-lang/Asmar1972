@@ -608,7 +608,7 @@
       <div class="main-actions-stack">
         <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button">
           <span id="piLoginLabelText" class="pi-login-label">تسجيل الدخول عبر :</span>
-          <span class="pi-browser-box">Pi Browser</span>
+          <span id="piTargetText" class="pi-browser-box">Pi Network</span>
         </button>
         <button id="shareBtnText" class="main-btn btn-share" type="button">مشاركة رابط المتجر</button>
         <button id="categoriesBtnText" class="main-btn btn-categories" type="button">أقسام الكتب</button>
@@ -667,6 +667,7 @@
           subtitle: "للكتب الإلكترونية وقصص الأطفال",
           author: "المؤلف والناشر : سليم كحلة",
           loginLabel: "تسجيل الدخول عبر :",
+          loginTarget: "Pi Network",
           share: "مشاركة رابط المتجر",
           categoriesBtn: "أقسام الكتب",
           clear: "مسح الجلسة",
@@ -706,6 +707,7 @@
           subtitle: "For E-Books and Children Stories",
           author: "Author and Publisher: Salim Kahla",
           loginLabel: "Sign in via:",
+          loginTarget: "Pi Network",
           share: "Share Store Link",
           categoriesBtn: "Book Categories",
           clear: "Clear Session",
@@ -745,6 +747,7 @@
           subtitle: "Livres Numeriques et Histoires pour Enfants",
           author: "Auteur et Editeur : Salim Kahla",
           loginLabel: "Connexion via :",
+          loginTarget: "Pi Network",
           share: "Partager le lien de la boutique",
           categoriesBtn: "Categories de livres",
           clear: "Effacer la session",
@@ -1282,6 +1285,7 @@
         setText("storeSubtitleText", t.subtitle);
         setText("authorNameText", t.author);
         setText("piLoginLabelText", t.loginLabel);
+        setText("piTargetText", t.loginTarget);
         setText("shareBtnText", t.share);
         setText("categoriesBtnText", t.categoriesBtn);
         setText("clearSessionBtnText", t.clear);
