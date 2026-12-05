@@ -277,136 +277,6 @@
       line-height: 1.35;
     }
 
-    .pi-modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      background: rgba(31, 41, 55, 0.72);
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-      overflow-y: auto;
-    }
-
-    .pi-modal-backdrop.open {
-      display: flex;
-    }
-
-    .pi-modal-card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--white);
-      border: 3px solid var(--purple-dark);
-      border-radius: 22px;
-      padding: 20px 18px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(59, 7, 100, 0.28);
-    }
-
-    .pi-modal-title {
-      font-size: 1.12rem;
-      font-weight: 900;
-      color: var(--purple-dark);
-      margin-bottom: 8px;
-    }
-
-    .pi-modal-desc {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 14px;
-    }
-
-    .pi-modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pi-download-cta {
-      display: inline-block;
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
-      color: var(--white);
-      border: 2px solid var(--gold-main);
-      font-weight: 900;
-      font-size: 0.96rem;
-      text-decoration: none;
-    }
-
-    .pi-guide-box {
-      display: none;
-      margin-top: 6px;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: var(--gold-soft);
-      border: 2px solid var(--purple-dark);
-      color: var(--purple-dark);
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .pi-guide-box.open {
-      display: block;
-    }
-
-    .pi-guide-url {
-      margin: 8px 0;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--white);
-      border: 1.5px dashed var(--purple-main);
-      color: var(--purple-dark);
-      font-weight: 800;
-      font-size: 0.82rem;
-      direction: ltr;
-      word-break: break-all;
-    }
-
-    .pi-guide-visual {
-      margin-top: 10px;
-      background: var(--white);
-      border: 2px solid var(--purple-main);
-      border-radius: 14px;
-      padding: 8px;
-      overflow: hidden;
-    }
-
-    .pi-guide-visual svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .pi-guide-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .pi-guide-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--purple-dark);
-      background: var(--green-main);
-      color: var(--white);
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .pi-guide-btn.secondary {
-      background: var(--purple-dark);
-      color: var(--gold-main);
-      border-color: var(--gold-main);
-    }
-
     .btn-share {
       background: var(--green-main);
       color: var(--white);
@@ -697,289 +567,379 @@
       font-size: 0.92rem;
       font-weight: 900;
       margin-bottom: 10px;
-var BOOKS = [
+    }
+
+    .footer-legal-body {
+      text-align: start;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switcher-bar">
+      <button id="lang-ar" class="lang-btn active" type="button">العربية</button>
+      <button id="lang-en" class="lang-btn" type="button">English</button>
+      <button id="lang-fr" class="lang-btn" type="button">Français</button>
+    </div>
+
+    <div id="topDownloadBanner">
+      <div id="bannerTitleText" class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
+      <div id="bannerBookName"></div>
+      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
+    </div>
+
+    <div id="completionSuccessBox">
+      <div id="successBoxTitleText" class="success-box-title">تمت العملية بنجاح</div>
+      <div id="completionSuccessDetails" class="success-box-text">تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.</div>
+      <button id="closeSuccessBtnText" class="btn-close-success" type="button">إغلاق الإشعار</button>
+    </div>
+
+    <header class="top-ecosystem-bar">
+      <div id="topBarTitleText">متجر رقمي متكامل</div>
+      <div class="ecosystem-pill">Pi Ecosystem</div>
+    </header>
+
+    <section class="hero-card">
+      <div class="brand-pill">Asmar 1972</div>
+      <div id="storeSubtitleText" class="store-subtitle">للكتب الإلكترونية وقصص الأطفال</div>
+      <div id="authorNameText" class="author-name">المؤلف والناشر : سليم كحلة</div>
+      <div class="author-en-pill">KAHLA SALIM</div>
+
+      <div class="main-actions-stack">
+        <button id="manualLoginBtn" class="main-btn btn-pi-login" type="button">
+          <span id="piLoginLabelText" class="pi-login-label">تسجيل الدخول عبر :</span>
+          <span id="piTargetText" class="pi-browser-box">Pi Network</span>
+        </button>
+        <button id="shareBtnText" class="main-btn btn-share" type="button">مشاركة رابط المتجر</button>
+        <button id="categoriesBtnText" class="main-btn btn-categories" type="button">أقسام الكتب</button>
+        <div id="categoryDrawer" class="category-drawer"></div>
+        <button id="clearSessionBtnText" class="main-btn btn-clear" type="button">مسح الجلسة</button>
+      </div>
+
+      <div id="sessionStatusBar"></div>
+    </section>
+
+    <section class="catalog-header">
+      <h2 id="catalogHeadingText">إصدارات المتجر الرقمية</h2>
+      <div id="countBadgeText" class="count-badge">عدد المنتجات: 9</div>
+    </section>
+
+    <main id="booksGrid" class="books-grid"></main>
+
+    <footer class="store-footer">
+      <div class="footer-brand-pill">Asmar 1972 ©</div>
+      <div id="footerRightsText" class="footer-rights-text">جميع الحقوق محفوظة لسليم كحلة</div>
+      <div class="footer-author-pill">KAHLA SALIM</div>
+      <div class="footer-legal-grid">
+        <div class="footer-legal-box">
+          <div id="privacyTitleText" class="footer-legal-title">سياسة الخصوصية</div>
+          <div id="privacyBodyText" class="footer-legal-body">لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت.</div>
+        </div>
+        <div class="footer-legal-box">
+          <div id="termsTitleText" class="footer-legal-title">شروط الاستخدام</div>
+          <div id="termsBodyText" class="footer-legal-body">جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية بحقوق النشر والملكية الفكرية، ولا يجوز إعادة نشرها أو نسخها أو توزيعها بأي شكل دون إذن خطي مسبق.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
+      var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
+      var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
+      var LANG_STORAGE_KEY = "asmar1972_lang_v1";
+      var PENDING_COMPLETION_KEY = "asmar1972_pending_completion_v1";
+
+      var CATEGORIES = [
+        { key: "all", ar: "الكل", en: "All", fr: "Tous" },
+        { key: "children", ar: "قصص الأطفال", en: "Children Stories", fr: "Histoires Enfants" },
+        { key: "educational", ar: "قصص تربوية", en: "Educational Stories", fr: "Recits Educatifs" },
+        { key: "nutrition", ar: "التغذية والصحة", en: "Nutrition & Health", fr: "Nutrition & Sante" },
+        { key: "projects", ar: "أدوات ومشاريع", en: "Tools & Projects", fr: "Outils & Projets" }
+      ];
+
+      var UI = {
+        ar: {
+          dir: "rtl",
+          lang: "ar",
+          title: "Asmar 1972 | Pi Ecosystem",
+          topBar: "متجر رقمي متكامل",
+          subtitle: "للكتب الإلكترونية وقصص الأطفال",
+          author: "المؤلف والناشر : سليم كحلة",
+          loginLabel: "تسجيل الدخول عبر :",
+          loginTarget: "Pi Network",
+          share: "مشاركة رابط المتجر",
+          categoriesBtn: "أقسام الكتب",
+          clear: "مسح الجلسة",
+          catalogTitle: "إصدارات المتجر الرقمية",
+          countPrefix: "عدد المنتجات: ",
+          order: "طلب الإصدار",
+          details: "تفاصيل الإصدار",
+          typePrefix: "النوع: ",
+          bannerTitle: "تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن",
+          bannerPrefix: "الإصدار: ",
+          bannerBtn: "تحميل ملف PDF الآن",
+          successTitle: "تمت العملية بنجاح",
+          successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
+          closeSuccess: "إغلاق الإشعار",
+          sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
+          userPrefix: "المستخدم المسجل يدوياً: @",
+          connecting: "جاري الاتصال بمحفظة Pi...",
+          timeout: "انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.",
+          cancelled: "تم إلغاء تسجيل الدخول أو تعذر الاتصال.",
+          payCancel: "تم إلغاء طلب الدفع.",
+          payError: "حدث خطأ أثناء معالجة الدفع: ",
+          payInitError: "تعذر بدء عملية الدفع عبر Pi: ",
+          shareTitle: "متجر رقمي متكامل Pi Ecosystem - Asmar 1972",
+          copied: "تم نسخ رابط المتجر: ",
+          copyPrompt: "انسخ رابط المتجر:",
+          rights: "جميع الحقوق محفوظة لسليم كحلة",
+          privacyTitle: "سياسة الخصوصية",
+          privacyBody: "لا يقوم متجر Asmar 1972 بتخزين كلمات مرور أو بيانات مالية حساسة، ويتم التحقق من الهوية والمدفوعات مباشرة عبر شبكة Pi Network الرسمية، وتُحفظ بيانات الجلسة محلياً مع إمكانية مسحها في أي وقت.",
+          termsTitle: "شروط الاستخدام",
+          termsBody: "جميع القصص والكتب الإلكترونية والتصاميم الرقمية محمية بحقوق النشر والملكية الفكرية، ولا يجوز إعادة نشرها أو نسخها أو توزيعها بأي شكل دون إذن خطي مسبق."
+        },
+        en: {
+          dir: "ltr",
+          lang: "en",
+          title: "Asmar 1972 | Pi Ecosystem",
+          topBar: "Complete Digital Store",
+          subtitle: "For E-Books and Children Stories",
+          author: "Author and Publisher: Salim Kahla",
+          loginLabel: "Sign in via:",
+          loginTarget: "Pi Network",
+          share: "Share Store Link",
+          categoriesBtn: "Book Categories",
+          clear: "Clear Session",
+          catalogTitle: "Digital Store Releases",
+          countPrefix: "Products Count: ",
+          order: "Order Edition",
+          details: "Edition Details",
+          typePrefix: "Type: ",
+          bannerTitle: "Payment Confirmed - Your File Is Ready to Download",
+          bannerPrefix: "Edition: ",
+          bannerBtn: "Download PDF Now",
+          successTitle: "Completed Successfully",
+          successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
+          closeSuccess: "Close Notice",
+          sessionCleared: "Session data cleared successfully.",
+          userPrefix: "Signed in manually: @",
+          connecting: "Connecting to Pi wallet...",
+          timeout: "Connection timed out. Please open the store inside Pi Browser and try again.",
+          cancelled: "Sign-in cancelled or connection failed.",
+          payCancel: "Payment request cancelled.",
+          payError: "Error while processing payment: ",
+          payInitError: "Unable to start Pi payment: ",
+          shareTitle: "Complete Digital Store Pi Ecosystem - Asmar 1972",
+          copied: "Store link copied: ",
+          copyPrompt: "Copy store link:",
+          rights: "All Rights Reserved to Salim Kahla",
+          privacyTitle: "Privacy Policy",
+          privacyBody: "Asmar 1972 does not store passwords or sensitive financial data; identity and payments are verified directly through the official Pi Network, and session data is stored locally and can be cleared anytime.",
+          termsTitle: "Terms of Use",
+          termsBody: "All stories, e-books, and digital designs are protected by copyright and intellectual property rights, and may not be republished, copied, or redistributed without prior written permission."
+        },
+        fr: {
+          dir: "ltr",
+          lang: "fr",
+          title: "Asmar 1972 | Pi Ecosystem",
+          topBar: "Boutique Numerique Complete",
+          subtitle: "Livres Numeriques et Histoires pour Enfants",
+          author: "Auteur et Editeur : Salim Kahla",
+          loginLabel: "Connexion via :",
+          loginTarget: "Pi Network",
+          share: "Partager le lien de la boutique",
+          categoriesBtn: "Categories de livres",
+          clear: "Effacer la session",
+          catalogTitle: "Publications Numeriques de la Boutique",
+          countPrefix: "Nombre de produits : ",
+          order: "Commander l edition",
+          details: "Details de l edition",
+          typePrefix: "Type : ",
+          bannerTitle: "Paiement confirme - Votre fichier est pret au telechargement",
+          bannerPrefix: "Edition : ",
+          bannerBtn: "Telecharger le PDF maintenant",
+          successTitle: "Operation reussie",
+          successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
+          closeSuccess: "Fermer la notification",
+          sessionCleared: "Donnees de session effacees avec succes.",
+          userPrefix: "Utilisateur connecte manuellement : @",
+          connecting: "Connexion au portefeuille Pi...",
+          timeout: "Delai depasse. Ouvrez la boutique dans Pi Browser puis reessayez.",
+          cancelled: "Connexion annulee ou echec de connexion.",
+          payCancel: "Demande de paiement annulee.",
+          payError: "Erreur lors du traitement du paiement : ",
+          payInitError: "Impossible de lancer le paiement Pi : ",
+          shareTitle: "Boutique Numerique Complete Pi Ecosystem - Asmar 1972",
+          copied: "Lien de la boutique copie : ",
+          copyPrompt: "Copiez le lien de la boutique :",
+          rights: "Tous droits reserves a Salim Kahla",
+          privacyTitle: "Politique de confidentialite",
+          privacyBody: "Asmar 1972 ne stocke ni mots de passe ni donnees financieres sensibles ; l identite et les paiements sont verifies directement via le reseau officiel Pi Network, et les donnees de session sont enregistrees localement et peuvent etre effacees a tout moment.",
+          termsTitle: "Conditions d'utilisation",
+          termsBody: "Toutes les histoires, livres numeriques et creations sont proteges par le droit d auteur et la propriete intellectuelle, et ne peuvent etre republies, copies ou diffuses sans autorisation ecrite prealable."
+        }
+      };
+
+      var BOOKS = [
         {
           id: "book-1",
           category: "children",
-          title: "قصة دودو ودراجته الحمراء",
-          titleEn: "Dodo and His Red Bicycle",
-          titleFr: "Dodo et son vélo rouge",
-          price: "1 Pi",
+          title: "قصة دودو و دراجته الحمراء",
           pricePi: 1,
-          type: "قصة مصورة للأطفال (PDF)",
-          typeEn: "Illustrated Children Story (PDF)",
-          typeFr: "Histoire illustrée pour enfants (PDF)",
-          desc: "مغامرة مشوقة وممتعة للأطفال مع دودو ودراجته الحمراء، غنية بالقيم الإيجابية والرسوم الجذابة.",
-          descEn: "An engaging and joyful children's adventure with Dodo and his red bicycle, rich in positive values.",
-          descFr: "Une aventure captivante et joyeuse pour enfants avec Dodo et son vélo rouge, riche en valeurs positives.",
-          cover: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view?usp=sharing"
+          priceUsdLabel: "$3 USD",
+          coverSrc: "قصة دودو و دراجته الحمراء.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1GzbXmTGuZNcNpLqh8BmuFYNxQJqjpGwU/view?usp=sharing",
+          arType: "قصة أطفال مصورة — إصدار رقمي PDF",
+          arSummary: "مغامرة طفولية ممتعة مع دودو ودراجته الحمراء في حديقة مليئة بالأزهار.",
+          enType: "Illustrated Children Story - Digital PDF",
+          enSummary: "A joyful childhood adventure with Dodo and his red bicycle in a flower-filled garden.",
+          frType: "Histoire illustree pour enfants - PDF numerique",
+          frSummary: "Une joyeuse aventure d enfance avec Dodo et son velo rouge dans un jardin fleuri."
         },
         {
           id: "book-2",
-          category: "nutrition",
-          title: "حكمة الأجداد في التغذية",
-          titleEn: "Ancestors' Wisdom in Nutrition",
-          titleFr: "La sagesse des ancêtres en nutrition",
-          price: "2 Pi",
-          pricePi: 2,
-          type: "كتاب إلكتروني (PDF)",
-          typeEn: "Digital E-Book (PDF)",
-          typeFr: "Livre numérique (PDF)",
-          desc: "خلاصة العادات الغذائية الطبيعية والوصفات الأصيلة المستوحاة من خبرة الأجيال.",
-          descEn: "A summary of natural dietary habits and authentic traditions inspired by generational wisdom.",
-          descFr: "Un résumé des habitudes alimentaires naturelles et des traditions inspirées de la sagesse des générations.",
-          cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/2B3C4D5E6F7G8H9I0J1K/view?usp=sharing"
+          category: "children",
+          title: "عامر و ليلة النجوم عند الجدة",
+          pricePi: 1,
+          priceUsdLabel: "$3 USD",
+          coverSrc: "عامر و ليلة النجوم عند الجدة.jpg",
+          pdfUrl: "https://drive.google.com/file/d/168_a9jOK4BPFAsJkpGFLwYuDVs4UWafi/view?usp=drive_link",
+          arType: "قصة أطفال — إصدار رقمي PDF",
+          arSummary: "ليلة هادئة ومليئة بالخيال يقضيها عامر عند الجدة تحت ضوء النجوم.",
+          enType: "Children Story - Digital PDF",
+          enSummary: "A calm, imaginative night Amer spends at Grandma under the starlight.",
+          frType: "Histoire pour enfants - PDF numerique",
+          frSummary: "Une nuit paisible et pleine d imagination passee chez grand-mere sous les etoiles."
         },
         {
           id: "book-3",
-          category: "projects",
-          title: "حاسبة مشاريع البناء",
-          titleEn: "Construction Projects Calculator",
-          titleFr: "Calculateur de projets de construction",
-          price: "3 Pi",
-          pricePi: 3,
-          type: "دليل وأداة عملية (PDF)",
-          typeEn: "Practical Guide & Tool (PDF)",
-          typeFr: "Guide et outil pratique (PDF)",
-          desc: "مرجع عملي لتقدير احتياجات مشاريع البناء وتنظيم التكاليف والمواد بوضوح.",
-          descEn: "A practical reference for estimating construction project needs and organizing materials and costs.",
-          descFr: "Une référence pratique pour estimer les besoins des projets de construction et organiser les matériaux.",
-          cover: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/3C4D5E6F7G8H9I0J1K2L/view?usp=sharing"
+          category: "children",
+          title: "مغامرات الثلاثي المرح",
+          pricePi: 1.5,
+          priceUsdLabel: "$4 USD",
+          coverSrc: "مغامرات الثلاثي المرح.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1rv8NUzZg2hbwEQYI6UetFzJDrRibzr5c/view?usp=drive_link",
+          arType: "سلسلة قصص أطفال — إصدار رقمي PDF",
+          arSummary: "يوم حافل بالمواقف الطريفة والتعاون بين أبطال الثلاثي المرح.",
+          enType: "Children Story Series - Digital PDF",
+          enSummary: "A day full of funny moments and teamwork among the joyful trio.",
+          frType: "Serie d histoires pour enfants - PDF numerique",
+          frSummary: "Une journee pleine de moments droles et d entraide entre les heros du trio."
         },
         {
           id: "book-4",
-          category: "nutrition",
-          title: "نصائح في التغذية",
-          titleEn: "Nutrition Tips",
-          titleFr: "Conseils en nutrition",
-          price: "1 Pi",
-          pricePi: 1,
-          type: "كتيب إرشادي (PDF)",
-          typeEn: "Guide Booklet (PDF)",
-          typeFr: "Livret guide (PDF)",
-          desc: "إرشادات يومية مبسطة لاختيار الأطعمة الصحية وتوازن الوجبات في الحياة اليومية.",
-          descEn: "Simple daily guidelines for choosing wholesome foods and balancing everyday meals.",
-          descFr: "Des conseils simples au quotidien pour choisir des aliments sains et équilibrer les repas.",
-          cover: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/4D5E6F7G8H9I0J1K2L3M/view?usp=sharing"
+          category: "educational",
+          title: "هميمة و بدعة",
+          pricePi: 1.5,
+          priceUsdLabel: "$4 USD",
+          coverSrc: "هميمة و بدعة.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1_WcqNcQsw7_81TLYuCsK5PZCAlPM5mi6/view?usp=drive_link",
+          arType: "قصة تربوية — إصدار رقمي PDF",
+          arSummary: "قصة تجمع بين القيم والواجب والتوازن في مواجهة بريق المظاهر.",
+          enType: "Educational Story - Digital PDF",
+          enSummary: "A story blending values, duty, and balance against the lure of appearances.",
+          frType: "Recit educatif - PDF numerique",
+          frSummary: "Un recit alliant valeurs, devoir et equilibre face a l eclat des apparences."
         },
         {
           id: "book-5",
           category: "children",
           title: "عامر البطل الصغير",
-          titleEn: "Amer the Little Hero",
-          titleFr: "Amer le petit héros",
-          price: "1 Pi",
           pricePi: 1,
-          type: "قصة للأطفال (PDF)",
-          typeEn: "Children Story (PDF)",
-          typeFr: "Histoire pour enfants (PDF)",
-          desc: "قصة ملهمة للناشئة تبرز الشجاعة وحسن التصرف والتعاون في مواجهة المواقف اليومية.",
-          descEn: "An inspiring story for young readers highlighting courage, good judgment, and cooperation.",
-          descFr: "Une histoire inspirante pour les jeunes lecteurs mettant en avant le courage et l'entraide.",
-          cover: "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/5E6F7G8H9I0J1K2L3M4N/view?usp=sharing"
+          priceUsdLabel: "$3 USD",
+          coverSrc: "عامر البطل الصغير.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1-n2n2lD-zFDAM2-zWX4BzayOCHvMhkjl/view?usp=drive_link",
+          arType: "قصة أطفال — إصدار رقمي PDF",
+          arSummary: "خطوات عامر الأولى نحو الاستعداد والتعلم بروح البطل الصغير.",
+          enType: "Children Story - Digital PDF",
+          enSummary: "Amer first steps toward readiness and learning with a little hero spirit.",
+          frType: "Histoire pour enfants - PDF numerique",
+          frSummary: "Les premiers pas d Amer vers l apprentissage avec l esprit d un petit heros."
         },
         {
           id: "book-6",
           category: "children",
-          title: "عامر وبطولة الدراجة النارية",
-          titleEn: "Amer and the Motorcycle Championship",
-          titleFr: "Amer et le championnat de moto",
-          price: "1 Pi",
-          pricePi: 1,
-          type: "قصة مصورة (PDF)",
-          typeEn: "Illustrated Story (PDF)",
-          typeFr: "Histoire illustrée (PDF)",
-          desc: "أجواء حماسية مع عامر في تحدٍ رياضي يعلّم المثابرة والروح الرياضية والانضباط.",
-          descEn: "Exciting moments with Amer in a sporting challenge teaching perseverance and sportsmanship.",
-          descFr: "Des moments passionnants avec Amer dans un défi sportif enseignant la persévérance.",
-          cover: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/6F7G8H9I0J1K2L3M4N5O/view?usp=sharing"
+          title: "عامر و بطولة الدراجة النارية",
+          pricePi: 1.5,
+          priceUsdLabel: "$4 USD",
+          coverSrc: "عامر و بطولة الدراجة النارية.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1szQxcz2OkoPsgvzli8DPS_ha5W4IodMh/view?usp=drive_link",
+          arType: "قصة أطفال — إصدار رقمي PDF",
+          arSummary: "شغف عامر بالسباقات والتحدي برفقة والده في أجواء مشوقة.",
+          enType: "Children Story - Digital PDF",
+          enSummary: "Amer passion for racing and challenge alongside his father in an exciting atmosphere.",
+          frType: "Histoire pour enfants - PDF numerique",
+          frSummary: "La passion d Amer pour la course et le defi aux cotes de son pere."
         },
         {
           id: "book-7",
-          category: "children",
-          title: "عامر وليلة النجوم عند الجدة",
-          titleEn: "Amer and the Starry Night at Grandma's",
-          titleFr: "Amer et la nuit étoilée chez grand-mère",
-          price: "1 Pi",
-          pricePi: 1,
-          type: "قصة للأطفال (PDF)",
-          typeEn: "Children Story (PDF)",
-          typeFr: "Histoire pour enfants (PDF)",
-          desc: "ليلة دافئة مليئة بالدفء العائلي والخيال تحت سماء النجوم في بيت الجدة.",
-          descEn: "A warm night filled with family affection and imagination under the stars at Grandma's.",
-          descFr: "Une nuit chaleureuse pleine d'affection familiale et d'imagination sous les étoiles.",
-          cover: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/7G8H9I0J1K2L3M4N5O6P/view?usp=sharing"
+          category: "nutrition",
+          title: "حكمة الأجداد في التغذية",
+          pricePi: 2,
+          priceUsdLabel: "$6 USD",
+          coverSrc: "حكمة الأجداد في التغذية.jpg",
+          pdfUrl: "https://drive.google.com/file/d/17UQ4XkOZjh44NtL40IH-qWPfS8s6BnZh/view?usp=sharing",
+          arType: "كتاب توعوي وتغذية — إصدار رقمي PDF",
+          arSummary: "قراءة في عادات المائدة التقليدية والعودة إلى التوازن الغذائي الطبيعي.",
+          enType: "Awareness and Nutrition Book - Digital PDF",
+          enSummary: "A look at traditional table habits and returning to natural nutritional balance.",
+          frType: "Livre de sensibilisation et nutrition - PDF numerique",
+          frSummary: "Un regard sur les habitudes traditionnelles et l equilibre nutritionnel naturel."
         },
         {
           id: "book-8",
-          category: "educational",
-          title: "مغامرات الثلاثي المرح",
-          titleEn: "Adventures of the Jolly Trio",
-          titleFr: "Les aventures du joyeux trio",
-          price: "2 Pi",
+          category: "nutrition",
+          title: "كتاب-نصائح في التغذية",
           pricePi: 2,
-          type: "سلسلة قصصية (PDF)",
-          typeEn: "Story Collection (PDF)",
-          typeFr: "Recueil d'histoires (PDF)",
-          desc: "مواقف طريفة ومفيدة تجمع ثلاثة أصدقاء في رحلات مليئة بالمرح والاكتشاف.",
-          descEn: "Fun and meaningful moments bringing three friends together on playful adventures.",
-          descFr: "Des moments amusants et instructifs réunissant trois amis dans des aventures joyeuses.",
-          cover: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/8H9I0J1K2L3M4N5O6P7Q/view?usp=sharing"
+          priceUsdLabel: "$6 USD",
+          coverSrc: "كتاب-نصائح في التغذية.jpg",
+          pdfUrl: "https://drive.google.com/file/d/1sRyVJlvG43uuRuV1QuebsBq2Gcfj1nW1/view?usp=sharing",
+          arType: "دليل عملي للتغذية — إصدار رقمي PDF",
+          arSummary: "وصفات طبيعية وإرشادات عملية مبنية على مكونات بسيطة من الطبيعة.",
+          enType: "Practical Nutrition Guide - Digital PDF",
+          enSummary: "Natural recipes and practical tips built around simple ingredients from nature.",
+          frType: "Guide pratique de nutrition - PDF numerique",
+          frSummary: "Recettes naturelles et conseils pratiques bases sur des ingredients simples."
         },
         {
           id: "book-9",
-          category: "educational",
-          title: "هميمة وبدعة: بريق الذهب وصدى الواجب",
-          titleEn: "Hmaima and Bid'a: Gleam of Gold and Echo of Duty",
-          titleFr: "Hmaïma et Bid'a : L'éclat de l'or et l'écho du devoir",
-          price: "2 Pi",
-          pricePi: 2,
-          type: "قصة تربوية (PDF)",
-          typeEn: "Educational Story (PDF)",
-          typeFr: "Histoire éducative (PDF)",
-          desc: "عمل قصصي يوازن بين بريق المظاهر وقيمة المسؤولية والواجب بأسلوب مشوق.",
-          descEn: "A narrative work balancing outward appearances with the value of duty and responsibility.",
-          descFr: "Un récit qui équilibre l'éclat des apparences et la valeur du devoir et de la responsabilité.",
-          cover: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&auto=format&fit=crop",
-          downloadUrl: "https://drive.google.com/file/d/9I0J1K2L3M4N5O6P7Q8R/view?usp=sharing"
+          category: "projects",
+          title: "-حاسبة مشاريع البناء-",
+          pricePi: 3,
+          priceUsdLabel: "$9 USD",
+          coverSrc: "-حاسبة مشاريع البناء-.png",
+          pdfUrl: "https://drive.google.com/file/d/1gmGJmmZSzV231XXZec8ABgoBBhPCP_oO/view?usp=sharing",
+          arType: "أداة وتكاليف مشاريع — إصدار رقمي PDF",
+          arSummary: "دليل وأداة عملية لضبط التكاليف والميزانيات وإدارة المشاريع بدقة.",
+          enType: "Project Cost and Planning Tool - Digital PDF",
+          enSummary: "A practical guide and tool for controlling costs, budgets, and project planning.",
+          frType: "Outil de couts et gestion de projet - PDF numerique",
+          frSummary: "Un guide et outil pratique pour maitriser les couts, budgets et projets."
         }
       ];
 
       var currentLang = "ar";
       var currentCategory = "all";
-      var manualUser = null;
-      var piSdkReady = false;
+      var drawerOpen = false;
+      var currentSession = null;
+      var lastOrderedBook = null;
+      var detailsTimers = {};
 
-      function getDict() {
+      function pack() {
         return UI[currentLang] || UI.ar;
       }
 
-      function saveSession() {
-        try {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-            manualUser: manualUser,
-            category: currentCategory
-          }));
-        } catch (_) {}
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
       }
 
-      function loadSession() {
-        try {
-          var raw = localStorage.getItem(SESSION_STORAGE_KEY);
-          if (!raw) return;
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.manualUser) manualUser = parsed.manualUser;
-          if (parsed && parsed.category) currentCategory = parsed.category;
-        } catch (_) {}
-      }
-
-      function getSavedLang() {
-        try {
-          var saved = localStorage.getItem(LANG_STORAGE_KEY);
-          if (saved && UI[saved]) return saved;
-        } catch (_) {}
-        return "ar";
-      }
-
-      function isInsidePiBrowser() {
-        var ua = navigator.userAgent || "";
-        return /PiBrowser/i.test(ua) || Boolean(window.Pi);
-      }
-
-      function openPiAlertModal(openGuideAfter) {
-        if (openGuideAfter) {
-          try {
-            localStorage.setItem(PENDING_PI_BROWSER_GUIDE_KEY, "1");
-          } catch (_) {}
-        }
-        var d = getDict();
-        var titleEl = document.getElementById("piAlertTitle");
-        var descEl = document.getElementById("piAlertDesc");
-        var dlEl = document.getElementById("piAlertDownloadBtn");
-        var copyEl = document.getElementById("piAlertCopyBtn");
-        var closeEl = document.getElementById("piAlertCloseBtn");
-        var modal = document.getElementById("piAlertModal");
-
-        if (titleEl && d.piAlertTitle) titleEl.textContent = d.piAlertTitle;
-        if (descEl && d.piAlertDesc) descEl.textContent = d.piAlertDesc;
-        if (dlEl && d.piAlertDownload) dlEl.textContent = d.piAlertDownload;
-        if (copyEl && d.piAlertCopy) copyEl.textContent = d.piAlertCopy;
-        if (closeEl && d.piAlertClose) closeEl.textContent = d.piAlertClose;
-
-        if (modal) modal.classList.add("open");
-      }
-
-      function closePiAlertModal() {
-        var modal = document.getElementById("piAlertModal");
-        if (modal) modal.classList.remove("open");
-      }
-
-      function openPiGuide() {
-        var box = document.getElementById("piGuideBox");
-        var urlBox = document.getElementById("piGuideUrl");
-        if (urlBox) urlBox.textContent = window.location.href;
-        if (box) box.classList.add("open");
-      }
-
-      function closePiGuide() {
-        var box = document.getElementById("piGuideBox");
-        if (box) box.classList.remove("open");
-      }
-
-      function copyCurrentUrl(showGuide) {
-        var d = getDict();
-        var url = window.location.href;
-        var done = function () {
-          if (showGuide) {
-            openPiGuide();
-          } else {
-            alert((d.copied || "Copied: ") + url);
-          }
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(done).catch(function () {
-            prompt(d.copyPrompt || "Copy link:", url);
-            if (showGuide) openPiGuide();
-          });
-        } else {
-          prompt(d.copyPrompt || "Copy link:", url);
-          if (showGuide) openPiGuide();
-        }
-      }
-
-      function updateSessionStatusBar() {
-        var d = getDict();
-        var bar = document.getElementById("sessionStatusBar");
-        if (!bar) return;
-        bar.textContent = manualUser ? ((d.userPrefix || "@") + manualUser) : "";
-      }
-
-      function renderCategoriesDrawer() {
-        var d = getDict();
-        var drawer = document.getElementById("categoryDrawer");
-        if (!drawer) return;
-        drawer.innerHTML = "";
-        CATEGORIES.forEach(function (cat) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "category-chip" + (currentCategory === cat.key ? " active" : "");
-          btn.textContent = cat[currentLang] || cat.ar;
-          btn.addEventListener("click", function () {
-            currentCategory = cat.key;
-            saveSession();
-            renderCategoriesDrawer();
-            renderBooks();
-          });
-          drawer.appendChild(btn);
-        });
+      function getCategoryLabel(cat) {
+        if (currentLang === "en") return cat.en;
+        if (currentLang === "fr") return cat.fr;
+        return cat.ar;
       }
 
       function getFilteredBooks() {
@@ -989,399 +949,483 @@ var BOOKS = [
         });
       }
 
-      function showDownloadBanner(book) {
-        var d = getDict();
+      function renderCategoryDrawer() {
+        var drawer = document.getElementById("categoryDrawer");
+        if (!drawer) return;
+        drawer.innerHTML = "";
+        if (drawerOpen) drawer.classList.add("open");
+        else drawer.classList.remove("open");
+
+        CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "category-chip" + (currentCategory === cat.key ? " active" : "");
+          btn.textContent = getCategoryLabel(cat);
+          btn.addEventListener("click", function () {
+            currentCategory = cat.key;
+            renderCategoryDrawer();
+            updateCountBadge();
+            renderBooks();
+          });
+          drawer.appendChild(btn);
+        });
+      }
+
+      function toggleCategoryDrawer() {
+        drawerOpen = !drawerOpen;
+        renderCategoryDrawer();
+      }
+
+      function updateCountBadge() {
+        var t = pack();
+        var filtered = getFilteredBooks();
+        setText("countBadgeText", t.countPrefix + filtered.length);
+      }
+
+      function successMsg(title) {
+        var t = pack();
+        if (!title) return t.successDefault;
+        if (currentLang === "en") {
+          return "Payment confirmed and edition (" + title + ") downloaded successfully. Thank you for trusting Asmar 1972.";
+        }
+        if (currentLang === "fr") {
+          return "Paiement confirme et edition (" + title + ") telechargee avec succes. Merci pour votre achat sur Asmar 1972.";
+        }
+        return "تمت عملية الدفع وتحميل إصدار «" + title + "» بنجاح. شكراً لاقتنائك من متجر Asmar 1972.";
+      }
+
+      function isPiBrowser() {
+        return /PiBrowser/i.test(navigator.userAgent || "");
+      }
+
+      function setStatus(msg) {
+        var bar = document.getElementById("sessionStatusBar");
+        if (!bar) return;
+        var t = pack();
+        if (msg !== undefined) {
+          bar.textContent = msg;
+          return;
+        }
+        if (currentSession && currentSession.username) {
+          bar.textContent = t.userPrefix + currentSession.username;
+        } else {
+          bar.textContent = "";
+        }
+      }
+
+      function closeSuccess() {
+        var box = document.getElementById("completionSuccessBox");
+        try { localStorage.removeItem(PENDING_COMPLETION_KEY); } catch (_) {}
+        if (box) {
+          box.classList.remove("active");
+          box.style.display = "none";
+        }
+      }
+
+      function showSuccess(book) {
+        var box = document.getElementById("completionSuccessBox");
+        var txt = document.getElementById("completionSuccessDetails");
+        if (!box || !txt) return;
+        var targetBook = book || lastOrderedBook;
+        if (targetBook) {
+          lastOrderedBook = targetBook;
+        }
+        txt.textContent = successMsg(targetBook && targetBook.title ? targetBook.title : "");
+        box.style.display = "block";
+        box.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function markPendingCompletion(book) {
+        if (!book) return;
+        lastOrderedBook = book;
+        try {
+          localStorage.setItem(PENDING_COMPLETION_KEY, JSON.stringify({
+            id: book.id,
+            title: book.title
+          }));
+        } catch (_) {}
+      }
+
+      function checkPendingCompletionOnReturn() {
+        if (document.hidden) return;
+        try {
+          var raw = localStorage.getItem(PENDING_COMPLETION_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          localStorage.removeItem(PENDING_COMPLETION_KEY);
+          var bookObj = lastOrderedBook;
+          if (!bookObj && parsed) {
+            bookObj = BOOKS.find(function (b) { return b.id === parsed.id; }) || { title: parsed.title || "" };
+          }
+          var banner = document.getElementById("topDownloadBanner");
+          if (banner) banner.classList.remove("active");
+          showSuccess(bookObj);
+        } catch (_) {}
+      }
+
+      function clearSession() {
+        var t = pack();
+        currentSession = null;
+        lastOrderedBook = null;
+        currentCategory = "all";
+        drawerOpen = false;
+        try {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(PENDING_COMPLETION_KEY);
+        } catch (_) {}
         var banner = document.getElementById("topDownloadBanner");
-        var titleEl = document.getElementById("bannerTitleText");
+        if (banner) banner.classList.remove("active");
+        closeSuccess();
+        renderCategoryDrawer();
+        updateCountBadge();
+        renderBooks();
+        setStatus(t.sessionCleared);
+      }
+
+      function shareLink() {
+        var t = pack();
+        var url = window.location.href;
+        if (navigator.share) {
+          navigator.share({ title: t.shareTitle, url: url }).catch(function () {});
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            setStatus(t.copied + url);
+          }).catch(function () {
+            prompt(t.copyPrompt, url);
+          });
+        } else {
+          prompt(t.copyPrompt, url);
+        }
+      }
+
+      function showBanner(book) {
+        var t = pack();
+        lastOrderedBook = book;
+        closeSuccess();
+        var banner = document.getElementById("topDownloadBanner");
         var nameEl = document.getElementById("bannerBookName");
         var linkEl = document.getElementById("bannerDownloadLink");
-        if (!banner || !linkEl) return;
+        if (nameEl) nameEl.textContent = t.bannerPrefix + book.title;
+        if (linkEl) linkEl.href = book.pdfUrl;
+        if (banner) banner.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
 
-        var bookTitle = (currentLang === "en" && book.titleEn) ? book.titleEn :
-                        (currentLang === "fr" && book.titleFr) ? book.titleFr : book.title;
+      function onIncomplete(payment) {
+        fetch(PI_BACKEND_URL + "/api/pi/complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paymentId: payment.identifier,
+            txid: payment.transaction ? payment.transaction.txid : undefined
+          })
+        }).catch(function () {});
+      }
 
-        if (titleEl) titleEl.textContent = d.bannerTitle || "Payment confirmed — ready to download";
-        if (nameEl) nameEl.textContent = (d.bannerPrefix || "") + bookTitle;
-        linkEl.textContent = d.bannerBtn || "Download PDF Now";
-        linkEl.href = book.downloadUrl || "#";
+      function loginPi() {
+        if (!isPiBrowser() || !window.Pi) {
+          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+          return;
+        }
+        var t = pack();
+        setStatus(t.connecting);
 
-        linkEl.onclick = function () {
+        if (typeof Pi.init === "function") {
           try {
-            localStorage.setItem(PENDING_COMPLETION_KEY, JSON.stringify({
-              title: bookTitle,
-              timestamp: Date.now()
-            }));
+            Pi.init({ version: "2.0" });
           } catch (_) {}
-          setTimeout(function () {
-            banner.classList.remove("active");
-          }, 250);
-        };
+        }
 
-        banner.classList.add("active");
-        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+        var timer = setTimeout(function () {
+          setStatus(t.timeout);
+        }, 25000);
+
+        Pi.authenticate(["username", "payments"], onIncomplete)
+          .then(function (auth) {
+            clearTimeout(timer);
+            currentSession = { username: auth.user.username, uid: auth.user.uid };
+            try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
+            setStatus();
+          })
+          .catch(function (err) {
+            clearTimeout(timer);
+            var detail = "";
+            if (err) {
+              detail = err.message || err.code || (typeof err === "string" ? err : "");
+            }
+            setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
+          });
       }
 
-      function initPiSdk() {
-        if (!window.Pi || typeof window.Pi.init !== "function") return;
-        try {
-          window.Pi.init({ version: "2.0", sandbox: false });
-          piSdkReady = true;
-        } catch (e) {
-          console.error("Pi.init error:", e);
-        }
-      }
-
-      function handleManualPiLogin() {
-        var d = getDict();
-        if (!isInsidePiBrowser()) {
-          openPiAlertModal(true);
+      function orderBook(book) {
+        if (!isPiBrowser() || !window.Pi) {
+          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
           return;
         }
-        initPiSdk();
-        if (!window.Pi || typeof window.Pi.authenticate !== "function") {
-          openPiAlertModal(true);
-          return;
-        }
+        var t = pack();
 
-        var statusBar = document.getElementById("sessionStatusBar");
-        if (statusBar) statusBar.textContent = d.connecting || "Connecting to Pi...";
-
-        var authPromise = window.Pi.authenticate(["username", "payments"], function (payment) {
-          if (payment && payment.identifier && PI_BACKEND_URL) {
-            fetch(PI_BACKEND_URL + "/api/pi/complete", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId: payment.identifier, txid: payment.transaction && payment.transaction.txid })
-            }).catch(function () {});
-          }
-        });
-
-        var timeoutPromise = new Promise(function (_, reject) {
-          setTimeout(function () {
-            reject(new Error("timeout"));
-          }, 12000);
-        });
-
-        Promise.race([authPromise, timeoutPromise]).then(function (auth) {
-          if (auth && auth.user && auth.user.username) {
-            manualUser = auth.user.username;
-            saveSession();
-            updateSessionStatusBar();
-          } else {
-            updateSessionStatusBar();
-            alert(d.cancelled || "Sign in cancelled.");
-          }
-        }).catch(function (err) {
-          updateSessionStatusBar();
-          if (err && err.message === "timeout") {
-            alert(d.timeout || "Connection timeout.");
-          } else {
-            alert(d.cancelled || "Sign in cancelled.");
-          }
-        });
-      }
-
-      function orderBook(bookId) {
-        var d = getDict();
-        if (!isInsidePiBrowser()) {
-          openPiAlertModal(true);
-          return;
-        }
-        var book = BOOKS.find(function (b) { return b.id === bookId; });
-        if (!book) return;
-
-        initPiSdk();
-        if (!window.Pi || typeof window.Pi.createPayment !== "function") {
-          openPiAlertModal(true);
-          return;
-        }
-
-        var bookTitle = (currentLang === "en" && book.titleEn) ? book.titleEn :
-                        (currentLang === "fr" && book.titleFr) ? book.titleFr : book.title;
-
-        try {
-          window.Pi.createPayment({
-            amount: Number(book.pricePi || 1),
-            memo: "Asmar 1972 - " + bookTitle,
-            metadata: { bookId: book.id, store: "Asmar 1972" }
-          }, {
+        Pi.createPayment(
+          {
+            amount: book.pricePi,
+            memo: "Asmar 1972 - " + book.title,
+            metadata: {
+              bookId: book.id,
+              title: book.title,
+              priceUsdLabel: book.priceUsdLabel,
+              author: "KAHLA SALIM"
+            }
+          },
+          {
             onReadyForServerApproval: function (paymentId) {
-              if (PI_BACKEND_URL) {
-                fetch(PI_BACKEND_URL + "/api/pi/approve", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
-                }).catch(function (e) { console.error(e); });
-              }
+              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
+              });
             },
             onReadyForServerCompletion: function (paymentId, txid) {
-              var unlockNow = function () {
-                showDownloadBanner(book);
-              };
-              if (PI_BACKEND_URL) {
-                fetch(PI_BACKEND_URL + "/api/pi/complete", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
-                }).then(unlockNow).catch(unlockNow);
-              } else {
-                unlockNow();
-              }
+              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
+              }).then(function () {
+                showBanner(book);
+              });
             },
             onCancel: function () {
-              alert(d.payCancel || "Payment cancelled.");
+              setStatus(t.payCancel);
             },
-            onError: function (error) {
-              alert((d.payError || "Payment error: ") + (error && error.message ? error.message : ""));
+            onError: function (err) {
+              setStatus(t.payError + (err && err.message ? err.message : ""));
             }
-          });
-        } catch (err) {
-          alert((d.payInitError || "Could not start payment: ") + (err && err.message ? err.message : ""));
-        }
+          }
+        ).catch(function (err) {
+          setStatus(t.payInitError + (err && err.message ? err.message : ""));
+        });
+      }
+
+      function getBookType(book) {
+        if (currentLang === "en") return book.enType;
+        if (currentLang === "fr") return book.frType;
+        return book.arType;
+      }
+
+      function getBookSummary(book) {
+        if (currentLang === "en") return book.enSummary;
+        if (currentLang === "fr") return book.frSummary;
+        return book.arSummary;
       }
 
       function renderBooks() {
-        var d = getDict();
         var grid = document.getElementById("booksGrid");
-        var badge = document.getElementById("countBadgeText");
         if (!grid) return;
-
+        var t = pack();
         var list = getFilteredBooks();
-        if (badge) badge.textContent = (d.countPrefix || "") + list.length;
-
+        grid.style.display = "grid";
         grid.innerHTML = "";
-        list.forEach(function (book) {
-          var card = document.createElement("article");
-          card.className = "book-card";
 
-          var title = (currentLang === "en" && book.titleEn) ? book.titleEn :
-                      (currentLang === "fr" && book.titleFr) ? book.titleFr : book.title;
-          var typeText = (currentLang === "en" && book.typeEn) ? book.typeEn :
-                           (currentLang === "fr" && book.typeFr) ? book.typeFr : book.type;
-          var descText = (currentLang === "en" && book.descEn) ? book.descEn :
-                           (currentLang === "fr" && book.descFr) ? book.descFr : book.desc;
+        for (var i = 0; i < list.length; i++) {
+          (function (book, idx) {
+            var card = document.createElement("article");
+            card.className = "book-card";
 
-          var frame = document.createElement("div");
-          frame.className = "cover-frame";
-          var img = document.createElement("img");
-          img.src = book.cover;
-          img.alt = title;
-          img.loading = "lazy";
-          frame.appendChild(img);
+            var topDiv = document.createElement("div");
 
-          var infoWrap = document.createElement("div");
-          var h3 = document.createElement("h3");
-          h3.className = "book-title";
-          h3.textContent = title;
+            var frame = document.createElement("div");
+            frame.className = "cover-frame";
+            var img = document.createElement("img");
+            img.src = book.coverSrc;
+            img.alt = book.title;
+            img.onerror = function () { this.style.display = "none"; };
+            frame.appendChild(img);
 
-          var priceDiv = document.createElement("div");
-          priceDiv.className = "book-price";
-          priceDiv.textContent = book.price;
+            var h3 = document.createElement("h3");
+            h3.className = "book-title";
+            h3.textContent = (idx + 1) + ". " + book.title;
 
-          var panel = document.createElement("div");
-          panel.className = "book-details-panel";
-          panel.innerHTML = "<div><strong>" + (d.typePrefix || "") + "</strong>" + typeText + "</div><div style='margin-top:6px;'>" + descText + "</div>";
+            var priceSpan = document.createElement("span");
+            priceSpan.className = "book-price";
+            priceSpan.textContent = book.pricePi + "Pi (" + book.priceUsdLabel + ")";
 
-          infoWrap.appendChild(h3);
-          infoWrap.appendChild(priceDiv);
-          infoWrap.appendChild(panel);
+            var panel = document.createElement("div");
+            panel.className = "book-details-panel";
 
-          var btns = document.createElement("div");
-          btns.className = "card-buttons-stack";
+            var typeLine = document.createElement("div");
+            var strong = document.createElement("strong");
+            strong.textContent = t.typePrefix;
+            typeLine.appendChild(strong);
+            typeLine.appendChild(document.createTextNode(getBookType(book)));
 
-          var orderBtn = document.createElement("button");
-          orderBtn.type = "button";
-          orderBtn.className = "btn-order";
-          orderBtn.textContent = d.order || "Order Edition";
-          orderBtn.addEventListener("click", function () {
-            orderBook(book.id);
-          });
+            var sumLine = document.createElement("div");
+            sumLine.style.marginTop = "4px";
+            sumLine.textContent = getBookSummary(book);
 
-          var detailsBtn = document.createElement("button");
-          detailsBtn.type = "button";
-          detailsBtn.className = "btn-details";
-          detailsBtn.textContent = d.details || "Edition Details";
-          detailsBtn.addEventListener("click", function () {
-            panel.classList.toggle("open");
-          });
+            panel.appendChild(typeLine);
+            panel.appendChild(sumLine);
 
-          btns.appendChild(orderBtn);
-          btns.appendChild(detailsBtn);
+            topDiv.appendChild(frame);
+            topDiv.appendChild(h3);
+            topDiv.appendChild(priceSpan);
+            topDiv.appendChild(panel);
 
-          card.appendChild(frame);
-          card.appendChild(infoWrap);
-          card.appendChild(btns);
-          grid.appendChild(card);
-        });
+            var btns = document.createElement("div");
+            btns.className = "card-buttons-stack";
+
+            var orderBtn = document.createElement("button");
+            orderBtn.className = "btn-order";
+            orderBtn.type = "button";
+            orderBtn.textContent = t.order;
+            orderBtn.addEventListener("click", function () {
+              orderBook(book);
+            });
+
+            var detailsBtn = document.createElement("button");
+            detailsBtn.className = "btn-details";
+            detailsBtn.type = "button";
+            detailsBtn.textContent = t.details;
+            detailsBtn.addEventListener("click", function () {
+              if (detailsTimers[book.id]) {
+                clearTimeout(detailsTimers[book.id]);
+                delete detailsTimers[book.id];
+              }
+              var openNow = panel.classList.contains("open");
+              if (openNow) {
+                panel.classList.remove("open");
+              } else {
+                panel.classList.add("open");
+                detailsTimers[book.id] = setTimeout(function () {
+                  panel.classList.remove("open");
+                  delete detailsTimers[book.id];
+                }, 10000);
+              }
+            });
+
+            btns.appendChild(orderBtn);
+            btns.appendChild(detailsBtn);
+
+            card.appendChild(topDiv);
+            card.appendChild(btns);
+            grid.appendChild(card);
+          })(list[i], i);
+        }
       }
 
-      function applyLanguage(lang) {
+      function applyLang() {
+        var t = pack();
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.title = t.title;
+        setText("topBarTitleText", t.topBar);
+        setText("storeSubtitleText", t.subtitle);
+        setText("authorNameText", t.author);
+        setText("piLoginLabelText", t.loginLabel);
+        setText("piTargetText", t.loginTarget);
+        setText("shareBtnText", t.share);
+        setText("categoriesBtnText", t.categoriesBtn);
+        setText("clearSessionBtnText", t.clear);
+        setText("catalogHeadingText", t.catalogTitle);
+        setText("bannerTitleText", t.bannerTitle);
+        setText("bannerDownloadLink", t.bannerBtn);
+        setText("successBoxTitleText", t.successTitle);
+        setText("closeSuccessBtnText", t.closeSuccess);
+        setText("footerRightsText", t.rights);
+        setText("privacyTitleText", t.privacyTitle);
+        setText("privacyBodyText", t.privacyBody);
+        setText("termsTitleText", t.termsTitle);
+        setText("termsBodyText", t.termsBody);
+
+        if (lastOrderedBook) {
+          setText("bannerBookName", t.bannerPrefix + lastOrderedBook.title);
+          setText("completionSuccessDetails", successMsg(lastOrderedBook.title));
+        } else {
+          setText("completionSuccessDetails", t.successDefault);
+        }
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.id === "lang-" + currentLang);
+        });
+
+        renderCategoryDrawer();
+        updateCountBadge();
+        renderBooks();
+        if (currentSession && currentSession.username) {
+          setStatus();
+        }
+      }
+
+      function setLang(lang) {
         currentLang = UI[lang] ? lang : "ar";
+        try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+        applyLang();
+      }
+
+      function restoreSession() {
         try {
-          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+          var saved = localStorage.getItem(SESSION_STORAGE_KEY);
+          if (saved) {
+            var parsed = JSON.parse(saved);
+            if (parsed && parsed.username) {
+              currentSession = parsed;
+            }
+          }
+        } catch (_) {}
+      }
+
+      function init() {
+        try {
+          var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+          if (savedLang && UI[savedLang]) currentLang = savedLang;
         } catch (_) {}
 
-        var d = getDict();
-        document.documentElement.lang = d.lang || "ar";
-        document.documentElement.dir = d.dir || "rtl";
-        if (d.title) document.title = d.title;
+        restoreSession();
 
-        ["ar", "en", "fr"].forEach(function (code) {
-          var btn = document.getElementById("lang-" + code);
-          if (btn) btn.classList.toggle("active", code === currentLang);
-        });
-
-        var setText = function (id, val) {
-          var el = document.getElementById(id);
-          if (el && val !== undefined) el.textContent = val;
-        };
-
-        setText("topBarTitleText", d.topBar);
-        setText("storeSubtitleText", d.subtitle);
-        setText("authorNameText", d.author);
-        setText("piLoginLabelText", d.loginLabel);
-        setText("piTargetText", d.loginTarget);
-        setText("piAlertTitle", d.piAlertTitle);
-        setText("piAlertDesc", d.piAlertDesc);
-        setText("piAlertDownloadBtn", d.piAlertDownload);
-        setText("piAlertCopyBtn", d.piAlertCopy);
-        setText("piAlertCloseBtn", d.piAlertClose);
-        setText("piGuideText", d.piGuideText);
-        setText("piCopyUrlBtn", d.piCopyUrl);
-        setText("piGuideCloseBtn", d.piGuideClose);
-        setText("shareBtnText", d.share);
-        setText("categoriesBtnText", d.categoriesBtn);
-        setText("clearSessionBtnText", d.clear);
-        setText("catalogHeadingText", d.catalogTitle);
-        setText("successBoxTitleText", d.successTitle);
-        setText("closeSuccessBtnText", d.closeSuccess);
-        setText("footerRightsText", d.rights);
-        setText("privacyTitleText", d.privacyTitle);
-        setText("privacyBodyText", d.privacyBody);
-        setText("termsTitleText", d.termsTitle);
-        setText("termsBodyText", d.termsBody);
-
-        renderCategoriesDrawer();
-        renderBooks();
-        updateSessionStatusBar();
-      }
-
-      function bindEvents() {
-        ["ar", "en", "fr"].forEach(function (code) {
-          var btn = document.getElementById("lang-" + code);
-          if (btn) {
-            btn.addEventListener("click", function () {
-              applyLanguage(code);
-            });
-          }
-        });
+        var arBtn = document.getElementById("lang-ar");
+        var enBtn = document.getElementById("lang-en");
+        var frBtn = document.getElementById("lang-fr");
+        if (arBtn) arBtn.addEventListener("click", function () { setLang("ar"); });
+        if (enBtn) enBtn.addEventListener("click", function () { setLang("en"); });
+        if (frBtn) frBtn.addEventListener("click", function () { setLang("fr"); });
 
         var loginBtn = document.getElementById("manualLoginBtn");
-        if (loginBtn) loginBtn.addEventListener("click", handleManualPiLogin);
-
         var shareBtn = document.getElementById("shareBtnText");
-        if (shareBtn) {
-          shareBtn.addEventListener("click", function () {
-            var d = getDict();
-            var url = window.location.href;
-            if (navigator.share) {
-              navigator.share({ title: d.shareTitle || document.title, url: url }).catch(function () {
-                copyCurrentUrl(false);
-              });
-            } else {
-              copyCurrentUrl(false);
+        var catBtn = document.getElementById("categoriesBtnText");
+        var clearBtn = document.getElementById("clearSessionBtnText");
+        var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
+        var bannerDownloadLink = document.getElementById("bannerDownloadLink");
+
+        if (loginBtn) loginBtn.addEventListener("click", loginPi);
+        if (shareBtn) shareBtn.addEventListener("click", shareLink);
+        if (catBtn) catBtn.addEventListener("click", toggleCategoryDrawer);
+        if (clearBtn) clearBtn.addEventListener("click", clearSession);
+        if (closeSuccessBtn) closeSuccessBtn.addEventListener("click", closeSuccess);
+        if (bannerDownloadLink) {
+          bannerDownloadLink.addEventListener("click", function () {
+            if (lastOrderedBook) {
+              markPendingCompletion(lastOrderedBook);
+              setTimeout(function () {
+                if (!document.hidden) {
+                  checkPendingCompletionOnReturn();
+                }
+              }, 800);
             }
           });
         }
 
-        var catBtn = document.getElementById("categoriesBtnText");
-        if (catBtn) {
-          catBtn.addEventListener("click", function () {
-            var drawer = document.getElementById("categoryDrawer");
-            if (drawer) drawer.classList.toggle("open");
-          });
-        }
+        document.addEventListener("visibilitychange", checkPendingCompletionOnReturn);
+        window.addEventListener("focus", checkPendingCompletionOnReturn);
 
-        var clearBtn = document.getElementById("clearSessionBtnText");
-        if (clearBtn) {
-          clearBtn.addEventListener("click", function () {
-            var d = getDict();
-            manualUser = null;
-            currentCategory = "all";
-            try {
-              localStorage.removeItem(SESSION_STORAGE_KEY);
-              localStorage.removeItem(PENDING_COMPLETION_KEY);
-              localStorage.removeItem(PENDING_PI_BROWSER_GUIDE_KEY);
-            } catch (_) {}
-            var banner = document.getElementById("topDownloadBanner");
-            if (banner) banner.classList.remove("active");
-            var successBox = document.getElementById("completionSuccessBox");
-            if (successBox) successBox.classList.remove("active");
-            renderCategoriesDrawer();
-            renderBooks();
-            updateSessionStatusBar();
-            alert(d.sessionCleared || "Session cleared.");
-          });
-        }
-
-        var copyUrlBtn = document.getElementById("piCopyUrlBtn");
-        if (copyUrlBtn) copyUrlBtn.addEventListener("click", function () { copyCurrentUrl(false); });
-
-        var guideCloseBtn = document.getElementById("piGuideCloseBtn");
-        if (guideCloseBtn) guideCloseBtn.addEventListener("click", closePiGuide);
-
-        var alertCopyBtn = document.getElementById("piAlertCopyBtn");
-        if (alertCopyBtn) {
-          alertCopyBtn.addEventListener("click", function () {
-            closePiAlertModal();
-            copyCurrentUrl(true);
-          });
-        }
-
-        var alertCloseBtn = document.getElementById("piAlertCloseBtn");
-        if (alertCloseBtn) alertCloseBtn.addEventListener("click", closePiAlertModal);
-
-        var alertModal = document.getElementById("piAlertModal");
-        if (alertModal) {
-          alertModal.addEventListener("click", function (e) {
-            if (e.target === alertModal) closePiAlertModal();
-          });
-        }
-
-        var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
-        if (closeSuccessBtn) {
-          closeSuccessBtn.addEventListener("click", function () {
-            var box = document.getElementById("completionSuccessBox");
-            if (box) box.classList.remove("active");
-          });
-        }
+        applyLang();
+        checkPendingCompletionOnReturn();
       }
 
-      document.addEventListener("DOMContentLoaded", function () {
-        loadSession();
-        bindEvents();
-        applyLanguage(getSavedLang());
-
-        try {
-          if (localStorage.getItem(PENDING_PI_BROWSER_GUIDE_KEY) === "1") {
-            localStorage.removeItem(PENDING_PI_BROWSER_GUIDE_KEY);
-            openPiGuide();
-          }
-          var pendingRaw = localStorage.getItem(PENDING_COMPLETION_KEY);
-          if (pendingRaw) {
-            localStorage.removeItem(PENDING_COMPLETION_KEY);
-            var pending = JSON.parse(pendingRaw);
-            var box = document.getElementById("completionSuccessBox");
-            var details = document.getElementById("completionSuccessDetails");
-            if (box) {
-              if (details && pending && pending.title) {
-                details.textContent = pending.title + " — " + (getDict().successDefault || "");
-              }
-              box.classList.add("active");
-            }
-          }
-        } catch (_) {}
-      });
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>
