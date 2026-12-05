@@ -277,6 +277,61 @@
       line-height: 1.35;
     }
 
+    .pi-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(31, 41, 55, 0.72);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .pi-modal-backdrop.open {
+      display: flex;
+    }
+
+    .pi-modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border: 3px solid var(--purple-dark);
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(59, 7, 100, 0.28);
+    }
+
+    .pi-modal-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .pi-modal-msg {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+
+    .pi-download-cta {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: var(--white);
+      border: 2px solid var(--gold-main);
+      font-weight: 900;
+      font-size: 0.98rem;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
     .pi-guide-box {
       display: none;
       margin-top: 6px;
@@ -292,6 +347,21 @@
 
     .pi-guide-box.open {
       display: block;
+    }
+
+    .pi-visual-diagram {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--white);
+      border: 2px solid var(--purple-main);
+    }
+
+    .pi-visual-diagram svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
     }
 
     .pi-guide-url {
@@ -649,6 +719,18 @@
       <button id="closeSuccessBtnText" class="btn-close-success" type="button">إغلاق الإشعار</button>
     </div>
 
+    <div id="piInstallModal" class="pi-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="piModalTitle">
+      <div class="pi-modal-card">
+        <div id="piModalTitle" class="pi-modal-title">يجب تنزيل متصفح Pi Browser من متجر Google Play</div>
+        <div id="piModalMsg" class="pi-modal-msg">أنت حالياً خارج متصفح Pi Browser. حمّل التطبيق من Google Play أولاً، ثم افتحه والصق رابط المتجر في شريط العنوان.</div>
+        <a id="piModalDownloadBtn" class="pi-download-cta" href="https://play.google.com/store/apps/details?id=pi.browser" target="_blank" rel="noopener noreferrer">تنزيل التطبيق من Google Play</a>
+        <div class="pi-guide-actions">
+          <button id="piModalShowStepsBtn" class="pi-guide-btn secondary" type="button">عرض صورة خطوات النسخ واللصق</button>
+          <button id="piModalCloseBtn" class="pi-guide-btn" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
     <header class="top-ecosystem-bar">
       <div id="topBarTitleText">متجر رقمي متكامل</div>
       <div class="ecosystem-pill">Pi Ecosystem</div>
@@ -666,11 +748,39 @@
           <span id="piTargetText" class="pi-browser-box">Pi Network</span>
         </button>
         <div id="piGuideBox" class="pi-guide-box">
-          <div id="piGuideText">تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:</div>
+          <div id="piGuideText">تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه من صفحة Home، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:</div>
+          <div class="pi-visual-diagram">
+            <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" aria-label="خطوات نسخ رابط المتجر ولصقه في Pi Browser">
+              <rect x="4" y="4" width="128" height="112" rx="12" fill="#f3e8ff" stroke="#3b0764" stroke-width="2"/>
+              <text x="68" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="#3b0764">1. نسخ الرابط</text>
+              <rect x="16" y="40" width="104" height="24" rx="6" fill="#ffffff" stroke="#6b21a8" stroke-width="1.5"/>
+              <text x="68" y="56" font-size="10" font-weight="bold" text-anchor="middle" fill="#15803d">Copy Link</text>
+              <text x="68" y="84" font-size="10" text-anchor="middle" fill="#1f2937">تم نسخ رابط المتجر</text>
+              <text x="68" y="99" font-size="10" text-anchor="middle" fill="#1f2937">تلقائياً للحافظة</text>
+
+              <polygon points="136,56 146,60 136,64" fill="#3b0764"/>
+
+              <rect x="148" y="4" width="124" height="112" rx="12" fill="#fef6d8" stroke="#3b0764" stroke-width="2"/>
+              <text x="210" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="#3b0764">2. فتح Home</text>
+              <circle cx="210" cy="54" r="14" fill="#3b0764" stroke="#f5b301" stroke-width="2"/>
+              <text x="210" y="59" font-size="13" font-weight="bold" text-anchor="middle" fill="#f5b301">π</text>
+              <text x="210" y="84" font-size="10" text-anchor="middle" fill="#1f2937">افتح Pi Browser</text>
+              <text x="210" y="99" font-size="10" text-anchor="middle" fill="#1f2937">واذهب لصفحة Home</text>
+
+              <polygon points="276,56 286,60 276,64" fill="#3b0764"/>
+
+              <rect x="288" y="4" width="128" height="112" rx="12" fill="#dcfce7" stroke="#065f46" stroke-width="2"/>
+              <text x="352" y="28" font-size="12" font-weight="bold" text-anchor="middle" fill="#065f46">3. لصق وفتح</text>
+              <rect x="300" y="40" width="104" height="24" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+              <text x="352" y="56" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#3b0764">Paste URL &amp; Go</text>
+              <text x="352" y="84" font-size="10" text-anchor="middle" fill="#1f2937">الصق الرابط في</text>
+              <text x="352" y="99" font-size="10" text-anchor="middle" fill="#1f2937">شريط العنوان/البحث</text>
+            </svg>
+          </div>
           <div id="piGuideUrl" class="pi-guide-url"></div>
           <div class="pi-guide-actions">
             <button id="piCopyUrlBtn" class="pi-guide-btn" type="button">نسخ الرابط</button>
-            <button id="piContinueStoreBtn" class="pi-guide-btn secondary" type="button">متابعة إلى Google Play</button>
+            <a id="piContinueStoreBtn" class="pi-guide-btn secondary" href="https://play.google.com/store/apps/details?id=pi.browser" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">تنزيل من Google Play</a>
           </div>
         </div>
         <button id="shareBtnText" class="main-btn btn-share" type="button">مشاركة رابط المتجر</button>
@@ -732,9 +842,14 @@
           author: "المؤلف والناشر : سليم كحلة",
           loginLabel: "تسجيل الدخول عبر :",
           loginTarget: "Pi Network",
-          piGuideText: "تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:",
+          piModalTitle: "يجب تنزيل متصفح Pi Browser من متجر Google Play",
+          piModalMsg: "أنت حالياً خارج متصفح Pi Browser. حمّل التطبيق من Google Play أولاً، ثم افتحه في صفحة Home والصق رابط المتجر المنسوخ في شريط العنوان.",
+          piModalDownload: "تنزيل التطبيق من Google Play",
+          piModalShowSteps: "عرض صورة خطوات النسخ واللصق",
+          piModalClose: "إغلاق",
+          piGuideText: "تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه من صفحة Home، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:",
           piCopyUrl: "نسخ الرابط",
-          piContinueStore: "متابعة إلى Google Play",
+          piContinueStore: "تنزيل من Google Play",
           share: "مشاركة رابط المتجر",
           categoriesBtn: "أقسام الكتب",
           clear: "مسح الجلسة",
@@ -775,9 +890,14 @@
           author: "Author and Publisher: Salim Kahla",
           loginLabel: "Sign in via:",
           loginTarget: "Pi Network",
-          piGuideText: "Store link copied! After installing and opening Pi Browser, paste this link in the address or search bar to open the store:",
+          piModalTitle: "You must download Pi Browser from Google Play",
+          piModalMsg: "You are currently outside Pi Browser. Download the app from Google Play first, then open it on Home and paste the copied store link in the address bar.",
+          piModalDownload: "Download App from Google Play",
+          piModalShowSteps: "Show Copy & Paste Visual Guide",
+          piModalClose: "Close",
+          piGuideText: "Store link copied! After installing and opening Pi Browser on Home, paste this link in the address or search bar to open the store:",
           piCopyUrl: "Copy Link",
-          piContinueStore: "Continue to Google Play",
+          piContinueStore: "Download from Google Play",
           share: "Share Store Link",
           categoriesBtn: "Book Categories",
           clear: "Clear Session",
@@ -818,9 +938,14 @@
           author: "Auteur et Editeur : Salim Kahla",
           loginLabel: "Connexion via :",
           loginTarget: "Pi Network",
-          piGuideText: "Lien copie ! Apres installation et ouverture de Pi Browser, collez ce lien dans la barre d'adresse ou de recherche pour ouvrir la boutique :",
+          piModalTitle: "Vous devez telecharger Pi Browser sur Google Play",
+          piModalMsg: "Vous etes actuellement hors de Pi Browser. Telechargez l application sur Google Play d abord, puis ouvrez-la sur Home et collez le lien copie dans la barre d adresse.",
+          piModalDownload: "Telecharger l application sur Google Play",
+          piModalShowSteps: "Afficher le guide visuel Copier / Coller",
+          piModalClose: "Fermer",
+          piGuideText: "Lien copie ! Apres installation et ouverture de Pi Browser sur Home, collez ce lien dans la barre d adresse ou de recherche pour ouvrir la boutique :",
           piCopyUrl: "Copier le lien",
-          piContinueStore: "Continuer vers Google Play",
+          piContinueStore: "Telecharger sur Google Play",
           share: "Partager le lien de la boutique",
           categoriesBtn: "Categories de livres",
           clear: "Effacer la session",
@@ -1150,6 +1275,8 @@
         if (banner) banner.classList.remove("active");
         var guideBox = document.getElementById("piGuideBox");
         if (guideBox) guideBox.classList.remove("open");
+        var modal = document.getElementById("piInstallModal");
+        if (modal) modal.classList.remove("open");
         closeSuccess();
         renderCategoryDrawer();
         updateCountBadge();
@@ -1182,331 +1309,4 @@
         var banner = document.getElementById("topDownloadBanner");
         var nameEl = document.getElementById("bannerBookName");
         var linkEl = document.getElementById("bannerDownloadLink");
-        if (nameEl) nameEl.textContent = t.bannerPrefix + book.title;
-        if (linkEl) linkEl.href = book.pdfUrl;
-        if (banner) banner.classList.add("active");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function onIncomplete(payment) {
-        fetch(PI_BACKEND_URL + "/api/pi/complete", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            paymentId: payment.identifier,
-            txid: payment.transaction ? payment.transaction.txid : undefined
-          })
-        }).catch(function () {});
-      }
-
-      function copyStoreUrlDirect(url) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).catch(function () {});
-        }
-      }
-
-      function loginPi() {
-        var t = pack();
-        var storeUrl = window.location.href;
-        var guideBox = document.getElementById("piGuideBox");
-        var urlEl = document.getElementById("piGuideUrl");
-
-        copyStoreUrlDirect(storeUrl);
-
-        if (urlEl) urlEl.textContent = storeUrl;
-        if (guideBox) guideBox.classList.add("open");
-        setStatus(t.copied + storeUrl);
-
-        setTimeout(function () {
-          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-        }, 1200);
-      }
-
-      function orderBook(book) {
-        if (!isPiBrowser() || !window.Pi) {
-          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-          return;
-        }
-        var t = pack();
-
-        Pi.createPayment(
-          {
-            amount: book.pricePi,
-            memo: "Asmar 1972 - " + book.title,
-            metadata: {
-              bookId: book.id,
-              title: book.title,
-              priceUsdLabel: book.priceUsdLabel,
-              author: "KAHLA SALIM"
-            }
-          },
-          {
-            onReadyForServerApproval: function (paymentId) {
-              return fetch(PI_BACKEND_URL + "/api/pi/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, bookId: book.id })
-              });
-            },
-            onReadyForServerCompletion: function (paymentId, txid) {
-              return fetch(PI_BACKEND_URL + "/api/pi/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId: paymentId, txid: txid, bookId: book.id })
-              }).then(function () {
-                showBanner(book);
-              });
-            },
-            onCancel: function () {
-              setStatus(t.payCancel);
-            },
-            onError: function (err) {
-              setStatus(t.payError + (err && err.message ? err.message : ""));
-            }
-          }
-        ).catch(function (err) {
-          setStatus(t.payInitError + (err && err.message ? err.message : ""));
-        });
-      }
-
-      function getBookType(book) {
-        if (currentLang === "en") return book.enType;
-        if (currentLang === "fr") return book.frType;
-        return book.arType;
-      }
-
-      function getBookSummary(book) {
-        if (currentLang === "en") return book.enSummary;
-        if (currentLang === "fr") return book.frSummary;
-        return book.arSummary;
-      }
-
-      function renderBooks() {
-        var grid = document.getElementById("booksGrid");
-        if (!grid) return;
-        var t = pack();
-        var list = getFilteredBooks();
-        grid.style.display = "grid";
-        grid.innerHTML = "";
-
-        for (var i = 0; i < list.length; i++) {
-          (function (book, idx) {
-            var card = document.createElement("article");
-            card.className = "book-card";
-
-            var topDiv = document.createElement("div");
-
-            var frame = document.createElement("div");
-            frame.className = "cover-frame";
-            var img = document.createElement("img");
-            img.src = book.coverSrc;
-            img.alt = book.title;
-            img.onerror = function () { this.style.display = "none"; };
-            frame.appendChild(img);
-
-            var h3 = document.createElement("h3");
-            h3.className = "book-title";
-            h3.textContent = (idx + 1) + ". " + book.title;
-
-            var priceSpan = document.createElement("span");
-            priceSpan.className = "book-price";
-            priceSpan.textContent = book.pricePi + "Pi (" + book.priceUsdLabel + ")";
-
-            var panel = document.createElement("div");
-            panel.className = "book-details-panel";
-
-            var typeLine = document.createElement("div");
-            var strong = document.createElement("strong");
-            strong.textContent = t.typePrefix;
-            typeLine.appendChild(strong);
-            typeLine.appendChild(document.createTextNode(getBookType(book)));
-
-            var sumLine = document.createElement("div");
-            sumLine.style.marginTop = "4px";
-            sumLine.textContent = getBookSummary(book);
-
-            panel.appendChild(typeLine);
-            panel.appendChild(sumLine);
-
-            topDiv.appendChild(frame);
-            topDiv.appendChild(h3);
-            topDiv.appendChild(priceSpan);
-            topDiv.appendChild(panel);
-
-            var btns = document.createElement("div");
-            btns.className = "card-buttons-stack";
-
-            var orderBtn = document.createElement("button");
-            orderBtn.className = "btn-order";
-            orderBtn.type = "button";
-            orderBtn.textContent = t.order;
-            orderBtn.addEventListener("click", function () {
-              orderBook(book);
-            });
-
-            var detailsBtn = document.createElement("button");
-            detailsBtn.className = "btn-details";
-            detailsBtn.type = "button";
-            detailsBtn.textContent = t.details;
-            detailsBtn.addEventListener("click", function () {
-              if (detailsTimers[book.id]) {
-                clearTimeout(detailsTimers[book.id]);
-                delete detailsTimers[book.id];
-              }
-              var openNow = panel.classList.contains("open");
-              if (openNow) {
-                panel.classList.remove("open");
-              } else {
-                panel.classList.add("open");
-                detailsTimers[book.id] = setTimeout(function () {
-                  panel.classList.remove("open");
-                  delete detailsTimers[book.id];
-                }, 10000);
-              }
-            });
-
-            btns.appendChild(orderBtn);
-            btns.appendChild(detailsBtn);
-
-            card.appendChild(topDiv);
-            card.appendChild(btns);
-            grid.appendChild(card);
-          })(list[i], i);
-        }
-      }
-
-      function applyLang() {
-        var t = pack();
-        document.documentElement.lang = t.lang;
-        document.documentElement.dir = t.dir;
-        document.title = t.title;
-        setText("topBarTitleText", t.topBar);
-        setText("storeSubtitleText", t.subtitle);
-        setText("authorNameText", t.author);
-        setText("piLoginLabelText", t.loginLabel);
-        setText("piTargetText", t.loginTarget);
-        setText("piGuideText", t.piGuideText);
-        setText("piCopyUrlBtn", t.piCopyUrl);
-        setText("piContinueStoreBtn", t.piContinueStore);
-        setText("shareBtnText", t.share);
-        setText("categoriesBtnText", t.categoriesBtn);
-        setText("clearSessionBtnText", t.clear);
-        setText("catalogHeadingText", t.catalogTitle);
-        setText("bannerTitleText", t.bannerTitle);
-        setText("bannerDownloadLink", t.bannerBtn);
-        setText("successBoxTitleText", t.successTitle);
-        setText("closeSuccessBtnText", t.closeSuccess);
-        setText("footerRightsText", t.rights);
-        setText("privacyTitleText", t.privacyTitle);
-        setText("privacyBodyText", t.privacyBody);
-        setText("termsTitleText", t.termsTitle);
-        setText("termsBodyText", t.termsBody);
-
-        if (lastOrderedBook) {
-          setText("bannerBookName", t.bannerPrefix + lastOrderedBook.title);
-          setText("completionSuccessDetails", successMsg(lastOrderedBook.title));
-        } else {
-          setText("completionSuccessDetails", t.successDefault);
-        }
-
-        document.querySelectorAll(".lang-btn").forEach(function (btn) {
-          btn.classList.toggle("active", btn.id === "lang-" + currentLang);
-        });
-
-        renderCategoryDrawer();
-        updateCountBadge();
-        renderBooks();
-        if (currentSession && currentSession.username) {
-          setStatus();
-        }
-      }
-
-      function setLang(lang) {
-        currentLang = UI[lang] ? lang : "ar";
-        try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
-        applyLang();
-      }
-
-      function restoreSession() {
-        try {
-          var saved = localStorage.getItem(SESSION_STORAGE_KEY);
-          if (saved) {
-            var parsed = JSON.parse(saved);
-            if (parsed && parsed.username) {
-              currentSession = parsed;
-            }
-          }
-        } catch (_) {}
-      }
-
-      function init() {
-        try {
-          var savedLang = localStorage.getItem(LANG_STORAGE_KEY);
-          if (savedLang && UI[savedLang]) currentLang = savedLang;
-        } catch (_) {}
-
-        restoreSession();
-
-        var arBtn = document.getElementById("lang-ar");
-        var enBtn = document.getElementById("lang-en");
-        var frBtn = document.getElementById("lang-fr");
-        if (arBtn) arBtn.addEventListener("click", function () { setLang("ar"); });
-        if (enBtn) enBtn.addEventListener("click", function () { setLang("en"); });
-        if (frBtn) frBtn.addEventListener("click", function () { setLang("fr"); });
-
-        var loginBtn = document.getElementById("manualLoginBtn");
-        var piCopyUrlBtn = document.getElementById("piCopyUrlBtn");
-        var piContinueStoreBtn = document.getElementById("piContinueStoreBtn");
-        var shareBtn = document.getElementById("shareBtnText");
-        var catBtn = document.getElementById("categoriesBtnText");
-        var clearBtn = document.getElementById("clearSessionBtnText");
-        var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
-        var bannerDownloadLink = document.getElementById("bannerDownloadLink");
-
-        if (loginBtn) loginBtn.addEventListener("click", loginPi);
-        if (piCopyUrlBtn) {
-          piCopyUrlBtn.addEventListener("click", function () {
-            var t = pack();
-            var u = window.location.href;
-            copyStoreUrlDirect(u);
-            setStatus(t.copied + u);
-          });
-        }
-        if (piContinueStoreBtn) {
-          piContinueStoreBtn.addEventListener("click", function () {
-            window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-          });
-        }
-        if (shareBtn) shareBtn.addEventListener("click", shareLink);
-        if (catBtn) catBtn.addEventListener("click", toggleCategoryDrawer);
-        if (clearBtn) clearBtn.addEventListener("click", clearSession);
-        if (closeSuccessBtn) closeSuccessBtn.addEventListener("click", closeSuccess);
-        if (bannerDownloadLink) {
-          bannerDownloadLink.addEventListener("click", function () {
-            if (lastOrderedBook) {
-              markPendingCompletion(lastOrderedBook);
-              setTimeout(function () {
-                if (!document.hidden) {
-                  checkPendingCompletionOnReturn();
-                }
-              }, 800);
-            }
-          });
-        }
-
-        document.addEventListener("visibilitychange", checkPendingCompletionOnReturn);
-        window.addEventListener("focus", checkPendingCompletionOnReturn);
-
-        applyLang();
-        checkPendingCompletionOnReturn();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
-    })();
-  </script>
-</body>
-</html>
+        if (nameEl) nameEl.textContent = t.bannerPrefix + book
