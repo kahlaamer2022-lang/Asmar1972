@@ -646,7 +646,7 @@
   <script>
     (function () {
       var PI_BACKEND_URL = "https://asmar1972.kahlaamer2022.workers.dev";
-      var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
+      var PI_BROWSER_DOWNLOAD_LINK = "https://play.google.com/store/apps/details?id=pi.browser";
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
       var PENDING_COMPLETION_KEY = "asmar1972_pending_completion_v1";
@@ -1126,38 +1126,7 @@
       }
 
       function loginPi() {
-        if (!isPiBrowser() || !window.Pi) {
-          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
-          return;
-        }
-        var t = pack();
-        setStatus(t.connecting);
-
-        if (typeof Pi.init === "function") {
-          try {
-            Pi.init({ version: "2.0" });
-          } catch (_) {}
-        }
-
-        var timer = setTimeout(function () {
-          setStatus(t.timeout);
-        }, 25000);
-
-        Pi.authenticate(["username", "payments"], onIncomplete)
-          .then(function (auth) {
-            clearTimeout(timer);
-            currentSession = { username: auth.user.username, uid: auth.user.uid };
-            try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
-            setStatus();
-          })
-          .catch(function (err) {
-            clearTimeout(timer);
-            var detail = "";
-            if (err) {
-              detail = err.message || err.code || (typeof err === "string" ? err : "");
-            }
-            setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
-          });
+        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
       }
 
       function orderBook(book) {
