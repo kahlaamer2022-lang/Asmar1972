@@ -277,6 +277,61 @@
       line-height: 1.35;
     }
 
+    .pi-guide-box {
+      display: none;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 2px solid var(--purple-dark);
+      color: var(--purple-dark);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .pi-guide-box.open {
+      display: block;
+    }
+
+    .pi-guide-url {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1.5px dashed var(--purple-main);
+      color: var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      direction: ltr;
+      word-break: break-all;
+    }
+
+    .pi-guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pi-guide-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--purple-dark);
+      background: var(--green-main);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pi-guide-btn.secondary {
+      background: var(--purple-dark);
+      color: var(--gold-main);
+      border-color: var(--gold-main);
+    }
+
     .btn-share {
       background: var(--green-main);
       color: var(--white);
@@ -610,6 +665,14 @@
           <span id="piLoginLabelText" class="pi-login-label">تسجيل الدخول عبر :</span>
           <span id="piTargetText" class="pi-browser-box">Pi Network</span>
         </button>
+        <div id="piGuideBox" class="pi-guide-box">
+          <div id="piGuideText">تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:</div>
+          <div id="piGuideUrl" class="pi-guide-url"></div>
+          <div class="pi-guide-actions">
+            <button id="piCopyUrlBtn" class="pi-guide-btn" type="button">نسخ الرابط</button>
+            <button id="piContinueStoreBtn" class="pi-guide-btn secondary" type="button">متابعة إلى Google Play</button>
+          </div>
+        </div>
         <button id="shareBtnText" class="main-btn btn-share" type="button">مشاركة رابط المتجر</button>
         <button id="categoriesBtnText" class="main-btn btn-categories" type="button">أقسام الكتب</button>
         <div id="categoryDrawer" class="category-drawer"></div>
@@ -669,6 +732,9 @@
           author: "المؤلف والناشر : سليم كحلة",
           loginLabel: "تسجيل الدخول عبر :",
           loginTarget: "Pi Network",
+          piGuideText: "تم نسخ رابط المتجر! بعد تثبيت Pi Browser وفتحه، الصق الرابط التالي في شريط العنوان أو البحث لفتح المتجر:",
+          piCopyUrl: "نسخ الرابط",
+          piContinueStore: "متابعة إلى Google Play",
           share: "مشاركة رابط المتجر",
           categoriesBtn: "أقسام الكتب",
           clear: "مسح الجلسة",
@@ -709,6 +775,9 @@
           author: "Author and Publisher: Salim Kahla",
           loginLabel: "Sign in via:",
           loginTarget: "Pi Network",
+          piGuideText: "Store link copied! After installing and opening Pi Browser, paste this link in the address or search bar to open the store:",
+          piCopyUrl: "Copy Link",
+          piContinueStore: "Continue to Google Play",
           share: "Share Store Link",
           categoriesBtn: "Book Categories",
           clear: "Clear Session",
@@ -749,6 +818,9 @@
           author: "Auteur et Editeur : Salim Kahla",
           loginLabel: "Connexion via :",
           loginTarget: "Pi Network",
+          piGuideText: "Lien copie ! Apres installation et ouverture de Pi Browser, collez ce lien dans la barre d'adresse ou de recherche pour ouvrir la boutique :",
+          piCopyUrl: "Copier le lien",
+          piContinueStore: "Continuer vers Google Play",
           share: "Partager le lien de la boutique",
           categoriesBtn: "Categories de livres",
           clear: "Effacer la session",
@@ -1076,6 +1148,8 @@
         } catch (_) {}
         var banner = document.getElementById("topDownloadBanner");
         if (banner) banner.classList.remove("active");
+        var guideBox = document.getElementById("piGuideBox");
+        if (guideBox) guideBox.classList.remove("open");
         closeSuccess();
         renderCategoryDrawer();
         updateCountBadge();
@@ -1125,8 +1199,27 @@
         }).catch(function () {});
       }
 
+      function copyStoreUrlDirect(url) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(function () {});
+        }
+      }
+
       function loginPi() {
-        window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+        var t = pack();
+        var storeUrl = window.location.href;
+        var guideBox = document.getElementById("piGuideBox");
+        var urlEl = document.getElementById("piGuideUrl");
+
+        copyStoreUrlDirect(storeUrl);
+
+        if (urlEl) urlEl.textContent = storeUrl;
+        if (guideBox) guideBox.classList.add("open");
+        setStatus(t.copied + storeUrl);
+
+        setTimeout(function () {
+          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+        }, 1200);
       }
 
       function orderBook(book) {
@@ -1292,6 +1385,9 @@
         setText("authorNameText", t.author);
         setText("piLoginLabelText", t.loginLabel);
         setText("piTargetText", t.loginTarget);
+        setText("piGuideText", t.piGuideText);
+        setText("piCopyUrlBtn", t.piCopyUrl);
+        setText("piContinueStoreBtn", t.piContinueStore);
         setText("shareBtnText", t.share);
         setText("categoriesBtnText", t.categoriesBtn);
         setText("clearSessionBtnText", t.clear);
@@ -1359,6 +1455,8 @@
         if (frBtn) frBtn.addEventListener("click", function () { setLang("fr"); });
 
         var loginBtn = document.getElementById("manualLoginBtn");
+        var piCopyUrlBtn = document.getElementById("piCopyUrlBtn");
+        var piContinueStoreBtn = document.getElementById("piContinueStoreBtn");
         var shareBtn = document.getElementById("shareBtnText");
         var catBtn = document.getElementById("categoriesBtnText");
         var clearBtn = document.getElementById("clearSessionBtnText");
@@ -1366,6 +1464,19 @@
         var bannerDownloadLink = document.getElementById("bannerDownloadLink");
 
         if (loginBtn) loginBtn.addEventListener("click", loginPi);
+        if (piCopyUrlBtn) {
+          piCopyUrlBtn.addEventListener("click", function () {
+            var t = pack();
+            var u = window.location.href;
+            copyStoreUrlDirect(u);
+            setStatus(t.copied + u);
+          });
+        }
+        if (piContinueStoreBtn) {
+          piContinueStoreBtn.addEventListener("click", function () {
+            window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+          });
+        }
         if (shareBtn) shareBtn.addEventListener("click", shareLink);
         if (catBtn) catBtn.addEventListener("click", toggleCategoryDrawer);
         if (clearBtn) clearBtn.addEventListener("click", clearSession);
