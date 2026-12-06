@@ -57,6 +57,13 @@
       box-shadow: 0 4px 12px rgba(59, 7, 100, 0.08);
     }
 
+    .modal-lang-bar {
+      margin-bottom: 12px;
+      box-shadow: none;
+      padding: 5px 8px;
+      gap: 6px;
+    }
+
     .lang-btn {
       padding: 6px 16px;
       border-radius: 999px;
@@ -66,6 +73,11 @@
       font-weight: 800;
       font-size: 0.86rem;
       cursor: pointer;
+    }
+
+    .modal-lang-bar .lang-btn {
+      padding: 4px 12px;
+      font-size: 0.8rem;
     }
 
     .lang-btn.active {
@@ -161,6 +173,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .pi-guide-modal.open {
@@ -207,7 +220,7 @@
       padding-inline-start: 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .pi-guide-url-box {
@@ -710,13 +723,18 @@
 
     <div id="piBrowserGuideModal" class="pi-guide-modal" role="dialog" aria-modal="true" aria-labelledby="piGuideTitleText">
       <div class="pi-guide-card">
+        <div class="lang-switcher-bar modal-lang-bar">
+          <button id="modal-lang-ar" class="lang-btn active" type="button">العربية</button>
+          <button id="modal-lang-en" class="lang-btn" type="button">English</button>
+          <button id="modal-lang-fr" class="lang-btn" type="button">Français</button>
+        </div>
         <div id="piGuideTitleText" class="pi-guide-title">فتح المتجر داخل متصفح Pi Browser</div>
-        <div id="piGuideSubtitleText" class="pi-guide-subtitle">بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات البسيطة:</div>
+        <div id="piGuideSubtitleText" class="pi-guide-subtitle">بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات:</div>
         <div class="pi-guide-steps">
           <ol>
             <li id="piGuideStep1">قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.</li>
-            <li id="piGuideStep2">افتح Pi Browser وسجّل الدخول إلى حسابك في Pi Network.</li>
-            <li id="piGuideStep3">الصق رابط المتجر التالي في شريط العنوان داخل Pi Browser للبدء.</li>
+            <li id="piGuideStep2">عند فتح Pi Browser ستظهر لك صفحة Home؛ اضغط على شريط العنوان في الأعلى (أو افتح تبويب المتصفح) وتأكد من تسجيل دخولك في Pi Network.</li>
+            <li id="piGuideStep3">الصق رابط المتجر التالي في شريط العنوان واضغط انتقال لفتح المتجر داخل Pi Browser.</li>
           </ol>
         </div>
         <div id="piGuideUrlText" class="pi-guide-url-box"></div>
@@ -820,12 +838,12 @@
           guideTitle: "فتح المتجر داخل متصفح Pi Browser",
           guideSubtitle: "بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات:",
           guideStep1: "قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.",
-          guideStep2: "افتح Pi Browser وسجّل الدخول إلى حسابك في Pi Network.",
-          guideStep3: "الصق رابط المتجر التالي في شريط العنوان داخل Pi Browser للبدء.",
+          guideStep2: "عند فتح Pi Browser ستظهر لك صفحة Home؛ اضغط على شريط العنوان في الأعلى (أو افتح تبويب المتصفح) وتأكد من تسجيل دخولك في Pi Network.",
+          guideStep3: "الصق رابط المتجر التالي في شريط العنوان واضغط انتقال لفتح المتجر داخل Pi Browser.",
           guideGoBtn: "الانتقال إلى تحميل Pi Browser",
           guideCopyBtn: "نسخ رابط المتجر",
           guideCloseBtn: "إغلاق",
-          guideStatusHint: "تم نسخ رابط المتجر. الصقه داخل شريط عنوان Pi Browser بعد فتحه.",
+          guideStatusHint: "تم نسخ رابط المتجر. افتح Pi Browser، اضغط على شريط العنوان في صفحة Home ثم الصق الرابط.",
           sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
           userPrefix: "المستخدم المسجل يدوياً: @",
           connecting: "جاري الاتصال بمحفظة Pi...",
@@ -867,14 +885,14 @@
           successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
           closeSuccess: "Close Notice",
           guideTitle: "Open Store Inside Pi Browser",
-          guideSubtitle: "After downloading Pi Browser and opening its home screen, follow these steps:",
+          guideSubtitle: "After downloading Pi Browser and opening its Home screen, follow these steps:",
           guideStep1: "Download and install Pi Browser if it is not installed on your device.",
-          guideStep2: "Open Pi Browser and sign in to your Pi Network account.",
-          guideStep3: "Paste the store link below into the Pi Browser address bar to continue.",
+          guideStep2: "When Pi Browser opens on the Home screen, tap the address bar at the top (or open the browser tab) and make sure you are signed in to Pi Network.",
+          guideStep3: "Paste the store link below into the address bar and tap Go to open the store inside Pi Browser.",
           guideGoBtn: "Go to Download Pi Browser",
           guideCopyBtn: "Copy Store Link",
           guideCloseBtn: "Close",
-          guideStatusHint: "Store link copied. Paste it into Pi Browser's address bar after opening it.",
+          guideStatusHint: "Store link copied. Open Pi Browser, tap the address bar on the Home screen, and paste the link.",
           sessionCleared: "Session data cleared successfully.",
           userPrefix: "Signed in manually: @",
           connecting: "Connecting to Pi wallet...",
@@ -916,14 +934,14 @@
           successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
           closeSuccess: "Fermer la notification",
           guideTitle: "Ouvrir la boutique dans Pi Browser",
-          guideSubtitle: "Apres avoir telecharge Pi Browser et ouvert son accueil, suivez ces etapes :",
+          guideSubtitle: "Apres avoir telecharge Pi Browser et ouvert l ecran Home, suivez ces etapes :",
           guideStep1: "Telechargez et installez Pi Browser s il n est pas encore installe.",
-          guideStep2: "Ouvrez Pi Browser et connectez-vous a votre compte Pi Network.",
-          guideStep3: "Collez le lien de la boutique ci-dessous dans la barre d adresse de Pi Browser.",
+          guideStep2: "Sur l ecran Home de Pi Browser, touchez la barre d adresse en haut (ou ouvrez l onglet navigateur) et verifiez votre connexion a Pi Network.",
+          guideStep3: "Collez le lien de la boutique ci-dessous dans la barre d adresse puis validez pour ouvrir la boutique dans Pi Browser.",
           guideGoBtn: "Aller telecharger Pi Browser",
           guideCopyBtn: "Copier le lien de la boutique",
           guideCloseBtn: "Fermer",
-          guideStatusHint: "Lien copie. Collez-le dans la barre d adresse de Pi Browser apres ouverture.",
+          guideStatusHint: "Lien copie. Ouvrez Pi Browser, touchez la barre d adresse sur Home puis collez le lien.",
           sessionCleared: "Donnees de session effacees avec succes.",
           userPrefix: "Utilisateur connecte manuellement : @",
           connecting: "Connexion au portefeuille Pi...",
@@ -1548,7 +1566,10 @@
         }
 
         document.querySelectorAll(".lang-btn").forEach(function (btn) {
-          btn.classList.toggle("active", btn.id === "lang-" + currentLang);
+          var isMatch =
+            btn.id === "lang-" + currentLang ||
+            btn.id === "modal-lang-" + currentLang;
+          btn.classList.toggle("active", isMatch);
         });
 
         renderCategoryDrawer();
@@ -1588,9 +1609,15 @@
         var arBtn = document.getElementById("lang-ar");
         var enBtn = document.getElementById("lang-en");
         var frBtn = document.getElementById("lang-fr");
+        var modalArBtn = document.getElementById("modal-lang-ar");
+        var modalEnBtn = document.getElementById("modal-lang-en");
+        var modalFrBtn = document.getElementById("modal-lang-fr");
         if (arBtn) arBtn.addEventListener("click", function () { setLang("ar"); });
         if (enBtn) enBtn.addEventListener("click", function () { setLang("en"); });
         if (frBtn) frBtn.addEventListener("click", function () { setLang("fr"); });
+        if (modalArBtn) modalArBtn.addEventListener("click", function () { setLang("ar"); });
+        if (modalEnBtn) modalEnBtn.addEventListener("click", function () { setLang("en"); });
+        if (modalFrBtn) modalFrBtn.addEventListener("click", function () { setLang("fr"); });
 
         var loginBtn = document.getElementById("manualLoginBtn");
         var shareBtn = document.getElementById("shareBtnText");
