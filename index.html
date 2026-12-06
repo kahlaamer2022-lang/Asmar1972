@@ -1036,17 +1036,26 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function markPendingCompletion(book) {
-        if (!book) return;
-        lastOrderedBook = book;
-        try {
-          localStorage.setItem(PENDING_COMPLETION_KEY, JSON.stringify({
-            id: book.id,
-            title: book.title
-          }));
-        } catch (_) {}
-      }
-
+      function checkPendingCompletionOnReturn() {
+  if (document.hidden) return;
+  try {
+    var raw = localStorage.getItem(PENDING_COMPLETION_KEY);
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    // لا نعرض الإشعار إلا إذا مر وقت كافٍ (مثلاً 3000ms) أو عاد المستخدم بعد مغادرة الصفحة
+    if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp) < 3000) {
+      return;
+    }
+    localStorage.removeItem(PENDING_COMPLETION_KEY);
+    var bookObj = lastOrderedBook;
+    if (!bookObj && parsed) {
+      bookObj = BOOKS.find(function (b) { return b.id === parsed.id; }) || { title: parsed.title };
+    }
+    var banner = document.getElementById("topDownloadBanner");
+    if (banner) banner.classList.remove("active");
+    showSuccess(bookObj);
+  } catch (_) {}
+}
       function checkPendingCompletionOnReturn() {
         if (document.hidden) return;
         try {
