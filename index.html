@@ -926,6 +926,7 @@
       var currentSession = null;
       var lastOrderedBook = null;
       var detailsTimers = {};
+      var pageLeftForDownload = false;
 
       function pack() {
         return UI[currentLang] || UI.ar;
@@ -1015,6 +1016,7 @@
 
       function closeSuccess() {
         var box = document.getElementById("completionSuccessBox");
+        pageLeftForDownload = false;
         try { localStorage.removeItem(PENDING_COMPLETION_KEY); } catch (_) {}
         if (box) {
           box.classList.remove("active");
@@ -1036,33 +1038,34 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      function checkPendingCompletionOnReturn() {
-  if (document.hidden) return;
-  try {
-    var raw = localStorage.getItem(PENDING_COMPLETION_KEY);
-    if (!raw) return;
-    var parsed = JSON.parse(raw);
-    // لا نعرض الإشعار إلا إذا مر وقت كافٍ (مثلاً 3000ms) أو عاد المستخدم بعد مغادرة الصفحة
-    if (parsed && parsed.timestamp && (Date.now() - parsed.timestamp) < 3000) {
-      return;
-    }
-    localStorage.removeItem(PENDING_COMPLETION_KEY);
-    var bookObj = lastOrderedBook;
-    if (!bookObj && parsed) {
-      bookObj = BOOKS.find(function (b) { return b.id === parsed.id; }) || { title: parsed.title };
-    }
-    var banner = document.getElementById("topDownloadBanner");
-    if (banner) banner.classList.remove("active");
-    showSuccess(bookObj);
-  } catch (_) {}
-}
+      function markPendingCompletion(book) {
+        if (!book) return;
+        lastOrderedBook = book;
+        pageLeftForDownload = false;
+        try {
+          localStorage.setItem(PENDING_COMPLETION_KEY, JSON.stringify({
+            id: book.id,
+            title: book.title,
+            timestamp: Date.now()
+          }));
+        } catch (_) {}
+      }
+
       function checkPendingCompletionOnReturn() {
         if (document.hidden) return;
         try {
           var raw = localStorage.getItem(PENDING_COMPLETION_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
+          var elapsed = parsed && parsed.timestamp ? (Date.now() - parsed.timestamp) : 9999;
+
+          if (!pageLeftForDownload && elapsed < 1500) {
+            return;
+          }
+
           localStorage.removeItem(PENDING_COMPLETION_KEY);
+          pageLeftForDownload = false;
+
           var bookObj = lastOrderedBook;
           if (!bookObj && parsed) {
             bookObj = BOOKS.find(function (b) { return b.id === parsed.id; }) || { title: parsed.title || "" };
@@ -1079,6 +1082,7 @@
         lastOrderedBook = null;
         currentCategory = "all";
         drawerOpen = false;
+        pageLeftForDownload = false;
         try {
           localStorage.removeItem(SESSION_STORAGE_KEY);
           localStorage.removeItem(PENDING_COMPLETION_KEY);
@@ -1418,12 +1422,21 @@
                 if (!document.hidden) {
                   checkPendingCompletionOnReturn();
                 }
-              }, 800);
+              }, 1600);
             }
           });
         }
 
-        document.addEventListener("visibilitychange", checkPendingCompletionOnReturn);
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) {
+            if (localStorage.getItem(PENDING_COMPLETION_KEY)) {
+              pageLeftForDownload = true;
+            }
+          } else {
+            checkPendingCompletionOnReturn();
+          }
+        });
+
         window.addEventListener("focus", checkPendingCompletionOnReturn);
 
         applyLang();
