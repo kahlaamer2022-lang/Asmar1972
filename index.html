@@ -152,6 +152,120 @@
       cursor: pointer;
     }
 
+    .pi-guide-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(31, 41, 55, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .pi-guide-modal.open {
+      display: flex;
+    }
+
+    .pi-guide-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border: 3px solid var(--purple-main);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(59, 7, 100, 0.28);
+      text-align: center;
+    }
+
+    .pi-guide-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 8px;
+    }
+
+    .pi-guide-subtitle {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .pi-guide-steps {
+      text-align: start;
+      background: var(--purple-light);
+      border: 1.5px solid var(--purple-main);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+    }
+
+    .pi-guide-steps ol {
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pi-guide-url-box {
+      background: var(--gold-soft);
+      border: 1.5px dashed var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      word-break: break-all;
+      direction: ltr;
+      margin-bottom: 14px;
+    }
+
+    .pi-guide-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pi-guide-go-btn {
+      display: block;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
+      color: var(--gold-main);
+      border: 2px solid var(--gold-main);
+      font-weight: 900;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .pi-guide-copy-btn {
+      width: 100%;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--green-main);
+      color: var(--white);
+      border: 2px solid var(--green-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .pi-guide-close-btn {
+      width: 100%;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--purple-dark);
+      border: 1.5px solid var(--purple-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
     .top-ecosystem-bar {
       background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
       color: var(--gold-main);
@@ -594,6 +708,26 @@
       <button id="closeSuccessBtnText" class="btn-close-success" type="button">إغلاق الإشعار</button>
     </div>
 
+    <div id="piBrowserGuideModal" class="pi-guide-modal" role="dialog" aria-modal="true" aria-labelledby="piGuideTitleText">
+      <div class="pi-guide-card">
+        <div id="piGuideTitleText" class="pi-guide-title">فتح المتجر داخل متصفح Pi Browser</div>
+        <div id="piGuideSubtitleText" class="pi-guide-subtitle">بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات البسيطة:</div>
+        <div class="pi-guide-steps">
+          <ol>
+            <li id="piGuideStep1">قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.</li>
+            <li id="piGuideStep2">افتح Pi Browser وسجّل الدخول إلى حسابك في Pi Network.</li>
+            <li id="piGuideStep3">الصق رابط المتجر التالي في شريط العنوان داخل Pi Browser للبدء.</li>
+          </ol>
+        </div>
+        <div id="piGuideUrlText" class="pi-guide-url-box"></div>
+        <div class="pi-guide-actions">
+          <a id="piGuideDownloadLink" class="pi-guide-go-btn" href="https://minepi.com/pi-browser/" target="_blank" rel="noopener noreferrer">الانتقال إلى تحميل Pi Browser</a>
+          <button id="piGuideCopyBtn" class="pi-guide-copy-btn" type="button">نسخ رابط المتجر</button>
+          <button id="piGuideCloseBtn" class="pi-guide-close-btn" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+
     <header class="top-ecosystem-bar">
       <div id="topBarTitleText">متجر رقمي متكامل</div>
       <div class="ecosystem-pill">Pi Ecosystem</div>
@@ -683,6 +817,15 @@
           successTitle: "تمت العملية بنجاح",
           successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
           closeSuccess: "إغلاق الإشعار",
+          guideTitle: "فتح المتجر داخل متصفح Pi Browser",
+          guideSubtitle: "بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات:",
+          guideStep1: "قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.",
+          guideStep2: "افتح Pi Browser وسجّل الدخول إلى حسابك في Pi Network.",
+          guideStep3: "الصق رابط المتجر التالي في شريط العنوان داخل Pi Browser للبدء.",
+          guideGoBtn: "الانتقال إلى تحميل Pi Browser",
+          guideCopyBtn: "نسخ رابط المتجر",
+          guideCloseBtn: "إغلاق",
+          guideStatusHint: "تم نسخ رابط المتجر. الصقه داخل شريط عنوان Pi Browser بعد فتحه.",
           sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
           userPrefix: "المستخدم المسجل يدوياً: @",
           connecting: "جاري الاتصال بمحفظة Pi...",
@@ -723,6 +866,15 @@
           successTitle: "Completed Successfully",
           successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
           closeSuccess: "Close Notice",
+          guideTitle: "Open Store Inside Pi Browser",
+          guideSubtitle: "After downloading Pi Browser and opening its home screen, follow these steps:",
+          guideStep1: "Download and install Pi Browser if it is not installed on your device.",
+          guideStep2: "Open Pi Browser and sign in to your Pi Network account.",
+          guideStep3: "Paste the store link below into the Pi Browser address bar to continue.",
+          guideGoBtn: "Go to Download Pi Browser",
+          guideCopyBtn: "Copy Store Link",
+          guideCloseBtn: "Close",
+          guideStatusHint: "Store link copied. Paste it into Pi Browser's address bar after opening it.",
           sessionCleared: "Session data cleared successfully.",
           userPrefix: "Signed in manually: @",
           connecting: "Connecting to Pi wallet...",
@@ -763,6 +915,15 @@
           successTitle: "Operation reussie",
           successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
           closeSuccess: "Fermer la notification",
+          guideTitle: "Ouvrir la boutique dans Pi Browser",
+          guideSubtitle: "Apres avoir telecharge Pi Browser et ouvert son accueil, suivez ces etapes :",
+          guideStep1: "Telechargez et installez Pi Browser s il n est pas encore installe.",
+          guideStep2: "Ouvrez Pi Browser et connectez-vous a votre compte Pi Network.",
+          guideStep3: "Collez le lien de la boutique ci-dessous dans la barre d adresse de Pi Browser.",
+          guideGoBtn: "Aller telecharger Pi Browser",
+          guideCopyBtn: "Copier le lien de la boutique",
+          guideCloseBtn: "Fermer",
+          guideStatusHint: "Lien copie. Collez-le dans la barre d adresse de Pi Browser apres ouverture.",
           sessionCleared: "Donnees de session effacees avec succes.",
           userPrefix: "Utilisateur connecte manuellement : @",
           connecting: "Connexion au portefeuille Pi...",
@@ -999,6 +1160,34 @@
         return /PiBrowser/i.test(navigator.userAgent || "");
       }
 
+      function copyCurrentStoreUrl(silent) {
+        var t = pack();
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            if (!silent) setStatus(t.copied + url);
+          }).catch(function () {
+            if (!silent) prompt(t.copyPrompt, url);
+          });
+        } else if (!silent) {
+          prompt(t.copyPrompt, url);
+        }
+      }
+
+      function openPiBrowserGuide() {
+        var t = pack();
+        var modal = document.getElementById("piBrowserGuideModal");
+        setText("piGuideUrlText", window.location.href);
+        copyCurrentStoreUrl(true);
+        setStatus(t.guideStatusHint);
+        if (modal) modal.classList.add("open");
+      }
+
+      function closePiBrowserGuide() {
+        var modal = document.getElementById("piBrowserGuideModal");
+        if (modal) modal.classList.remove("open");
+      }
+
       function setStatus(msg) {
         var bar = document.getElementById("sessionStatusBar");
         if (!bar) return;
@@ -1103,15 +1292,7 @@
           navigator.share({ title: t.shareTitle, url: url }).catch(function () {});
           return;
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function () {
-            setStatus(t.copied + url);
-          }).catch(function () {
-            prompt(t.copyPrompt, url);
-          });
-        } else {
-          prompt(t.copyPrompt, url);
-        }
+        copyCurrentStoreUrl(false);
       }
 
       function showBanner(book) {
@@ -1140,7 +1321,7 @@
 
       function loginPi() {
         if (!isPiBrowser() || !window.Pi) {
-          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+          openPiBrowserGuide();
           return;
         }
         var t = pack();
@@ -1175,7 +1356,7 @@
 
       function orderBook(book) {
         if (!isPiBrowser() || !window.Pi) {
-          window.location.href = PI_BROWSER_DOWNLOAD_LINK;
+          openPiBrowserGuide();
           return;
         }
         var t = pack();
@@ -1344,6 +1525,15 @@
         setText("bannerDownloadLink", t.bannerBtn);
         setText("successBoxTitleText", t.successTitle);
         setText("closeSuccessBtnText", t.closeSuccess);
+        setText("piGuideTitleText", t.guideTitle);
+        setText("piGuideSubtitleText", t.guideSubtitle);
+        setText("piGuideStep1", t.guideStep1);
+        setText("piGuideStep2", t.guideStep2);
+        setText("piGuideStep3", t.guideStep3);
+        setText("piGuideUrlText", window.location.href);
+        setText("piGuideDownloadLink", t.guideGoBtn);
+        setText("piGuideCopyBtn", t.guideCopyBtn);
+        setText("piGuideCloseBtn", t.guideCloseBtn);
         setText("footerRightsText", t.rights);
         setText("privacyTitleText", t.privacyTitle);
         setText("privacyBodyText", t.privacyBody);
@@ -1408,12 +1598,24 @@
         var clearBtn = document.getElementById("clearSessionBtnText");
         var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
         var bannerDownloadLink = document.getElementById("bannerDownloadLink");
+        var guideCopyBtn = document.getElementById("piGuideCopyBtn");
+        var guideCloseBtn = document.getElementById("piGuideCloseBtn");
+        var guideDownloadLink = document.getElementById("piGuideDownloadLink");
+        var guideModal = document.getElementById("piBrowserGuideModal");
 
         if (loginBtn) loginBtn.addEventListener("click", loginPi);
         if (shareBtn) shareBtn.addEventListener("click", shareLink);
         if (catBtn) catBtn.addEventListener("click", toggleCategoryDrawer);
         if (clearBtn) clearBtn.addEventListener("click", clearSession);
         if (closeSuccessBtn) closeSuccessBtn.addEventListener("click", closeSuccess);
+        if (guideCopyBtn) guideCopyBtn.addEventListener("click", function () { copyCurrentStoreUrl(false); });
+        if (guideCloseBtn) guideCloseBtn.addEventListener("click", closePiBrowserGuide);
+        if (guideDownloadLink) guideDownloadLink.href = PI_BROWSER_DOWNLOAD_LINK;
+        if (guideModal) {
+          guideModal.addEventListener("click", function (e) {
+            if (e.target === guideModal) closePiBrowserGuide();
+          });
+        }
         if (bannerDownloadLink) {
           bannerDownloadLink.addEventListener("click", function () {
             if (lastOrderedBook) {
