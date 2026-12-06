@@ -57,13 +57,6 @@
       box-shadow: 0 4px 12px rgba(59, 7, 100, 0.08);
     }
 
-    .modal-lang-bar {
-      margin-bottom: 12px;
-      box-shadow: none;
-      padding: 5px 8px;
-      gap: 6px;
-    }
-
     .lang-btn {
       padding: 6px 16px;
       border-radius: 999px;
@@ -73,11 +66,6 @@
       font-weight: 800;
       font-size: 0.86rem;
       cursor: pointer;
-    }
-
-    .modal-lang-bar .lang-btn {
-      padding: 4px 12px;
-      font-size: 0.8rem;
     }
 
     .lang-btn.active {
@@ -191,18 +179,17 @@
       text-align: center;
     }
 
-    .pi-guide-title {
-      font-size: 1.12rem;
+    .pi-guide-badge-frame {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-main));
+      color: var(--gold-main);
+      border: 2.5px solid var(--gold-main);
+      border-radius: 999px;
+      padding: 6px 26px;
+      font-size: 1.05rem;
       font-weight: 900;
-      color: var(--purple-dark);
-      margin-bottom: 8px;
-    }
-
-    .pi-guide-subtitle {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(59, 7, 100, 0.18);
     }
 
     .pi-guide-steps {
@@ -211,7 +198,7 @@
       border: 1.5px solid var(--purple-main);
       border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
       font-size: 0.88rem;
       color: var(--text-dark);
     }
@@ -220,26 +207,13 @@
       padding-inline-start: 20px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-
-    .pi-guide-url-box {
-      background: var(--gold-soft);
-      border: 1.5px dashed var(--gold-border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--purple-dark);
-      word-break: break-all;
-      direction: ltr;
-      margin-bottom: 14px;
+      gap: 8px;
     }
 
     .pi-guide-actions {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .pi-guide-go-btn {
@@ -257,13 +231,13 @@
 
     .pi-guide-copy-btn {
       width: 100%;
-      padding: 9px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       background: var(--green-main);
       color: var(--white);
       border: 2px solid var(--green-dark);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -721,22 +695,15 @@
       <button id="closeSuccessBtnText" class="btn-close-success" type="button">إغلاق الإشعار</button>
     </div>
 
-    <div id="piBrowserGuideModal" class="pi-guide-modal" role="dialog" aria-modal="true" aria-labelledby="piGuideTitleText">
+    <div id="piBrowserGuideModal" class="pi-guide-modal" role="dialog" aria-modal="true" aria-labelledby="piGuideBadgeText">
       <div class="pi-guide-card">
-        <div class="lang-switcher-bar modal-lang-bar">
-          <button id="modal-lang-ar" class="lang-btn active" type="button">العربية</button>
-          <button id="modal-lang-en" class="lang-btn" type="button">English</button>
-          <button id="modal-lang-fr" class="lang-btn" type="button">Français</button>
-        </div>
-        <div id="piGuideTitleText" class="pi-guide-title">فتح المتجر داخل متصفح Pi Browser</div>
-        <div id="piGuideSubtitleText" class="pi-guide-subtitle">بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات:</div>
+        <div id="piGuideBadgeText" class="pi-guide-badge-frame">تعليمات</div>
         <div class="pi-guide-steps">
           <ol>
             <li id="piGuideStep1">قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.</li>
             <li id="piGuideStep2">عند فتح Pi Browser ستظهر لك صفحة Home ، إضغط على كلمة Home في أعلى الشاشة وإضغط على العنوان الموجود وقم بقصه وألصق رابط المتجر : https://asmar1972.kahlaamer2022.workers.dev ، ثم إضغط علامة صح من لوحة المفاتيح وحظ موفق</li>
           </ol>
         </div>
-        <div id="piGuideUrlText" class="pi-guide-url-box"></div>
         <div class="pi-guide-actions">
           <a id="piGuideDownloadLink" class="pi-guide-go-btn" href="https://minepi.com/pi-browser/" target="_blank" rel="noopener noreferrer">الانتقال إلى تحميل Pi Browser</a>
           <button id="piGuideCopyBtn" class="pi-guide-copy-btn" type="button">نسخ رابط المتجر</button>
@@ -835,8 +802,7 @@
           successTitle: "تمت العملية بنجاح",
           successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
           closeSuccess: "إغلاق الإشعار",
-          guideTitle: "فتح المتجر داخل متصفح Pi Browser",
-          guideSubtitle: "بعد تحميل Pi Browser وفتح الصفحة الرئيسية، اتبع هذه الخطوات:",
+          guideBadge: "تعليمات",
           guideStep1: "قم بتحميل وتثبيت تطبيق Pi Browser إذا لم يكن مثبتاً على جهازك.",
           guideStep2: "عند فتح Pi Browser ستظهر لك صفحة Home ، إضغط على كلمة Home في أعلى الشاشة وإضغط على العنوان الموجود وقم بقصه وألصق رابط المتجر : https://asmar1972.kahlaamer2022.workers.dev ، ثم إضغط علامة صح من لوحة المفاتيح وحظ موفق",
           guideGoBtn: "الانتقال إلى تحميل Pi Browser",
@@ -883,8 +849,7 @@
           successTitle: "Completed Successfully",
           successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
           closeSuccess: "Close Notice",
-          guideTitle: "Open Store Inside Pi Browser",
-          guideSubtitle: "After downloading Pi Browser and opening the Home screen, follow these steps:",
+          guideBadge: "تعليمات",
           guideStep1: "Download and install Pi Browser if it is not installed on your device.",
           guideStep2: "When Pi Browser opens on the Home screen, tap the word Home at the top of the screen, tap the existing address, cut it, paste the store link: https://asmar1972.kahlaamer2022.workers.dev, then tap the checkmark on the keyboard. Good luck!",
           guideGoBtn: "Go to Download Pi Browser",
@@ -931,8 +896,7 @@
           successTitle: "Operation reussie",
           successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
           closeSuccess: "Fermer la notification",
-          guideTitle: "Ouvrir la boutique dans Pi Browser",
-          guideSubtitle: "Apres avoir telecharge Pi Browser et ouvert l ecran Home, suivez ces etapes :",
+          guideBadge: "تعليمات",
           guideStep1: "Telechargez et installez Pi Browser s il n est pas encore installe.",
           guideStep2: "A l ouverture de Pi Browser sur l ecran Home, appuyez sur le mot Home en haut de l ecran, appuyez sur l adresse existante, coupez-la, collez le lien de la boutique : https://asmar1972.kahlaamer2022.workers.dev, puis appuyez sur la coche du clavier. Bonne chance !",
           guideGoBtn: "Aller telecharger Pi Browser",
@@ -1198,7 +1162,6 @@
       function openPiBrowserGuide() {
         var t = pack();
         var modal = document.getElementById("piBrowserGuideModal");
-        setText("piGuideUrlText", getStoreUrl());
         copyCurrentStoreUrl(true);
         setStatus(t.guideStatusHint);
         if (modal) modal.classList.add("open");
@@ -1546,11 +1509,9 @@
         setText("bannerDownloadLink", t.bannerBtn);
         setText("successBoxTitleText", t.successTitle);
         setText("closeSuccessBtnText", t.closeSuccess);
-        setText("piGuideTitleText", t.guideTitle);
-        setText("piGuideSubtitleText", t.guideSubtitle);
+        setText("piGuideBadgeText", t.guideBadge);
         setText("piGuideStep1", t.guideStep1);
         setText("piGuideStep2", t.guideStep2);
-        setText("piGuideUrlText", getStoreUrl());
         setText("piGuideDownloadLink", t.guideGoBtn);
         setText("piGuideCopyBtn", t.guideCopyBtn);
         setText("piGuideCloseBtn", t.guideCloseBtn);
@@ -1568,10 +1529,7 @@
         }
 
         document.querySelectorAll(".lang-btn").forEach(function (btn) {
-          var isMatch =
-            btn.id === "lang-" + currentLang ||
-            btn.id === "modal-lang-" + currentLang;
-          btn.classList.toggle("active", isMatch);
+          btn.classList.toggle("active", btn.id === "lang-" + currentLang);
         });
 
         renderCategoryDrawer();
@@ -1611,15 +1569,9 @@
         var arBtn = document.getElementById("lang-ar");
         var enBtn = document.getElementById("lang-en");
         var frBtn = document.getElementById("lang-fr");
-        var modalArBtn = document.getElementById("modal-lang-ar");
-        var modalEnBtn = document.getElementById("modal-lang-en");
-        var modalFrBtn = document.getElementById("modal-lang-fr");
         if (arBtn) arBtn.addEventListener("click", function () { setLang("ar"); });
         if (enBtn) enBtn.addEventListener("click", function () { setLang("en"); });
         if (frBtn) frBtn.addEventListener("click", function () { setLang("fr"); });
-        if (modalArBtn) modalArBtn.addEventListener("click", function () { setLang("ar"); });
-        if (modalEnBtn) modalEnBtn.addEventListener("click", function () { setLang("en"); });
-        if (modalFrBtn) modalFrBtn.addEventListener("click", function () { setLang("fr"); });
 
         var loginBtn = document.getElementById("manualLoginBtn");
         var shareBtn = document.getElementById("shareBtnText");
