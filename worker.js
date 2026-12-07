@@ -1,32 +1,31 @@
-export default {
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+
+// worker.js
+var worker_default = {
   async fetch(request, env) {
     const url = new URL(request.url);
-if (url.pathname === "/validation-key.txt") {
-  return new Response("b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9", {
-    status: 200,
-    headers: { "Content-Type": "text/plain; charset=utf-8" }
-  });
-}
+    if (url.pathname === "/validation-key.txt") {
+      return new Response("b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9", {
+        status: 200,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
         headers: corsHeaders(request)
       });
     }
-
-    // مسارات API الخاصة بـ Pi (POST فقط)
     if (url.pathname === "/api/pi/approve" || url.pathname === "/api/pi/complete") {
       if (request.method !== "POST") {
         return jsonResponse({ error: "Method not allowed" }, 405, request);
       }
-
       try {
         const body = await request.json();
-
         if (url.pathname === "/api/pi/approve") {
           return await handleApprove(body, env, request);
         }
-
         if (url.pathname === "/api/pi/complete") {
           return await handleComplete(body, env, request);
         }
@@ -38,8 +37,6 @@ if (url.pathname === "/validation-key.txt") {
         );
       }
     }
-
-    // تمرير طلبات GET و HEAD الخاصة بالصور والملفات الثابتة إلى Assets
     if (request.method === "GET" || request.method === "HEAD") {
       if (url.pathname === "/" && !env.ASSETS) {
         return jsonResponse(
@@ -52,21 +49,17 @@ if (url.pathname === "/validation-key.txt") {
           request
         );
       }
-
       if (env.ASSETS) {
         const assetRequest = new Request(url.toString(), {
           method: "GET",
           headers: request.headers
         });
         const assetResponse = await env.ASSETS.fetch(assetRequest);
-
         if (url.pathname === "/favicon.ico" && assetResponse.status === 404) {
           return new Response(null, { status: 204 });
         }
-
         return assetResponse;
       }
-
       if (url.pathname === "/") {
         return jsonResponse(
           {
@@ -78,14 +71,11 @@ if (url.pathname === "/validation-key.txt") {
           request
         );
       }
-
       return jsonResponse({ error: "Not found" }, 404, request);
     }
-
     return jsonResponse({ error: "Method not allowed" }, 405, request);
   }
 };
-
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "*";
   return {
@@ -95,7 +85,7 @@ function corsHeaders(request) {
     "Vary": "Origin"
   };
 }
-
+__name(corsHeaders, "corsHeaders");
 function jsonResponse(data, status, request) {
   return new Response(JSON.stringify(data), {
     status,
@@ -105,11 +95,11 @@ function jsonResponse(data, status, request) {
     }
   });
 }
-
+__name(jsonResponse, "jsonResponse");
 function piBaseUrl(env) {
   return env.PI_API_BASE_URL || "https://api.minepi.com";
 }
-
+__name(piBaseUrl, "piBaseUrl");
 async function getPiPayment(paymentId, env) {
   const res = await fetch(`${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}`, {
     method: "GET",
@@ -118,21 +108,19 @@ async function getPiPayment(paymentId, env) {
       "Content-Type": "application/json"
     }
   });
-
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`Pi GET failed (${res.status}): ${text}`);
   }
-
   return await res.json();
 }
-
+__name(getPiPayment, "getPiPayment");
 async function saveOrderRecord(env, key, value) {
   if (env.ORDERS_KV && typeof env.ORDERS_KV.put === "function") {
     await env.ORDERS_KV.put(key, JSON.stringify(value));
   }
 }
-
+__name(saveOrderRecord, "saveOrderRecord");
 async function handleApprove(body, env, request) {
   const { paymentId, bookId } = body || {};
   if (!paymentId) {
@@ -141,12 +129,10 @@ async function handleApprove(body, env, request) {
   if (!env.PI_API_KEY) {
     return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
   }
-
   const paymentData = await getPiPayment(paymentId, env);
   if (paymentData.cancelled) {
     return jsonResponse({ error: "Payment cancelled" }, 400, request);
   }
-
   const approveRes = await fetch(
     `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve`,
     {
@@ -157,7 +143,6 @@ async function handleApprove(body, env, request) {
       }
     }
   );
-
   const approveJson = await approveRes.json().catch(() => ({}));
   if (!approveRes.ok) {
     return jsonResponse(
@@ -166,17 +151,15 @@ async function handleApprove(body, env, request) {
       request
     );
   }
-
   await saveOrderRecord(env, `order:${paymentId}`, {
     paymentId,
     bookId: bookId || null,
     status: "approved",
-    updatedAt: new Date().toISOString()
+    updatedAt: (/* @__PURE__ */ new Date()).toISOString()
   });
-
   return jsonResponse({ approved: true, paymentId, bookId: bookId || null }, 200, request);
 }
-
+__name(handleApprove, "handleApprove");
 async function handleComplete(body, env, request) {
   const { paymentId, txid, bookId } = body || {};
   if (!paymentId) {
@@ -185,14 +168,11 @@ async function handleComplete(body, env, request) {
   if (!env.PI_API_KEY) {
     return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
   }
-
   const paymentData = await getPiPayment(paymentId, env);
-  const finalTxid = txid || (paymentData.transaction && paymentData.transaction.txid);
-
+  const finalTxid = txid || paymentData.transaction && paymentData.transaction.txid;
   if (!finalTxid) {
     return jsonResponse({ error: "Missing txid" }, 400, request);
   }
-
   const completeRes = await fetch(
     `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/complete`,
     {
@@ -204,7 +184,6 @@ async function handleComplete(body, env, request) {
       body: JSON.stringify({ txid: finalTxid })
     }
   );
-
   const completeJson = await completeRes.json().catch(() => ({}));
   if (!completeRes.ok) {
     return jsonResponse(
@@ -213,19 +192,21 @@ async function handleComplete(body, env, request) {
       request
     );
   }
-
   await saveOrderRecord(env, `order:${paymentId}`, {
     paymentId,
     txid: finalTxid,
     bookId: bookId || null,
     status: "completed",
-    completedAt: new Date().toISOString()
+    completedAt: (/* @__PURE__ */ new Date()).toISOString()
   });
-
   return jsonResponse(
     { completed: true, paymentId, txid: finalTxid, bookId: bookId || null },
     200,
     request
   );
 }
-// v2
+__name(handleComplete, "handleComplete");
+export {
+  worker_default as default
+};
+//# sourceMappingURL=worker.js.map
