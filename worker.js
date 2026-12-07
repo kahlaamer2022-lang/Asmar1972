@@ -2,16 +2,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 if (url.pathname === "/validation-key.txt") {
-  return new Response("Serve a plain-text file at https://asmar1972-mainnet.kahlaamer2022.workers.dev/validation-key.txt whose entire content is:
-
-b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9
-
-Then redeploy the app so Pi can verify that I own this domain.", {
+  return new Response("b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9", {
     status: 200,
     headers: { "Content-Type": "text/plain; charset=utf-8" }
   });
 }
-
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
