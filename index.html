@@ -256,6 +256,23 @@
       cursor: pointer;
     }
 
+    .pi-guide-feedback {
+      min-height: 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .pi-guide-feedback:not(:empty) {
+      background: #ecfdf5;
+      border: 1.5px solid var(--green-main);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+    }
+
     .share-modal-desc {
       font-size: 0.84rem;
       font-weight: 700;
@@ -759,6 +776,7 @@
             <li id="piGuideStep2">عند فتح Pi Browser ستظهر لك صفحة Home ، إضغط على كلمة Home في أعلى الشاشة وإضغط على العنوان الموجود وقم بقصه وألصق رابط المتجر ، ثم إضغط علامة صح من لوحة المفاتيح وحظ موفق</li>
           </ol>
         </div>
+        <div id="piGuideFeedback" class="pi-guide-feedback" aria-live="polite"></div>
         <div class="pi-guide-actions">
           <a id="piGuideDownloadLink" class="pi-guide-go-btn" href="https://minepi.com/pi-browser/" target="_blank" rel="noopener noreferrer">الانتقال إلى تحميل Pi Browser</a>
           <button id="piGuideCopyBtn" class="pi-guide-copy-btn" type="button">نسخ رابط المتجر</button>
@@ -843,6 +861,7 @@
         ? window.location.origin
         : STORE_URL;
       var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
+      var PI_NET_REDIRECT_URL = "https://asmar6097.pinet.com";
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
       var PENDING_COMPLETION_KEY = "asmar1972_pending_completion_v1";
@@ -886,6 +905,8 @@
           guideCopyBtn: "نسخ رابط المتجر",
           guideCloseBtn: "إغلاق",
           guideStatusHint: "تم نسخ رابط المتجر. افتح Pi Browser، اضغط على كلمة Home في الأعلى، قص العنوان، ألصق الرابط ثم اضغط علامة صح. وحظ موفق!",
+          guideCopied: "تم نسخ رابط المنظومة بنجاح: ",
+          guideCopyPrompt: "انسخ رابط المنظومة:",
           sessionCleared: "تم مسح بيانات الجلسة بنجاح.",
           userPrefix: "المستخدم المسجل يدوياً: @",
           connecting: "جاري الاتصال بمحفظة Pi...",
@@ -950,6 +971,8 @@
           guideCopyBtn: "Copy Store Link",
           guideCloseBtn: "Close",
           guideStatusHint: "Store link copied. Open Pi Browser, tap Home at the top, cut the existing address, paste the link, and tap the checkmark. Good luck!",
+          guideCopied: "Ecosystem link copied successfully: ",
+          guideCopyPrompt: "Copy ecosystem link:",
           sessionCleared: "Session data cleared successfully.",
           userPrefix: "Signed in manually: @",
           connecting: "Connecting to Pi wallet...",
@@ -1014,6 +1037,8 @@
           guideCopyBtn: "Copier le lien de la boutique",
           guideCloseBtn: "Fermer",
           guideStatusHint: "Lien copie. Ouvrez Pi Browser, appuyez sur Home en haut, coupez l adresse, collez le lien puis validez. Bonne chance !",
+          guideCopied: "Lien de l'ecosysteme copie avec succes : ",
+          guideCopyPrompt: "Copiez le lien de l'ecosysteme :",
           sessionCleared: "Donnees de session effacees avec succes.",
           userPrefix: "Utilisateur connecte manuellement : @",
           connecting: "Connexion au portefeuille Pi...",
@@ -1326,18 +1351,34 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         }
       }
 
+      function showPiGuideFeedback(prefix, url) {
+        var feedback = document.getElementById("piGuideFeedback");
+        if (!feedback) return;
+        feedback.textContent = "";
+        feedback.appendChild(document.createTextNode(prefix));
+        var urlSpan = document.createElement("span");
+        urlSpan.dir = "ltr";
+        urlSpan.style.display = "inline-block";
+        urlSpan.textContent = url;
+        feedback.appendChild(urlSpan);
+      }
+
       function copyCurrentStoreUrl(silent) {
         var t = pack();
-        var url = STORE_URL;
+        var url = PI_NET_REDIRECT_URL;
         copyTextWithFallback(
           url,
           function () {
-            if (!silent) setStatus(t.copied + url);
+            if (!silent) {
+              showPiGuideFeedback(t.guideCopied, url);
+              setStatus(t.guideCopied + url);
+            }
           },
           function () {
             if (!silent) {
-              setStatus(t.copyPrompt + " " + url);
-              try { prompt(t.copyPrompt, url); } catch (_) {}
+              showPiGuideFeedback(t.guideCopyPrompt + " ", url);
+              setStatus(t.guideCopyPrompt + " " + url);
+              try { prompt(t.guideCopyPrompt, url); } catch (_) {}
             }
           }
         );
@@ -1394,6 +1435,8 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       function openPiBrowserGuide() {
         var t = pack();
         var modal = document.getElementById("piBrowserGuideModal");
+        var feedback = document.getElementById("piGuideFeedback");
+        if (feedback) feedback.textContent = "";
         copyCurrentStoreUrl(true);
         setStatus(t.guideStatusHint);
         if (modal) modal.classList.add("open");
@@ -1569,12 +1612,15 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       }
 
       function loginPi() {
-        if (!isPiBrowser() || !window.Pi) {
-          openPiBrowserGuide();
+        if (!isPiBrowser()) {
+          window.location.href = PI_NET_REDIRECT_URL;
           return;
         }
         var t = pack();
-        ensurePiSdkInit();
+        if (!window.Pi || typeof Pi.authenticate !== "function" || !ensurePiSdkInit()) {
+          setStatus(t.cancelled);
+          return;
+        }
         setStatus(t.connecting);
 
         var timer = setTimeout(function () {
