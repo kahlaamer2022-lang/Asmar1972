@@ -38,6 +38,36 @@
       margin: 0 auto;
     }
 
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 14px;
+      padding: 6px 10px;
+      background: var(--card);
+      border: 2px solid var(--purple);
+      border-radius: 999px;
+      max-width: 360px;
+      box-shadow: 0 4px 14px rgba(91, 33, 182, 0.1);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--purple);
+      color: var(--yellow-light);
+    }
+
     .top-badge {
       display: inline-block;
       background: var(--yellow);
@@ -86,22 +116,22 @@
       border-radius: 18px;
       padding: 20px;
       box-shadow: 0 8px 24px rgba(30, 27, 75, 0.08);
-      border-right: 7px solid var(--purple);
+      border-inline-start: 7px solid var(--purple);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
     .link-card.pi-card {
-      border-right-color: var(--purple);
+      border-inline-start-color: var(--purple);
     }
 
     .link-card.ext-card {
-      border-right-color: var(--green);
+      border-inline-start-color: var(--green);
     }
 
     .link-card.vid-card {
-      border-right-color: var(--yellow);
+      border-inline-start-color: var(--yellow);
     }
 
     .link-card h2 {
@@ -152,8 +182,7 @@
       background: var(--green);
       color: #ffffff;
     }
-
-    .btn-yellow {
+.btn-yellow {
       background: var(--yellow);
       color: #1a1a1a;
     }
@@ -180,50 +209,57 @@
 </head>
 <body>
   <div class="container">
-    <div style="text-align: center;">
-      <span class="top-badge">متجر رقمي متكامل Pi Ecosystem</span>
+    <div class="lang-bar" role="group" aria-label="Language switcher">
+      <button id="btn-ar" class="lang-btn active" type="button" onclick="setLanguage('ar')">العربية</button>
+      <button id="btn-en" class="lang-btn" type="button" onclick="setLanguage('en')">English</button>
+      <button id="btn-fr" class="lang-btn" type="button" onclick="setLanguage('fr')">Français</button>
     </div>
-<section class="hero">
-      <h1>Asmar 1972</h1>
-      <p>
+
+    <div style="text-align: center;">
+      <span id="topBadge" class="top-badge">متجر رقمي متكامل Pi Ecosystem</span>
+    </div>
+
+    <section class="hero">
+      <h1 id="heroTitle">Asmar 1972</h1>
+      <p id="heroDesc">
         متجر الكتب الإلكترونية وقصص الأطفال — تجربة رقمية متكاملة ضمن منظومة Pi ومفتوحة للجميع.
       </p>
     </section>
 
     <section class="links-grid">
       <div class="link-card pi-card">
-        <h2>الدخول من داخل منظومة الباي (Pi Browser)</h2>
-        <p>الرابط المخصص للتصفح والدفع داخل متصفح Pi Browser ضمن منظومة Pi Network.</p>
+        <h2 id="piTitle">الدخول من داخل منظومة الباي (Pi Browser)</h2>
+        <p id="piDesc">الرابط المخصص للتصفح والدفع داخل متصفح Pi Browser ضمن منظومة Pi Network.</p>
         <div class="link-url">https://asmar6097.pinet.com</div>
-        <a class="btn btn-purple" href="https://asmar6097.pinet.com" target="_blank" rel="noopener noreferrer">
+        <a id="piBtn" class="btn btn-purple" href="https://asmar6097.pinet.com" target="_blank" rel="noopener noreferrer">
           فتح المتجر داخل Pi Browser
         </a>
       </div>
 
       <div class="link-card ext-card">
-        <h2>الدخول للزوار من خارج متصفح Pi Browser</h2>
-        <p>الرابط المباشر للزوار والمستكشفين من أي متصفح خارجي عبر الإنترنت.</p>
+        <h2 id="extTitle">الدخول للزوار من خارج متصفح Pi Browser</h2>
+        <p id="extDesc">الرابط المباشر للزوار والمستكشفين من أي متصفح خارجي عبر الإنترنت.</p>
         <div class="link-url">https://asmar1972-mainnet.kahlaamer2022.workers.dev</div>
-        <a class="btn btn-green" href="https://asmar1972-mainnet.kahlaamer2022.workers.dev" target="_blank" rel="noopener noreferrer">
+        <a id="extBtn" class="btn btn-green" href="https://asmar1972-mainnet.kahlaamer2022.workers.dev" target="_blank" rel="noopener noreferrer">
           فتح المتجر للزوار الخارجيين
         </a>
       </div>
 
       <div class="link-card vid-card">
-        <h2>الفيديو التوضيحي للهاكاثون (Pi Next Hackathon)</h2>
-        <p>شاهد العرض التوضيحي للمتجر ومميزاته على يوتيوب.</p>
+        <h2 id="vidTitle">الفيديو التوضيحي للهاكاثون (Pi Next Hackathon)</h2>
+        <p id="vidDesc">شاهد العرض التوضيحي للمتجر ومميزاته على يوتيوب.</p>
         <div class="link-url">https://youtube.com/shorts/QCUuqEx_D88</div>
-        <a class="btn btn-yellow" href="https://youtube.com/shorts/QCUuqEx_D88" target="_blank" rel="noopener noreferrer">
+        <a id="vidBtn" class="btn btn-yellow" href="https://youtube.com/shorts/QCUuqEx_D88" target="_blank" rel="noopener noreferrer">
           مشاهدة الفيديو التوضيحي
         </a>
       </div>
     </section>
 
     <section class="actions-box">
-      <button class="btn btn-green" type="button" onclick="copyPromoText()">
+      <button id="copyBtn" class="btn btn-green" type="button" onclick="copyPromoText()">
         نسخ منشور الروابط للنشر
       </button>
-      <button class="btn btn-purple" type="button" onclick="sharePage()">
+      <button id="shareBtn" class="btn btn-purple" type="button" onclick="sharePage()">
         مشاركة الصفحة
       </button>
     </section>
@@ -232,12 +268,121 @@
   </div>
 
   <script>
-    const promoText = [
-      "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
-      "• داخل Pi Browser: https://asmar6097.pinet.com",
-      "• خارج Pi Browser: https://asmar1972-mainnet.kahlaamer2022.workers.dev",
-      "• الفيديو التوضيحي للهاكاثون: https://youtube.com/shorts/QCUuqEx_D88"
-    ].join("\n");
+    const translations = {
+      ar: {
+        dir: "rtl",
+        title: "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
+        topBadge: "متجر رقمي متكامل Pi Ecosystem",
+        heroTitle: "Asmar 1972",
+        heroDesc: "متجر الكتب الإلكترونية وقصص الأطفال — تجربة رقمية متكاملة ضمن منظومة Pi ومفتوحة للجميع.",
+        piTitle: "الدخول من داخل منظومة الباي (Pi Browser)",
+        piDesc: "الرابط المخصص للتصفح والدفع داخل متصفح Pi Browser ضمن منظومة Pi Network.",
+        piBtn: "فتح المتجر داخل Pi Browser",
+        extTitle: "الدخول للزوار من خارج متصفح Pi Browser",
+        extDesc: "الرابط المباشر للزوار والمستكشفين من أي متصفح خارجي عبر الإنترنت.",
+        extBtn: "فتح المتجر للزوار الخارجيين",
+vidTitle: "الفيديو التوضيحي للهاكاثون (Pi Next Hackathon)",
+        vidDesc: "شاهد العرض التوضيحي للمتجر ومميزاته على يوتيوب.",
+        vidBtn: "مشاهدة الفيديو التوضيحي",
+        copyBtn: "نسخ منشور الروابط للنشر",
+        shareBtn: "مشاركة الصفحة",
+        copiedMsg: "تم نسخ النص والروابط بنجاح!",
+        promoLines: [
+          "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
+          "• داخل Pi Browser: https://asmar6097.pinet.com",
+          "• خارج Pi Browser: https://asmar1972-mainnet.kahlaamer2022.workers.dev",
+          "• الفيديو التوضيحي للهاكاثون: https://youtube.com/shorts/QCUuqEx_D88"
+        ]
+      },
+      en: {
+        dir: "ltr",
+        title: "Asmar 1972 — Complete Pi Ecosystem Digital Store",
+        topBadge: "Complete Digital Store — Pi Ecosystem",
+        heroTitle: "Asmar 1972",
+        heroDesc: "E-Books and Children's Stories Store — A complete digital experience within the Pi Ecosystem, open to everyone.",
+        piTitle: "Access from inside Pi Browser",
+        piDesc: "Dedicated link for browsing and paying inside Pi Browser within the Pi Network ecosystem.",
+        piBtn: "Open Store in Pi Browser",
+        extTitle: "Access for Visitors outside Pi Browser",
+        extDesc: "Direct link for visitors and explorers from any external web browser.",
+        extBtn: "Open Store for External Visitors",
+        vidTitle: "Hackathon Demo Video (Pi Next Hackathon)",
+        vidDesc: "Watch the store demo and its features on YouTube.",
+        vidBtn: "Watch Demo Video",
+        copyBtn: "Copy Promo Post",
+        shareBtn: "Share Page",
+        copiedMsg: "Text and links copied successfully!",
+        promoLines: [
+          "Asmar 1972 — Complete Pi Ecosystem Digital Store",
+          "• Inside Pi Browser: https://asmar6097.pinet.com",
+          "• Outside Pi Browser: https://asmar1972-mainnet.kahlaamer2022.workers.dev",
+          "• Hackathon Demo Video: https://youtube.com/shorts/QCUuqEx_D88"
+        ]
+      },
+      fr: {
+        dir: "ltr",
+        title: "Asmar 1972 — Boutique Numérique Complète Pi Ecosystem",
+        topBadge: "Boutique Numérique Complète — Pi Ecosystem",
+        heroTitle: "Asmar 1972",
+        heroDesc: "Boutique d'E-books et d'Histoires pour Enfants — Une expérience numérique complète au sein de l'écosystème Pi, ouverte à tous.",
+        piTitle: "Accès depuis Pi Browser",
+        piDesc: "Lien dédié à la navigation et au paiement dans Pi Browser au sein de l'écosystème Pi Network.",
+        piBtn: "Ouvrir la boutique dans Pi Browser",
+        extTitle: "Accès pour les visiteurs hors Pi Browser",
+        extDesc: "Lien direct pour les visiteurs et explorateurs depuis tout navigateur web externe.",
+        extBtn: "Ouvrir la boutique (visiteurs externes)",
+        vidTitle: "Vidéo de présentation Hackathon (Pi Next Hackathon)",
+        vidDesc: "Découvrez la présentation de la boutique et ses fonctionnalités sur YouTube.",
+        vidBtn: "Voir la vidéo de présentation",
+        copyBtn: "Copier la publication des liens",
+        shareBtn: "Partager la page",
+        copiedMsg: "Texte et liens copiés avec succès !",
+        promoLines: [
+          "Asmar 1972 — Boutique Numérique Complète Pi Ecosystem",
+          "• Dans Pi Browser : https://asmar6097.pinet.com",
+          "• Hors Pi Browser : https://asmar1972-mainnet.kahlaamer2022.workers.dev",
+          "• Vidéo Hackathon : https://youtube.com/shorts/QCUuqEx_D88"
+        ]
+      }
+    };
+
+    let currentLang = "ar";
+
+    function setLanguage(lang) {
+      const t = translations[lang] || translations.ar;
+      currentLang = lang in translations ? lang : "ar";
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+
+      document.getElementById("topBadge").textContent = t.topBadge;
+document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("piTitle").textContent = t.piTitle;
+      document.getElementById("piDesc").textContent = t.piDesc;
+      document.getElementById("piBtn").textContent = t.piBtn;
+      document.getElementById("extTitle").textContent = t.extTitle;
+      document.getElementById("extDesc").textContent = t.extDesc;
+      document.getElementById("extBtn").textContent = t.extBtn;
+      document.getElementById("vidTitle").textContent = t.vidTitle;
+      document.getElementById("vidDesc").textContent = t.vidDesc;
+      document.getElementById("vidBtn").textContent = t.vidBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("shareBtn").textContent = t.shareBtn;
+
+      ["ar", "en", "fr"].forEach((code) => {
+        const btn = document.getElementById("btn-" + code);
+        if (btn) {
+          btn.classList.toggle("active", code === currentLang);
+        }
+      });
+    }
+
+    function getPromoText() {
+      const t = translations[currentLang] || translations.ar;
+      return t.promoLines.join("\n");
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -248,32 +393,36 @@
     }
 
     function copyPromoText() {
+      const text = getPromoText();
+      const msg = (translations[currentLang] || translations.ar).copiedMsg;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(promoText).then(() => {
-          showToast("تم نسخ النص والروابط بنجاح!");
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(msg);
         }).catch(() => {
-          fallbackCopy(promoText);
+          fallbackCopy(text, msg);
         });
       } else {
-        fallbackCopy(promoText);
+        fallbackCopy(text, msg);
       }
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg) {
       const ta = document.createElement("textarea");
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast("تم نسخ النص والروابط بنجاح!");
+      showToast(msg);
     }
 
     function sharePage() {
+      const t = translations[currentLang] || translations.ar;
+      const text = getPromoText();
       if (navigator.share) {
         navigator.share({
-          title: "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
-          text: promoText,
+          title: t.title,
+          text: text,
           url: window.location.href
         }).catch(() => {});
       } else {
