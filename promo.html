@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asmar 1972 — متجر رقمي متكامل Pi Ecosystem</title>
+  <style>
+    :root {
+      --purple: #5b21b6;
+      --purple-dark: #3b0764;
+      --green: #15803d;
+      --green-light: #22c55e;
+      --yellow: #eab308;
+      --yellow-light: #fef08a;
+      --bg: #f8f7fc;
+      --card: #ffffff;
+      --text: #1e1b4b;
+      --muted: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(160deg, #ede9fe 0%, var(--bg) 45%, #dcfce7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .top-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--purple);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 14px 35px rgba(91, 33, 182, 0.22);
+      border: 3px solid var(--yellow);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--yellow-light);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #f3e8ff;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .link-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.08);
+      border-right: 7px solid var(--purple);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card.pi-card {
+      border-right-color: var(--purple);
+    }
+
+    .link-card.ext-card {
+      border-right-color: var(--green);
+    }
+
+    .link-card.vid-card {
+      border-right-color: var(--yellow);
+    }
+
+    .link-card h2 {
+      font-size: 1.15rem;
+      color: var(--purple-dark);
+    }
+
+    .link-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .link-url {
+      font-size: 0.85rem;
+      direction: ltr;
+      text-align: left;
+      background: #f3f4f6;
+      padding: 8px 12px;
+      border-radius: 10px;
+      word-break: break-all;
+      color: #111827;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #1a1a1a;
+    }
+
+    .actions-box {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid var(--green-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .toast {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--green);
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="text-align: center;">
+      <span class="top-badge">متجر رقمي متكامل Pi Ecosystem</span>
+    </div>
+<section class="hero">
+      <h1>Asmar 1972</h1>
+      <p>
+        متجر الكتب الإلكترونية وقصص الأطفال — تجربة رقمية متكاملة ضمن منظومة Pi ومفتوحة للجميع.
+      </p>
+    </section>
+
+    <section class="links-grid">
+      <div class="link-card pi-card">
+        <h2>الدخول من داخل منظومة الباي (Pi Browser)</h2>
+        <p>الرابط المخصص للتصفح والدفع داخل متصفح Pi Browser ضمن منظومة Pi Network.</p>
+        <div class="link-url">https://asmar6097.pinet.com</div>
+        <a class="btn btn-purple" href="https://asmar6097.pinet.com" target="_blank" rel="noopener noreferrer">
+          فتح المتجر داخل Pi Browser
+        </a>
+      </div>
+
+      <div class="link-card ext-card">
+        <h2>الدخول للزوار من خارج متصفح Pi Browser</h2>
+        <p>الرابط المباشر للزوار والمستكشفين من أي متصفح خارجي عبر الإنترنت.</p>
+        <div class="link-url">https://asmar1972-mainnet.kahlaamer2022.workers.dev</div>
+        <a class="btn btn-green" href="https://asmar1972-mainnet.kahlaamer2022.workers.dev" target="_blank" rel="noopener noreferrer">
+          فتح المتجر للزوار الخارجيين
+        </a>
+      </div>
+
+      <div class="link-card vid-card">
+        <h2>الفيديو التوضيحي للهاكاثون (Pi Next Hackathon)</h2>
+        <p>شاهد العرض التوضيحي للمتجر ومميزاته على يوتيوب.</p>
+        <div class="link-url">https://youtube.com/shorts/QCUuqEx_D88</div>
+        <a class="btn btn-yellow" href="https://youtube.com/shorts/QCUuqEx_D88" target="_blank" rel="noopener noreferrer">
+          مشاهدة الفيديو التوضيحي
+        </a>
+      </div>
+    </section>
+
+    <section class="actions-box">
+      <button class="btn btn-green" type="button" onclick="copyPromoText()">
+        نسخ منشور الروابط للنشر
+      </button>
+      <button class="btn btn-purple" type="button" onclick="sharePage()">
+        مشاركة الصفحة
+      </button>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    const promoText = [
+      "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
+      "• داخل Pi Browser: https://asmar6097.pinet.com",
+      "• خارج Pi Browser: https://asmar1972-mainnet.kahlaamer2022.workers.dev",
+      "• الفيديو التوضيحي للهاكاثون: https://youtube.com/shorts/QCUuqEx_D88"
+    ].join("\n");
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      setTimeout(() => {
+        el.textContent = "";
+      }, 3000);
+    }
+
+    function copyPromoText() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promoText).then(() => {
+          showToast("تم نسخ النص والروابط بنجاح!");
+        }).catch(() => {
+          fallbackCopy(promoText);
+        });
+      } else {
+        fallbackCopy(promoText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("تم نسخ النص والروابط بنجاح!");
+    }
+
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: "Asmar 1972 — متجر رقمي متكامل Pi Ecosystem",
+          text: promoText,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        copyPromoText();
+      }
+    }
+  </script>
+</body>
+</html>
