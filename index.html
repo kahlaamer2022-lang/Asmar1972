@@ -737,9 +737,81 @@
       <button id="lang-en" class="lang-btn" type="button">English</button>
       <button id="lang-fr" class="lang-btn" type="button">Français</button>
     </div>
-<a href="/promo.html" style="display:inline-block; background:linear-gradient(135deg,#6a1b9a,#2e7d32); color:#ffd54f; font-weight:bold; text-decoration:none; padding:10px 18px; border-radius:10px; border:2px solid #ffd54f; margin:8px 0;">
-  ✨ الصفحة الإشهارية للمتجر
-</a>
+document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+      document.getElementById("piTitle").textContent = t.piTitle;
+      document.getElementById("piDesc").textContent = t.piDesc;
+      document.getElementById("piBtn").textContent = t.piBtn;
+      document.getElementById("extTitle").textContent = t.extTitle;
+      document.getElementById("extDesc").textContent = t.extDesc;
+      document.getElementById("extBtn").textContent = t.extBtn;
+      document.getElementById("vidTitle").textContent = t.vidTitle;
+      document.getElementById("vidDesc").textContent = t.vidDesc;
+      document.getElementById("vidBtn").textContent = t.vidBtn;
+      document.getElementById("copyBtn").textContent = t.copyBtn;
+      document.getElementById("shareBtn").textContent = t.shareBtn;
+
+      ["ar", "en", "fr"].forEach((code) => {
+        const btn = document.getElementById("btn-" + code);
+        if (btn) {
+          btn.classList.toggle("active", code === currentLang);
+        }
+      });
+    }
+
+    function getPromoText() {
+      const t = translations[currentLang] || translations.ar;
+      return t.promoLines.join("\n");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      setTimeout(() => {
+        el.textContent = "";
+      }, 3000);
+    }
+
+    function copyPromoText() {
+      const text = getPromoText();
+      const msg = (translations[currentLang] || translations.ar).copiedMsg;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(msg);
+        }).catch(() => {
+          fallbackCopy(text, msg);
+        });
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function sharePage() {
+      const t = translations[currentLang] || translations.ar;
+      const text = getPromoText();
+      if (navigator.share) {
+        navigator.share({
+          title: t.title,
+          text: text,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        copyPromoText();
+      }
+    }
+  </script>
+</body>
+</html>
     <div id="topDownloadBanner">
       <div id="bannerTitleText" class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
       <div id="bannerBookName"></div>
