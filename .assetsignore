@@ -1,0 +1,7 @@
+validation-key.txt
+worker.js
+wrangler.toml
+.gitignore
+.gitattributes
+.dev.vars
+.env

@@ -4,6 +4,8 @@ compatibility_date = "2026-11-01"
 
 [assets]
 directory = "."
+binding = "ASSETS"
+run_worker_first = ["/", "/index.html", "/privacy.html", "/terms.html", "/validation-key.txt", "/api/*"]
 
 [[kv_namespaces]]
 binding = "ORDERS_KV"
