@@ -837,12 +837,12 @@
 
   <script>
     (function () {
-       // رابط المنظومة المعتمد ورابط المشاركة الخارجية عبر المتصفحات الأخرى
-      var STORE_URL = "https://asmar6097.pinet.com";
-      var EXTERNAL_SHARE_URL = "https://asmar1972-mainnet.kahlaamer2022.workers.dev";
+      // رابط المتجر الثابت للنسخة التجريبية (Staging / Testnet)
+      var STORE_URL = "https://asmar1972.kahlaamer2022.workers.dev";
+      var PI_ECOSYSTEM_URL = "https://asmar6097.pinet.com";
       var PI_BACKEND_URL = (/^https?:\/\//i.test(window.location.origin || "") && window.location.origin !== "null")
         ? window.location.origin
-        : "https://asmar1972.kahlaamer2022.workers.dev";
+        : STORE_URL;
       var PI_BROWSER_DOWNLOAD_LINK = "https://minepi.com/pi-browser/";
       var SESSION_STORAGE_KEY = "asmar1972_pi_session_v1";
       var LANG_STORAGE_KEY = "asmar1972_lang_v1";
@@ -1329,7 +1329,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
       function copyCurrentStoreUrl(silent) {
         var t = pack();
-        var url = STORE_URL;
+        var url = PI_ECOSYSTEM_URL;
         copyTextWithFallback(
           url,
           function () {
@@ -1345,7 +1345,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       }
 
       function getShareStoreUrl() {
-        return isPiBrowser() ? STORE_URL : EXTERNAL_SHARE_URL;
+        return isPiBrowser() ? PI_ECOSYSTEM_URL : STORE_URL;
       }
 
       function openShareModal() {
