@@ -837,8 +837,9 @@
 
   <script>
     (function () {
-       // رابط المنظومة المعتمد لمشاركة المتجر ونسخ الرابط
+       // رابط المنظومة المعتمد ورابط المشاركة الخارجية عبر المتصفحات الأخرى
       var STORE_URL = "https://asmar6097.pinet.com";
+      var EXTERNAL_SHARE_URL = "https://asmar1972-mainnet.kahlaamer2022.workers.dev";
       var PI_BACKEND_URL = (/^https?:\/\//i.test(window.location.origin || "") && window.location.origin !== "null")
         ? window.location.origin
         : "https://asmar1972.kahlaamer2022.workers.dev";
@@ -1343,9 +1344,13 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         );
       }
 
+      function getShareStoreUrl() {
+        return isPiBrowser() ? STORE_URL : EXTERNAL_SHARE_URL;
+      }
+
       function openShareModal() {
         var t = pack();
-        var url = STORE_URL;
+        var url = getShareStoreUrl();
         var modal = document.getElementById("shareStoreModal");
         var input = document.getElementById("shareUrlInput");
         var feedback = document.getElementById("shareModalFeedback");
@@ -1369,7 +1374,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
       function triggerNativeShare() {
         var t = pack();
-        var url = STORE_URL;
+        var url = getShareStoreUrl();
         var feedback = document.getElementById("shareModalFeedback");
 
         if (isPiBrowser() && window.Pi && typeof Pi.openShareDialog === "function") {
@@ -1931,7 +1936,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (shareCopyBtn) {
           shareCopyBtn.addEventListener("click", function () {
             var t = pack();
-            var url = STORE_URL;
+            var url = getShareStoreUrl();
             var feedback = document.getElementById("shareModalFeedback");
             copyTextWithFallback(
               url,
