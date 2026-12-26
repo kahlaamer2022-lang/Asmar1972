@@ -1,42 +1,79 @@
-var __defProp = Object.defineProperty;
-var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+const BOOK_PRICES_PI = {
+  "book-1": 1,
+  "book-2": 1,
+  "book-3": 1.5,
+  "book-4": 1.5,
+  "book-5": 1,
+  "book-6": 1.5,
+  "book-7": 2,
+  "book-8": 2,
+  "book-9": 3
+};
 
-// worker.js
-var worker_default = {
+const CSP_HEADER = [
+  "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com",
+  "connect-src 'self' https://socialchain.app https://api.minepi.com https://asmar1972.kahlaamer2022.workers.dev"
+].join("; ");
+
+export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
     if (url.pathname === "/validation-key.txt") {
-      return new Response("b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9", {
+      const validationKey = typeof env.PI_VALIDATION_KEY === "string" ? env.PI_VALIDATION_KEY.trim() : "";
+      if (!validationKey) {
+        return new Response("Validation key not configured", {
+          status: 404,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "no-store"
+          }
+        });
+      }
+      return new Response(validationKey, {
         status: 200,
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store"
+        }
       });
     }
+
     if (request.method === "OPTIONS") {
       return new Response(null, {
         status: 204,
         headers: corsHeaders(request)
       });
     }
+
     if (url.pathname === "/api/pi/approve" || url.pathname === "/api/pi/complete") {
       if (request.method !== "POST") {
         return jsonResponse({ error: "Method not allowed" }, 405, request);
       }
+      let body;
       try {
-        const body = await request.json();
-        if (url.pathname === "/api/pi/approve") {
-          return await handleApprove(body, env, request);
-        }
-        if (url.pathname === "/api/pi/complete") {
-          return await handleComplete(body, env, request);
-        }
+        body = await request.json();
       } catch (err) {
         return jsonResponse(
-          { error: "Invalid JSON body", details: err.message },
+          { error: "Invalid JSON body", details: err && err.message ? err.message : "" },
           400,
           request
         );
       }
+      try {
+        if (url.pathname === "/api/pi/approve") {
+          return await handleApprove(body, env, request);
+        }
+        return await handleComplete(body, env, request);
+      } catch (err) {
+        return jsonResponse(
+          { error: err && err.message ? err.message : "Pi API request failed" },
+          502,
+          request
+        );
+      }
     }
+
     if (request.method === "GET" || request.method === "HEAD") {
       if (url.pathname === "/" && !env.ASSETS) {
         return jsonResponse(
@@ -49,33 +86,40 @@ var worker_default = {
           request
         );
       }
+
       if (env.ASSETS) {
         const assetRequest = new Request(url.toString(), {
-          method: "GET",
+          method: request.method,
           headers: request.headers
         });
         const assetResponse = await env.ASSETS.fetch(assetRequest);
         if (url.pathname === "/favicon.ico" && assetResponse.status === 404) {
           return new Response(null, { status: 204 });
         }
-        return assetResponse;
+        return withEmbedHeaders(assetResponse);
       }
-      if (url.pathname === "/") {
-        return jsonResponse(
-          {
-            ok: true,
-            service: "Asmar 1972 Pi Ecosystem Worker",
-            endpoints: ["/api/pi/approve", "/api/pi/complete"]
-          },
-          200,
-          request
-        );
-      }
+
       return jsonResponse({ error: "Not found" }, 404, request);
     }
+
     return jsonResponse({ error: "Method not allowed" }, 405, request);
   }
 };
+
+function withEmbedHeaders(response) {
+  const headers = new Headers(response.headers);
+  headers.delete("X-Frame-Options");
+  const contentType = (headers.get("Content-Type") || "").toLowerCase();
+  if (contentType.includes("text/html")) {
+    headers.set("Content-Security-Policy", CSP_HEADER);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 function corsHeaders(request) {
   const origin = request.headers.get("Origin") || "*";
   return {
@@ -85,7 +129,7 @@ function corsHeaders(request) {
     "Vary": "Origin"
   };
 }
-__name(corsHeaders, "corsHeaders");
+
 function jsonResponse(data, status, request) {
   return new Response(JSON.stringify(data), {
     status,
@@ -95,16 +139,45 @@ function jsonResponse(data, status, request) {
     }
   });
 }
-__name(jsonResponse, "jsonResponse");
+
 function piBaseUrl(env) {
   return env.PI_API_BASE_URL || "https://api.minepi.com";
 }
-__name(piBaseUrl, "piBaseUrl");
+
+function getPiApiKey(env) {
+  return (env.PI_NETWORK_API_KEY || env.PI_API_KEY || "").trim();
+}
+
+function validateBookAndAmount(bookId, paymentData) {
+  const metaBookId = paymentData && paymentData.metadata && paymentData.metadata.bookId
+    ? String(paymentData.metadata.bookId)
+    : null;
+  const requestedBookId = bookId ? String(bookId) : null;
+
+  if (requestedBookId && metaBookId && requestedBookId !== metaBookId) {
+    return { ok: false, error: "Book metadata mismatch" };
+  }
+
+  const resolvedBookId = requestedBookId || metaBookId;
+  if (!resolvedBookId || !Object.prototype.hasOwnProperty.call(BOOK_PRICES_PI, resolvedBookId)) {
+    return { ok: false, error: "Unknown or missing bookId" };
+  }
+
+  const expectedAmount = BOOK_PRICES_PI[resolvedBookId];
+  const actualAmount = Number(paymentData && paymentData.amount);
+  if (!Number.isFinite(actualAmount) || Math.abs(actualAmount - expectedAmount) >= 1e-9) {
+    return { ok: false, error: "Payment amount mismatch" };
+  }
+
+  return { ok: true, bookId: resolvedBookId, amount: actualAmount };
+}
+
 async function getPiPayment(paymentId, env) {
+  const apiKey = getPiApiKey(env);
   const res = await fetch(`${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}`, {
     method: "GET",
     headers: {
-      "Authorization": `Key ${env.PI_API_KEY}`,
+      "Authorization": `Key ${apiKey}`,
       "Content-Type": "application/json"
     }
   });
@@ -114,31 +187,39 @@ async function getPiPayment(paymentId, env) {
   }
   return await res.json();
 }
-__name(getPiPayment, "getPiPayment");
+
 async function saveOrderRecord(env, key, value) {
   if (env.ORDERS_KV && typeof env.ORDERS_KV.put === "function") {
     await env.ORDERS_KV.put(key, JSON.stringify(value));
   }
 }
-__name(saveOrderRecord, "saveOrderRecord");
+
 async function handleApprove(body, env, request) {
   const { paymentId, bookId } = body || {};
   if (!paymentId) {
     return jsonResponse({ error: "paymentId is required" }, 400, request);
   }
-  if (!env.PI_API_KEY) {
-    return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
+  const apiKey = getPiApiKey(env);
+  if (!apiKey) {
+    return jsonResponse({ error: "PI_NETWORK_API_KEY is missing" }, 500, request);
   }
+
   const paymentData = await getPiPayment(paymentId, env);
-  if (paymentData.cancelled) {
+  if (paymentData.cancelled || (paymentData.status && paymentData.status.cancelled)) {
     return jsonResponse({ error: "Payment cancelled" }, 400, request);
   }
+
+  const check = validateBookAndAmount(bookId, paymentData);
+  if (!check.ok) {
+    return jsonResponse({ error: check.error }, 400, request);
+  }
+
   const approveRes = await fetch(
     `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve`,
     {
       method: "POST",
       headers: {
-        "Authorization": `Key ${env.PI_API_KEY}`,
+        "Authorization": `Key ${apiKey}`,
         "Content-Type": "application/json"
       }
     }
@@ -151,34 +232,50 @@ async function handleApprove(body, env, request) {
       request
     );
   }
+
   await saveOrderRecord(env, `order:${paymentId}`, {
     paymentId,
-    bookId: bookId || null,
+    bookId: check.bookId,
+    amount: check.amount,
+    uid: paymentData.user_uid || null,
     status: "approved",
-    updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+    updatedAt: new Date().toISOString()
   });
-  return jsonResponse({ approved: true, paymentId, bookId: bookId || null }, 200, request);
+
+  return jsonResponse({ approved: true, paymentId, bookId: check.bookId }, 200, request);
 }
-__name(handleApprove, "handleApprove");
+
 async function handleComplete(body, env, request) {
   const { paymentId, txid, bookId } = body || {};
   if (!paymentId) {
     return jsonResponse({ error: "paymentId is required" }, 400, request);
   }
-  if (!env.PI_API_KEY) {
-    return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
+  const apiKey = getPiApiKey(env);
+  if (!apiKey) {
+    return jsonResponse({ error: "PI_NETWORK_API_KEY is missing" }, 500, request);
   }
+
   const paymentData = await getPiPayment(paymentId, env);
-  const finalTxid = txid || paymentData.transaction && paymentData.transaction.txid;
+  if (paymentData.cancelled || (paymentData.status && paymentData.status.cancelled)) {
+    return jsonResponse({ error: "Payment cancelled" }, 400, request);
+  }
+
+  const check = validateBookAndAmount(bookId, paymentData);
+  if (!check.ok) {
+    return jsonResponse({ error: check.error }, 400, request);
+  }
+
+  const finalTxid = txid || (paymentData.transaction && paymentData.transaction.txid);
   if (!finalTxid) {
     return jsonResponse({ error: "Missing txid" }, 400, request);
   }
+
   const completeRes = await fetch(
     `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/complete`,
     {
       method: "POST",
       headers: {
-        "Authorization": `Key ${env.PI_API_KEY}`,
+        "Authorization": `Key ${apiKey}`,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ txid: finalTxid })
@@ -192,21 +289,20 @@ async function handleComplete(body, env, request) {
       request
     );
   }
+
   await saveOrderRecord(env, `order:${paymentId}`, {
     paymentId,
     txid: finalTxid,
-    bookId: bookId || null,
+    bookId: check.bookId,
+    amount: check.amount,
+    uid: paymentData.user_uid || null,
     status: "completed",
-    completedAt: (/* @__PURE__ */ new Date()).toISOString()
+    completedAt: new Date().toISOString()
   });
+
   return jsonResponse(
-    { completed: true, paymentId, txid: finalTxid, bookId: bookId || null },
+    { completed: true, paymentId, txid: finalTxid, bookId: check.bookId },
     200,
     request
   );
 }
-__name(handleComplete, "handleComplete");
-export {
-  worker_default as default
-};
-//# sourceMappingURL=worker.js.map
