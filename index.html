@@ -761,9 +761,17 @@
     <div id="topDownloadBanner">
       <div id="bannerTitleText" class="banner-title">تم تأكيد الدفع بنجاح — ملفك جاهز للتحميل الآن</div>
       <div id="bannerBookName"></div>
-      <div class="banner-actions">
-        <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
-        <button id="bannerReturnBtn" class="banner-return-btn" type="button">العودة إلى المتجر</button>
+      <a id="bannerDownloadLink" class="banner-link" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
+    </div>
+
+    <div id="downloadCenterModal" class="pi-guide-modal" role="dialog" aria-modal="true" aria-labelledby="downloadModalBadgeText">
+      <div class="pi-guide-card">
+        <div id="downloadModalBadgeText" class="pi-guide-badge-frame">تم تأكيد الدفع بنجاح</div>
+        <div id="downloadModalBookName" class="share-modal-desc"></div>
+        <div class="pi-guide-actions">
+          <a id="downloadModalLink" class="pi-guide-go-btn" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
+          <button id="bannerReturnBtn" class="pi-guide-close-btn" type="button">العودة إلى المتجر</button>
+        </div>
       </div>
     </div>
 
@@ -902,6 +910,7 @@
           bannerPrefix: "الإصدار: ",
           bannerBtn: "تحميل ملف PDF الآن",
           bannerReturnBtn: "العودة إلى المتجر",
+          downloadModalBadge: "تم تأكيد الدفع بنجاح",
           successTitle: "تمت العملية بنجاح",
           successDefault: "تم تأكيد الدفع عبر Pi وتحميل ملف الإصدار بنجاح. نشكرك على ثقتك بمتجر Asmar 1972.",
           closeSuccess: "إغلاق الإشعار",
@@ -967,6 +976,7 @@
           bannerPrefix: "Edition: ",
           bannerBtn: "Download PDF Now",
           bannerReturnBtn: "Return to Store",
+          downloadModalBadge: "Payment Confirmed",
           successTitle: "Completed Successfully",
           successDefault: "Pi payment confirmed and edition file downloaded successfully. Thank you for trusting Asmar 1972.",
           closeSuccess: "Close Notice",
@@ -1032,6 +1042,7 @@
           bannerPrefix: "Edition : ",
           bannerBtn: "Telecharger le PDF maintenant",
           bannerReturnBtn: "Retour a la boutique",
+          downloadModalBadge: "Paiement confirme",
           successTitle: "Operation reussie",
           successDefault: "Paiement Pi confirme et fichier telecharge avec succes. Merci pour votre confiance envers Asmar 1972.",
           closeSuccess: "Fermer la notification",
@@ -1488,6 +1499,11 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         }
       }
 
+      function closeDownloadModal() {
+        var modal = document.getElementById("downloadCenterModal");
+        if (modal) modal.classList.remove("open");
+      }
+
       function completeReturnToStoreWithNotice() {
         if (!waitingForDownloadReturn || downloadConfirmShown) return;
         waitingForDownloadReturn = false;
@@ -1497,6 +1513,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
         var banner = document.getElementById("topDownloadBanner");
         if (banner) banner.classList.remove("active");
+        closeDownloadModal();
         closePiBrowserGuide();
         closeShareModal();
 
@@ -1517,9 +1534,14 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
       function handleBannerDownloadClick() {
         var linkEl = document.getElementById("bannerDownloadLink");
+        var modalLinkEl = document.getElementById("downloadModalLink");
         if (linkEl) {
           linkEl.setAttribute("target", "_blank");
           linkEl.setAttribute("rel", "noopener noreferrer");
+        }
+        if (modalLinkEl) {
+          modalLinkEl.setAttribute("target", "_blank");
+          modalLinkEl.setAttribute("rel", "noopener noreferrer");
         }
 
         clearDownloadTimers();
@@ -1638,6 +1660,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         } catch (_) {}
         var banner = document.getElementById("topDownloadBanner");
         if (banner) banner.classList.remove("active");
+        closeDownloadModal();
         closeSuccess();
         renderCategoryDrawer();
         updateCountBadge();
@@ -1683,12 +1706,19 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         var t = pack();
         lastOrderedBook = book;
         closeSuccess();
+        var downloadUrl = book.pdfUrl || book.url || "#";
         var banner = document.getElementById("topDownloadBanner");
         var nameEl = document.getElementById("bannerBookName");
         var linkEl = document.getElementById("bannerDownloadLink");
+        var modal = document.getElementById("downloadCenterModal");
+        var modalNameEl = document.getElementById("downloadModalBookName");
+        var modalLinkEl = document.getElementById("downloadModalLink");
         if (nameEl) nameEl.textContent = t.bannerPrefix + book.title;
-        if (linkEl) linkEl.href = book.pdfUrl || book.url || "#";
+        if (linkEl) linkEl.href = downloadUrl;
         if (banner) banner.classList.add("active");
+        if (modalNameEl) modalNameEl.textContent = t.bannerPrefix + book.title;
+        if (modalLinkEl) modalLinkEl.href = downloadUrl;
+        if (modal) modal.classList.add("open");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1993,6 +2023,8 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         setText("catalogHeadingText", t.catalogTitle);
         setText("bannerTitleText", t.bannerTitle);
         setText("bannerDownloadLink", t.bannerBtn);
+        setText("downloadModalBadgeText", t.downloadModalBadge);
+        setText("downloadModalLink", t.bannerBtn);
         setText("bannerReturnBtn", t.bannerReturnBtn);
         setText("successBoxTitleText", t.successTitle);
         setText("closeSuccessBtnText", t.closeSuccess);
@@ -2018,6 +2050,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
         if (lastOrderedBook) {
           setText("bannerBookName", t.bannerPrefix + lastOrderedBook.title);
+          setText("downloadModalBookName", t.bannerPrefix + lastOrderedBook.title);
           setText("completionSuccessDetails", successMsg(lastOrderedBook.title));
         } else {
           setText("completionSuccessDetails", t.successDefault);
@@ -2074,6 +2107,8 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         var clearBtn = document.getElementById("clearSessionBtnText");
         var closeSuccessBtn = document.getElementById("closeSuccessBtnText");
         var bannerDownloadLink = document.getElementById("bannerDownloadLink");
+        var downloadModal = document.getElementById("downloadCenterModal");
+        var downloadModalLink = document.getElementById("downloadModalLink");
         var bannerReturnBtn = document.getElementById("bannerReturnBtn");
         var guideCopyBtn = document.getElementById("piGuideCopyBtn");
         var guideCloseBtn = document.getElementById("piGuideCloseBtn");
@@ -2136,10 +2171,19 @@ enType: "Project Cost and Planning Tool - Digital PDF",
           if (e.key === "Escape") {
             closeShareModal();
             closePiBrowserGuide();
+            closeDownloadModal();
           }
         });
+        if (downloadModal) {
+          downloadModal.addEventListener("click", function (e) {
+            if (e.target === downloadModal) closeDownloadModal();
+          });
+        }
         if (bannerDownloadLink) {
           bannerDownloadLink.addEventListener("click", handleBannerDownloadClick);
+        }
+        if (downloadModalLink) {
+          downloadModalLink.addEventListener("click", handleBannerDownloadClick);
         }
         if (bannerReturnBtn) {
           bannerReturnBtn.addEventListener("click", handleBannerReturnClick);
