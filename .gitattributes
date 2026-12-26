@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep main's production Cloudflare Wrangler config protected during merges from test
+wrangler.toml merge=ours
+wrangler.jsonc merge=ours

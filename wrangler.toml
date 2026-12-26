@@ -1,6 +1,9 @@
-name = "asmar1972"
+name = "asmar1972-mainnet"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+
+[vars]
+PI_NETWORK = "mainnet"
 
 [assets]
 directory = "."
