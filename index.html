@@ -94,6 +94,11 @@
       display: block;
     }
 
+    body.download-modal-open #topDownloadBanner,
+    #topDownloadBanner.active:has(~ #downloadCenterModal.open) {
+      display: none !important;
+    }
+
     .banner-title {
       font-weight: 800;
       font-size: 1.02rem;
@@ -1410,7 +1415,14 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(sharePayload);
         if (tg) tg.href = "https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(t.shareTitle);
         if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-        if (modal) modal.classList.add("open");
+        if (modal) {
+          modal.classList.add("open");
+          if (document.body && document.body.classList) {
+            document.body.classList.add("download-modal-open");
+          }
+        } else if (document.body && document.body.classList) {
+          document.body.classList.remove("download-modal-open");
+        }
       }
 
       function closeShareModal() {
@@ -1447,7 +1459,14 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         var modal = document.getElementById("piBrowserGuideModal");
         copyCurrentStoreUrl(true);
         setStatus(t.guideStatusHint);
-        if (modal) modal.classList.add("open");
+        if (modal) {
+          modal.classList.add("open");
+          if (document.body && document.body.classList) {
+            document.body.classList.add("download-modal-open");
+          }
+        } else if (document.body && document.body.classList) {
+          document.body.classList.remove("download-modal-open");
+        }
       }
 
       function closePiBrowserGuide() {
@@ -1502,6 +1521,9 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       function closeDownloadModal() {
         var modal = document.getElementById("downloadCenterModal");
         if (modal) modal.classList.remove("open");
+        if (document.body && document.body.classList) {
+          document.body.classList.remove("download-modal-open");
+        }
       }
 
       function completeReturnToStoreWithNotice() {
@@ -1718,7 +1740,14 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (banner) banner.classList.add("active");
         if (modalNameEl) modalNameEl.textContent = t.bannerPrefix + book.title;
         if (modalLinkEl) modalLinkEl.href = downloadUrl;
-        if (modal) modal.classList.add("open");
+        if (modal) {
+          modal.classList.add("open");
+          if (document.body && document.body.classList) {
+            document.body.classList.add("download-modal-open");
+          }
+        } else if (document.body && document.body.classList) {
+          document.body.classList.remove("download-modal-open");
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
