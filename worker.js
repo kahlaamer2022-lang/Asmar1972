@@ -12,8 +12,7 @@ const BOOK_PRICES_PI = {
 
 const CSP_HEADER = [
   "frame-ancestors 'self' https://*.pinet.com https://*.minepi.com",
-  "connect-src 'self' https://socialchain.app https://api.minepi.com https://asmar1972-mainnet.kahlaamer2022.workers.dev"
-  "
+  "connect-src 'self' https://socialchain.app https://api.minepi.com https://asmar1972-mainnet.kahlaamer2022.workers.dev"  
 ].join("; ");
 
 export default {
