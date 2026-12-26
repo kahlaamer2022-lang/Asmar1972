@@ -5,3 +5,5 @@ wrangler.toml
 .gitattributes
 .dev.vars
 .env
+
+AGENTS.md
