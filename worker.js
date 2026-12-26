@@ -1,26 +1,12 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-var TESTNET_VALIDATION_KEY = "701dbef7bde68fb22821c5c55342a979a8ed0054b1a6b3851d00cd5017384795d6ba159926efaaec752ef8298b24fa58294dcc02812a3d0ebaae93d11268196d";
-
 // worker.js
 var worker_default = {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/validation-key.txt") {
-      if (env.PI_VALIDATION_KEY) {
-        return new Response(env.PI_VALIDATION_KEY, {
-          status: 200,
-          headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
-      }
-      if (env.ASSETS) {
-        return await env.ASSETS.fetch(new Request(url.toString(), {
-          method: "GET",
-          headers: request.headers
-        }));
-      }
-      return new Response(TESTNET_VALIDATION_KEY, {
+      return new Response("b496f128d113647d6474e0a9f1336023dacd8dd6a4bb15426b0e3cef482e9aa7a108dd4a47023828a2d6e76db74a2c832742053d3bc9778e7a6451809b543ca9", {
         status: 200,
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
@@ -143,28 +129,9 @@ async function handleApprove(body, env, request) {
   if (!env.PI_API_KEY) {
     return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
   }
-  let paymentData;
-  try {
-    paymentData = await getPiPayment(paymentId, env);
-  } catch (err) {
-    return jsonResponse(
-      { error: "Failed to verify payment with Pi API", details: err.message },
-      502,
-      request
-    );
-  }
-  if (paymentData.cancelled || (paymentData.status && paymentData.status.cancelled)) {
+  const paymentData = await getPiPayment(paymentId, env);
+  if (paymentData.cancelled) {
     return jsonResponse({ error: "Payment cancelled" }, 400, request);
-  }
-  if (paymentData.status && paymentData.status.developer_approved) {
-    await saveOrderRecord(env, `order:${paymentId}`, {
-      paymentId,
-      bookId: bookId || null,
-      network: env.PI_NETWORK || "testnet",
-      status: "approved",
-      updatedAt: (/* @__PURE__ */ new Date()).toISOString()
-    });
-    return jsonResponse({ approved: true, alreadyApproved: true, paymentId, bookId: bookId || null }, 200, request);
   }
   const approveRes = await fetch(
     `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve`,
@@ -187,7 +154,6 @@ async function handleApprove(body, env, request) {
   await saveOrderRecord(env, `order:${paymentId}`, {
     paymentId,
     bookId: bookId || null,
-    network: env.PI_NETWORK || "testnet",
     status: "approved",
     updatedAt: (/* @__PURE__ */ new Date()).toISOString()
   });
@@ -202,32 +168,8 @@ async function handleComplete(body, env, request) {
   if (!env.PI_API_KEY) {
     return jsonResponse({ error: "PI_API_KEY is missing" }, 500, request);
   }
-  let paymentData;
-  try {
-    paymentData = await getPiPayment(paymentId, env);
-  } catch (err) {
-    return jsonResponse(
-      { error: "Failed to verify payment with Pi API", details: err.message },
-      502,
-      request
-    );
-  }
+  const paymentData = await getPiPayment(paymentId, env);
   const finalTxid = txid || paymentData.transaction && paymentData.transaction.txid;
-  if (paymentData.status && paymentData.status.developer_completed) {
-    await saveOrderRecord(env, `order:${paymentId}`, {
-      paymentId,
-      txid: finalTxid || null,
-      bookId: bookId || null,
-      network: env.PI_NETWORK || "testnet",
-      status: "completed",
-      completedAt: (/* @__PURE__ */ new Date()).toISOString()
-    });
-    return jsonResponse(
-      { completed: true, alreadyCompleted: true, paymentId, txid: finalTxid || null, bookId: bookId || null },
-      200,
-      request
-    );
-  }
   if (!finalTxid) {
     return jsonResponse({ error: "Missing txid" }, 400, request);
   }
@@ -254,7 +196,6 @@ async function handleComplete(body, env, request) {
     paymentId,
     txid: finalTxid,
     bookId: bookId || null,
-    network: env.PI_NETWORK || "testnet",
     status: "completed",
     completedAt: (/* @__PURE__ */ new Date()).toISOString()
   });

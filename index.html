@@ -838,7 +838,8 @@
   <script>
     (function () {
       // رابط المتجر الثابت للمشاركة والنسخ — غيّر هذا الرابط فقط عند الانتقال من النسخة التجريبية إلى النسخة الرسمية
-      var STORE_URL = "https://asmar1972.kahlaamer2022.workers.dev";
+      var STORE_URL = "https://asmar1972-mainnet.kahlaamer2022.workers.dev";
+      var PI_ECOSYSTEM_URL = "https://asmar6097.pinet.com";
       var PI_BACKEND_URL = (/^https?:\/\//i.test(window.location.origin || "") && window.location.origin !== "null")
         ? window.location.origin
         : STORE_URL;
@@ -1328,7 +1329,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
       function copyCurrentStoreUrl(silent) {
         var t = pack();
-        var url = STORE_URL;
+        var url = PI_ECOSYSTEM_URL;
         copyTextWithFallback(
           url,
           function () {
@@ -1343,9 +1344,13 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         );
       }
 
+      function getShareStoreUrl() {
+        return isPiBrowser() ? PI_ECOSYSTEM_URL : STORE_URL;
+      }
+
       function openShareModal() {
         var t = pack();
-        var url = STORE_URL;
+        var url = getShareStoreUrl();
         var modal = document.getElementById("shareStoreModal");
         var input = document.getElementById("shareUrlInput");
         var feedback = document.getElementById("shareModalFeedback");
@@ -1369,7 +1374,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
 
       function triggerNativeShare() {
         var t = pack();
-        var url = STORE_URL;
+        var url = getShareStoreUrl();
         var feedback = document.getElementById("shareModalFeedback");
 
         if (isPiBrowser() && window.Pi && typeof Pi.openShareDialog === "function") {
@@ -1524,7 +1529,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (piSdkInitialized) return true;
         if (!window.Pi || typeof Pi.init !== "function") return false;
         try {
-          Pi.init({ version: "2.0", sandbox: true });
+          Pi.init({ version: "2.0", sandbox: false });
           piSdkInitialized = true;
           return true;
         } catch (_) {
@@ -1931,7 +1936,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (shareCopyBtn) {
           shareCopyBtn.addEventListener("click", function () {
             var t = pack();
-            var url = STORE_URL;
+            var url = getShareStoreUrl();
             var feedback = document.getElementById("shareModalFeedback");
             copyTextWithFallback(
               url,
