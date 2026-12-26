@@ -1755,7 +1755,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         if (piSdkInitialized) return true;
         if (!window.Pi || typeof Pi.init !== "function") return false;
         try {
-          Pi.init({ version: "2.0", sandbox: true });
+          Pi.init({ version: "2.0", sandbox: false });
           piSdkInitialized = true;
           return true;
         } catch (_) {
