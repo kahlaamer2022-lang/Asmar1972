@@ -66,8 +66,8 @@ export default {
         if (val) items.push(val);
       }
       items.sort((a, b) => {
-        const da = a.updatedAt  a.completedAt  "";
-        const db = b.updatedAt  b.completedAt  "";
+     const da = a.updatedAt ? a.updatedAt : (a.completedAt ? a.completedAt : "");
+const db = b.updatedAt ? b.updatedAt : (b.completedAt ? b.completedAt : "");
         return db.localeCompare(da);
       });
 
