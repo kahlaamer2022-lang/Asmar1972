@@ -183,7 +183,7 @@ function getPiApiKey(env) {
 
 function detectMode(body, paymentData) {
  const rawMode = (body && body.mode) ? body.mode : ((paymentData && paymentData.network) ? paymentData.network : "");
-  const s = String(raw).toLowerCase();
+ const s = String(rawMode).toLowerCase();
   if (s.includes("test")) return "test";
   if (s.includes("live") || s.includes("main")) return "live";
   return "test";
