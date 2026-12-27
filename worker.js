@@ -318,7 +318,7 @@ async function handleComplete(body, env, request) {
       request
     );
   }
-  await saveOrderRecord(env, order:${paymentId}, {
+  await saveOrderRecord(env, "order:" + paymentId, {
     paymentId,
     txid: finalTxid,
     bookId: check.bookId,
