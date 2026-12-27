@@ -178,7 +178,7 @@ function piBaseUrl(env) {
 }
 
 function getPiApiKey(env) {
-  return (env.PI_NETWORK_API_KEY  env.PI_API_KEY  "").trim();
+  return (env.PI_NETWORK_API_KEY ? env.PI_NETWORK_API_KEY : (env.PI_API_KEY ? env.PI_API_KEY : "")).trim();
 }
 
 function detectMode(body, paymentData) {
