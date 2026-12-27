@@ -212,7 +212,7 @@ async function getPiPayment(paymentId, env) {
   const res = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId), {
     method: "GET",
     headers: {
-      "Authorization": Key ${apiKey},
+     "Authorization": "Key " + apiKey,
       "Content-Type": "application/json"
     }
   });
