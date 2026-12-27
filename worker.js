@@ -269,7 +269,7 @@ const { paymentId, bookId } = body || {};
       request
     );
   }
-  await saveOrderRecord(env, order:${paymentId}, {
+ await saveOrderRecord(env, "order:" + paymentId, {
     paymentId,
     bookId: check.bookId,
     amount: check.amount,
