@@ -301,9 +301,7 @@ async function handleComplete(body, env, request) {
   if (!finalTxid) {
     return jsonResponse({ error: "Missing txid" }, 400, request);
   }
-  const completeRes = await fetch(
-    ${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/complete,
-    {
+ const completeRes = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId) + "/complete", {
       method: "POST",
       headers: {
         "Authorization": Key ${apiKey},
