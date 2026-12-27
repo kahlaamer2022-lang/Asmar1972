@@ -46,6 +46,41 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/admin/payments") {
+      if (request.method !== "GET") {
+        return jsonResponse({ error: "Method not allowed" }, 405, request);
+      }
+      const adminKey = typeof env.ADMIN_KEY === "string" ? env.ADMIN_KEY.trim() : "";
+      const providedKey = (url.searchParams.get("key") || "").trim();
+      if (!adminKey || providedKey !== adminKey) {
+        return jsonResponse({ error: "Unauthorized" }, 401, request);
+      }
+      if (!env.ORDERS_KV || typeof env.ORDERS_KV.list !== "function") {
+        return jsonResponse({ error: "ORDERS_KV is not bound" }, 500, request);
+      }
+
+      const list = await env.ORDERS_KV.list({ prefix: "order:" });
+      const items = [];
+      for (const k of list.keys) {
+        const val = await env.ORDERS_KV.get(k.name, "json");
+        if (val) items.push(val);
+      }
+      items.sort((a, b) => {
+        const da = a.updatedAt  a.completedAt  "";
+        const db = b.updatedAt  b.completedAt  "";
+        return db.localeCompare(da);
+      });
+
+      return new Response(JSON.stringify({ count: items.length, payments: items }, null, 2), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "no-store",
+          ...corsHeaders(request)
+        }
+      });
+    }
+
     if (url.pathname === "/api/pi/approve" || url.pathname === "/api/pi/complete") {
       if (request.method !== "POST") {
         return jsonResponse({ error: "Method not allowed" }, 405, request);
@@ -80,13 +115,12 @@ export default {
           {
             ok: true,
             service: "Asmar 1972 Pi Ecosystem Worker",
-            endpoints: ["/api/pi/approve", "/api/pi/complete"]
+            endpoints: ["/api/pi/approve", "/api/pi/complete", "/api/admin/payments"]
           },
           200,
           request
         );
-      }
-
+}
       if (env.ASSETS) {
         const assetRequest = new Request(url.toString(), {
           method: request.method,
@@ -98,7 +132,6 @@ export default {
         }
         return withEmbedHeaders(assetResponse);
       }
-
       return jsonResponse({ error: "Not found" }, 404, request);
     }
 
@@ -145,57 +178,67 @@ function piBaseUrl(env) {
 }
 
 function getPiApiKey(env) {
-  return (env.PI_NETWORK_API_KEY || env.PI_API_KEY || "").trim();
+  return (env.PI_NETWORK_API_KEY  env.PI_API_KEY  "").trim();
+}
+
+function detectMode(body, paymentData) {
+  const raw = (body && body.mode)  (paymentData && paymentData.network)  "";
+  const s = String(raw).toLowerCase();
+  if (s.includes("test")) return "test";
+  if (s.includes("live") || s.includes("main")) return "live";
+  return "test";
 }
 
 function validateBookAndAmount(bookId, paymentData) {
-  const metaBookId = paymentData && paymentData.metadata && paymentData.metadata.bookId
-    ? String(paymentData.metadata.bookId)
-    : null;
+  const metaBookId = paymentData && paymentData.metadata && paymentData.metadata.bookId ? String(paymentData.metadata.bookId) : null;
   const requestedBookId = bookId ? String(bookId) : null;
-
   if (requestedBookId && metaBookId && requestedBookId !== metaBookId) {
     return { ok: false, error: "Book metadata mismatch" };
   }
-
   const resolvedBookId = requestedBookId || metaBookId;
   if (!resolvedBookId || !Object.prototype.hasOwnProperty.call(BOOK_PRICES_PI, resolvedBookId)) {
     return { ok: false, error: "Unknown or missing bookId" };
   }
-
   const expectedAmount = BOOK_PRICES_PI[resolvedBookId];
   const actualAmount = Number(paymentData && paymentData.amount);
   if (!Number.isFinite(actualAmount) || Math.abs(actualAmount - expectedAmount) >= 1e-9) {
     return { ok: false, error: "Payment amount mismatch" };
   }
-
   return { ok: true, bookId: resolvedBookId, amount: actualAmount };
 }
 
 async function getPiPayment(paymentId, env) {
   const apiKey = getPiApiKey(env);
-  const res = await fetch(`${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}`, {
+  const res = await fetch(${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}, {
     method: "GET",
     headers: {
-      "Authorization": `Key ${apiKey}`,
+      "Authorization": Key ${apiKey},
       "Content-Type": "application/json"
     }
   });
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`Pi GET failed (${res.status}): ${text}`);
+    throw new Error(Pi GET failed (${res.status}): ${text});
   }
   return await res.json();
 }
 
 async function saveOrderRecord(env, key, value) {
   if (env.ORDERS_KV && typeof env.ORDERS_KV.put === "function") {
-    await env.ORDERS_KV.put(key, JSON.stringify(value));
+    const prev = (await env.ORDERS_KV.get(key, "json")) || {};
+    await env.ORDERS_KV.put(
+      key,
+      JSON.stringify({
+        ...prev,
+        ...value,
+        updatedAt: new Date().toISOString()
+      })
+    );
   }
 }
 
 async function handleApprove(body, env, request) {
-  const { paymentId, bookId } = body || {};
+const { paymentId, bookId } = body || {};
   if (!paymentId) {
     return jsonResponse({ error: "paymentId is required" }, 400, request);
   }
@@ -203,23 +246,20 @@ async function handleApprove(body, env, request) {
   if (!apiKey) {
     return jsonResponse({ error: "PI_NETWORK_API_KEY is missing" }, 500, request);
   }
-
   const paymentData = await getPiPayment(paymentId, env);
   if (paymentData.cancelled || (paymentData.status && paymentData.status.cancelled)) {
     return jsonResponse({ error: "Payment cancelled" }, 400, request);
   }
-
   const check = validateBookAndAmount(bookId, paymentData);
   if (!check.ok) {
     return jsonResponse({ error: check.error }, 400, request);
   }
-
   const approveRes = await fetch(
-    `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve`,
+    ${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve,
     {
       method: "POST",
       headers: {
-        "Authorization": `Key ${apiKey}`,
+        "Authorization": Key ${apiKey},
         "Content-Type": "application/json"
       }
     }
@@ -232,16 +272,14 @@ async function handleApprove(body, env, request) {
       request
     );
   }
-
-  await saveOrderRecord(env, `order:${paymentId}`, {
+  await saveOrderRecord(env, order:${paymentId}, {
     paymentId,
     bookId: check.bookId,
     amount: check.amount,
+    mode: detectMode(body, paymentData),
     uid: paymentData.user_uid || null,
-    status: "approved",
-    updatedAt: new Date().toISOString()
+    status: "approved"
   });
-
   return jsonResponse({ approved: true, paymentId, bookId: check.bookId }, 200, request);
 }
 
@@ -254,28 +292,24 @@ async function handleComplete(body, env, request) {
   if (!apiKey) {
     return jsonResponse({ error: "PI_NETWORK_API_KEY is missing" }, 500, request);
   }
-
   const paymentData = await getPiPayment(paymentId, env);
   if (paymentData.cancelled || (paymentData.status && paymentData.status.cancelled)) {
     return jsonResponse({ error: "Payment cancelled" }, 400, request);
   }
-
   const check = validateBookAndAmount(bookId, paymentData);
   if (!check.ok) {
     return jsonResponse({ error: check.error }, 400, request);
   }
-
   const finalTxid = txid || (paymentData.transaction && paymentData.transaction.txid);
   if (!finalTxid) {
     return jsonResponse({ error: "Missing txid" }, 400, request);
   }
-
   const completeRes = await fetch(
-    `${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/complete`,
+    ${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/complete,
     {
       method: "POST",
       headers: {
-        "Authorization": `Key ${apiKey}`,
+        "Authorization": Key ${apiKey},
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ txid: finalTxid })
@@ -289,17 +323,16 @@ async function handleComplete(body, env, request) {
       request
     );
   }
-
-  await saveOrderRecord(env, `order:${paymentId}`, {
+  await saveOrderRecord(env, order:${paymentId}, {
     paymentId,
     txid: finalTxid,
     bookId: check.bookId,
     amount: check.amount,
+    mode: detectMode(body, paymentData),
     uid: paymentData.user_uid || null,
     status: "completed",
     completedAt: new Date().toISOString()
   });
-
   return jsonResponse(
     { completed: true, paymentId, txid: finalTxid, bookId: check.bookId },
     200,
