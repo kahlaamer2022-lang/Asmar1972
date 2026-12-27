@@ -218,7 +218,7 @@ async function getPiPayment(paymentId, env) {
   });
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(Pi GET failed (${res.status}): ${text});
+ throw new Error("Pi GET failed (" + res.status + "): " + text);
   }
   return await res.json();
 }
