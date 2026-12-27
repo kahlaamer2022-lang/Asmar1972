@@ -255,8 +255,7 @@ const { paymentId, bookId } = body || {};
     return jsonResponse({ error: check.error }, 400, request);
   }
   const approveRes = await fetch(
-    ${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}/approve,
-    {
+  const res = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId) + "/approve", {
       method: "POST",
       headers: {
         "Authorization": Key ${apiKey},
