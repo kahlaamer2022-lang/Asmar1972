@@ -304,7 +304,7 @@ async function handleComplete(body, env, request) {
  const completeRes = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId) + "/complete", {
       method: "POST",
       headers: {
-        "Authorization": Key ${apiKey},
+       "Authorization": "Key " + apiKey,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ txid: finalTxid })
