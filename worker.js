@@ -254,15 +254,13 @@ const { paymentId, bookId } = body || {};
   if (!check.ok) {
     return jsonResponse({ error: check.error }, 400, request);
   }
-  const approveRes = await fetch(
-  const res = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId) + "/approve", {
-      method: "POST",
-      headers: {
-        "Authorization": Key ${apiKey},
-        "Content-Type": "application/json"
-      }
-    }
-  );
+  const approveRes = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId) + "/approve", {
+  method: "POST",
+  headers: {
+    "Authorization": "Key " + apiKey,
+    "Content-Type": "application/json"
+  }
+});
   const approveJson = await approveRes.json().catch(() => ({}));
   if (!approveRes.ok) {
     return jsonResponse(
