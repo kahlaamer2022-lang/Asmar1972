@@ -209,7 +209,7 @@ function validateBookAndAmount(bookId, paymentData) {
 
 async function getPiPayment(paymentId, env) {
   const apiKey = getPiApiKey(env);
-  const res = await fetch(${piBaseUrl(env)}/v2/payments/${encodeURIComponent(paymentId)}, {
+  const res = await fetch(piBaseUrl(env) + "/v2/payments/" + encodeURIComponent(paymentId), {
     method: "GET",
     headers: {
       "Authorization": Key ${apiKey},
