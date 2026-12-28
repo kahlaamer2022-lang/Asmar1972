@@ -1657,18 +1657,15 @@ var loginBtn = document.getElementById("manualLoginBtn");
         });
         window.addEventListener("focus", function () { if (waitingForDownloadReturn && pageLeftForDownload) completeReturnToStoreWithNotice(); });
         window.addEventListener("pageshow", function () { if (waitingForDownloadReturn && pageLeftForDownload) completeReturnToStoreWithNotice(); });
-
-        ensurePiSdkInit();
+ensurePiSdkInit();
         applyLang();
         restoreLastOrder();
       }
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-})();
-</script>
+    if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
 </body>
 </html>
