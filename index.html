@@ -1849,6 +1849,7 @@ if (book && book.id) {
             };
             try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
             setStatus();
+alert(currentSession.uid);
 if (currentSession.uid) {
   fetchUserPurchases(currentSession.uid);
 }
