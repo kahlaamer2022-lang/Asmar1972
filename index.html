@@ -1720,7 +1720,9 @@ function fetchUserPurchases(uid) {
       window.ASMAR_UNLOCKED_BOOKS = books;
       try {
         localStorage.setItem("asmar_unlocked_books", JSON.stringify(books));
+
       } catch (e) {}
+applyKvUnlockedBooks(books);
     })
     .catch(function () {});
 }
@@ -1849,9 +1851,23 @@ if (book && book.id) {
             };
             try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
             setStatus();
-alert(currentSession.uid);
+
 if (currentSession.uid) {
   fetchUserPurchases(currentSession.uid);
+function applyKvUnlockedBooks(books) {
+  if (!books) return;
+  if (!books.length) return;
+  var i = 0;
+  while (i < books.length) {
+    var bookId = String(books[i]);
+    var btn = document.querySelector('[data-book-id="' + bookId + '"]');
+    if (btn) {
+      btn.textContent = "تحميل / فتح";
+      btn.setAttribute("data-unlocked", "1");
+    }
+    i = i + 1;
+  }
+}
 }
           })
           .catch(function (err) {
