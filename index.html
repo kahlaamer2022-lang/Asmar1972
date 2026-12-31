@@ -1703,7 +1703,27 @@ enType: "Project Cost and Planning Tool - Digital PDF",
           }));
         } catch (_) {}
       }
-
+function fetchUserPurchases(uid) {
+  var cleanUid = uid ? String(uid).trim() : "";
+  if (!cleanUid) return;
+  fetch("/api/user/purchases?uid=" + encodeURIComponent(cleanUid), {
+    method: "GET",
+    cache: "no-store"
+  })
+    .then(function (res) {
+      if (!res.ok) return null;
+      return res.json();
+    })
+    .then(function (data) {
+      if (!data) return;
+      var books = Array.isArray(data.books) ? data.books : [];
+      window.ASMAR_UNLOCKED_BOOKS = books;
+      try {
+        localStorage.setItem("asmar_unlocked_books", JSON.stringify(books));
+      } catch (e) {}
+    })
+    .catch(function () {});
+}
       function restoreLastOrder() {
         try {
           var raw = localStorage.getItem(LAST_ORDER_STORAGE_KEY);
@@ -1727,6 +1747,12 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       function showBanner(book) {
         var t = pack();
         lastOrderedBook = book;
+if (book && book.id) {
+  window.ASMAR_UNLOCKED_BOOKS = Array.isArray(window.ASMAR_UNLOCKED_BOOKS) ? window.ASMAR_UNLOCKED_BOOKS : [];
+  if (window.ASMAR_UNLOCKED_BOOKS.indexOf(String(book.id)) === -1) {
+    window.ASMAR_UNLOCKED_BOOKS.push(String(book.id));
+  }
+}
         closeSuccess();
         var downloadUrl = book.pdfUrl || book.url || "#";
         var banner = document.getElementById("topDownloadBanner");
@@ -1823,6 +1849,9 @@ enType: "Project Cost and Planning Tool - Digital PDF",
             };
             try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
             setStatus();
+if (currentSession.uid) {
+  fetchUserPurchases(currentSession.uid);
+}
           })
           .catch(function (err) {
             clearTimeout(timer);
