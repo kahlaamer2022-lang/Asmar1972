@@ -1857,17 +1857,46 @@ if (currentSession.uid) {
 function applyKvUnlockedBooks(books) {
   if (!books) return;
   if (!books.length) return;
+  var cards = document.querySelectorAll(".book-card, .product-card, .card, article, div");
   var i = 0;
   while (i < books.length) {
     var bookId = String(books[i]);
+    var targetTitle = "";
+    if (typeof BOOKS !== "undefined" && BOOKS && BOOKS.length) {
+      var k = 0;
+      while (k < BOOKS.length) {
+        if (String(BOOKS[k].id) === bookId) {
+          targetTitle = String(BOOKS[k].title || "");
+          break;
+        }
+        k = k + 1;
+      }
+    }
     var btn = document.querySelector('[data-book-id="' + bookId + '"]');
+    if (!btn && targetTitle) {
+      var c = 0;
+      while (c < cards.length) {
+        var txt = cards[c].textContent || "";
+        if (txt.indexOf(targetTitle) !== -1) {
+          var candidateBtn = cards[c].querySelector("button");
+          if (candidateBtn) {
+            var btxt = candidateBtn.textContent || "";
+            if (btxt.indexOf("طلب") !== -1  btxt.indexOf("شراء") !== -1  btxt.indexOf("Buy") !== -1 || btxt.indexOf("Unlock") !== -1) {
+              btn = candidateBtn;
+              break;
+            }
+          }
+        }
+        c = c + 1;
+      }
+    }
     if (btn) {
       btn.textContent = "تحميل / فتح";
       btn.setAttribute("data-unlocked", "1");
+      btn.setAttribute("data-book-id", bookId);
     }
     i = i + 1;
   }
-}
 }
           })
           .catch(function (err) {
