@@ -1776,9 +1776,7 @@ if (book && book.id) {
         } else if (document.body && document.body.classList) {
           document.body.classList.remove("download-modal-open");
         }
-if (typeof setStatus === "function") {
-  setStatus("تم الدفع بنجاح - المنتج جاهز للتحميل");
-}
+var t = document.createElement("div"); t.textContent = "تم الدفع بنجاح"; t.style.cssText = "position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:999999;background:#16a34a;color:#fff;padding:12px 22px;border-radius:10px;font-weight:bold;"; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 5000);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
