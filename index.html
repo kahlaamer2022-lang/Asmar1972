@@ -2307,8 +2307,7 @@ function applyKvUnlockedBooks(books) {
         init();
       }
     })();
-  </script>
-<script>
+  </script><script>
 (function () {
   try {
     var raw = localStorage.getItem("asmar_pdf_done");
@@ -2320,43 +2319,10 @@ function applyKvUnlockedBooks(books) {
     if ((Date.now() - stamp) > 86400000) return;
     localStorage.removeItem("asmar_pdf_done");
 
-    var langMode = "ar";
-    var bodyText = document.body ? document.body.innerText : "";
-    if (bodyText.indexOf("Complete Digital Store") !== -1) {
-      langMode = "en";
-    }
-    if (bodyText.indexOf("Boutique") !== -1) {
-      langMode = "fr";
-    }
-    if (langMode === "ar") {
-      var htmlLang = document.documentElement.getAttribute("lang");
-      if (!htmlLang) htmlLang = localStorage.getItem("asmar_lang");
-      if (!htmlLang) htmlLang = localStorage.getItem("lang");
-      if (!htmlLang) htmlLang = navigator.language;
-      if (!htmlLang) htmlLang = "";
-      var low = String(htmlLang).toLowerCase();
-      if (low.indexOf("fr") === 0) langMode = "fr";
-      if (low.indexOf("en") === 0) langMode = "en";
-    }
-
-    var textMsg = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
-    var dirVal = "rtl";
-    if (langMode === "fr") {
-      textMsg = "Le fichier PDF du produit a ete telecharge avec succes";
-      dirVal = "ltr";
-    }
-    if (langMode === "en") {
-      textMsg = "The product PDF file has been downloaded successfully";
-      dirVal = "ltr";
-    }
-
     var notice = document.createElement("div");
-    notice.setAttribute("dir", dirVal);
     notice.style.cssText = "position:fixed;top:260px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:14px 20px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;max-width:92vw;text-align:center;";
 
     var msg = document.createElement("span");
-    msg.textContent = textMsg;
-
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.textContent = "×";
@@ -2367,9 +2333,50 @@ function applyKvUnlockedBooks(books) {
       }
     };
 
+    function detectLang() {
+      var bodyText = "";
+      if (document.body) {
+        if (document.body.innerText) bodyText = document.body.innerText;
+      }
+      if (bodyText.indexOf("Complete Digital Store") !== -1) return "en";
+      if (bodyText.indexOf("Share Store Link") !== -1) return "en";
+      if (bodyText.indexOf("Boutique") !== -1) return "fr";
+      if (bodyText.indexOf("Partager") !== -1) return "fr";
+
+      var langVal = document.documentElement.getAttribute("lang");
+      if (!langVal) langVal = localStorage.getItem("asmar_lang");
+      if (!langVal) langVal = localStorage.getItem("lang");
+      if (!langVal) langVal = navigator.language;
+      if (!langVal) langVal = "ar";
+      var low = String(langVal).toLowerCase();
+      if (low.indexOf("fr") === 0) return "fr";
+      if (low.indexOf("en") === 0) return "en";
+      return "ar";
+    }
+
+    function applyLang() {
+      var langMode = detectLang();
+      if (langMode === "en") {
+        notice.setAttribute("dir", "ltr");
+        msg.textContent = "The product PDF file has been downloaded successfully";
+        return;
+      }
+      if (langMode === "fr") {
+        notice.setAttribute("dir", "ltr");
+        msg.textContent = "Le fichier PDF du produit a ete telecharge avec succes";
+        return;
+      }
+      notice.setAttribute("dir", "rtl");
+      msg.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    }
+
+    applyLang();
     notice.appendChild(msg);
     notice.appendChild(closeBtn);
     document.body.appendChild(notice);
+
+    setTimeout(applyLang, 400);
+    setTimeout(applyLang, 1200);
     setTimeout(function () {
       if (notice) {
         if (notice.parentNode) notice.remove();
