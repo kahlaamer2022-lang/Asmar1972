@@ -2400,5 +2400,25 @@ function applyKvUnlockedBooks(books) {
   }, true);
 })();
 </script>
+<script>
+(function () {
+  try {
+    var nodes = document.querySelectorAll("div, p, span, small, strong");
+    var i = 0;
+    for (i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var txt = el.textContent;
+      if (txt) {
+        if (txt.indexOf("المستخدم المسجل يدوياً") !== -1) {
+          el.style.color = "#dc2626";
+        }
+        if (txt.indexOf("Signed in manually") !== -1) {
+          el.style.color = "#dc2626";
+        }
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
