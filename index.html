@@ -1776,6 +1776,9 @@ if (book && book.id) {
         } else if (document.body && document.body.classList) {
           document.body.classList.remove("download-modal-open");
         }
+if (typeof setStatus === "function") {
+  setStatus("تم الدفع بنجاح - المنتج جاهز للتحميل");
+}
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
