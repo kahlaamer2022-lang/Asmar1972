@@ -2308,12 +2308,15 @@ function applyKvUnlockedBooks(books) {
       }
     })();
   </script>
+<script>
 (function () {
   try {
     var raw = localStorage.getItem("asmar_pdf_done");
     if (!raw) return;
     var info = JSON.parse(raw);
-    if (!info  !info.t  (Date.now() - info.t) > 86400000) return;
+    var stamp = Number(info && info.t);
+    if (isNaN(stamp)) return;
+    if ((Date.now() - stamp) > 86400000) return;
     localStorage.removeItem("asmar_pdf_done");
     var notice = document.createElement("div");
     notice.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
@@ -2322,5 +2325,6 @@ function applyKvUnlockedBooks(books) {
     setTimeout(function () { if (notice && notice.parentNode) notice.remove(); }, 6000);
   } catch (e) {}
 })();
+</script>
 </body>
 </html>
