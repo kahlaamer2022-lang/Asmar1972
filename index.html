@@ -2307,7 +2307,8 @@ function applyKvUnlockedBooks(books) {
         init();
       }
     })();
-  </script><script>
+  </script>
+<script>
 (function () {
   try {
     var raw = localStorage.getItem("asmar_pdf_done");
@@ -2320,9 +2321,11 @@ function applyKvUnlockedBooks(books) {
     localStorage.removeItem("asmar_pdf_done");
 
     var notice = document.createElement("div");
-    notice.style.cssText = "position:fixed;top:260px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:14px 20px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;max-width:92vw;text-align:center;";
+    notice.style.cssText = "position:fixed;top:190px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:12px 16px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:space-between;gap:10px;width:94vw;max-width:520px;box-sizing:border-box;text-align:center;";
 
     var msg = document.createElement("span");
+    msg.style.cssText = "flex:1;font-size:14px;line-height:1.4;word-break:break-word;";
+
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.textContent = "×";
