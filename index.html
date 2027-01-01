@@ -2314,27 +2314,57 @@ function applyKvUnlockedBooks(books) {
     var raw = localStorage.getItem("asmar_pdf_done");
     if (!raw) return;
     var info = JSON.parse(raw);
-    var stamp = Number(info && info.t);
+    if (!info) return;
+    var stamp = Number(info.t);
     if (isNaN(stamp)) return;
     if ((Date.now() - stamp) > 86400000) return;
     localStorage.removeItem("asmar_pdf_done");
+
+    var langVal = document.documentElement.getAttribute("lang");
+    if (!langVal) langVal = localStorage.getItem("asmar_lang");
+    if (!langVal) langVal = localStorage.getItem("lang");
+    if (!langVal) langVal = navigator.language;
+    if (!langVal) langVal = "";
+    var langRaw = String(langVal).toLowerCase();
+
+    var textMsg = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    var dirVal = "rtl";
+    if (langRaw.indexOf("fr") === 0) {
+      textMsg = "Le fichier PDF du produit a ete telecharge avec succes";
+      dirVal = "ltr";
+    } else if (langRaw.indexOf("en") === 0) {
+      textMsg = "The product PDF file has been downloaded successfully";
+      dirVal = "ltr";
+    }
+
     var notice = document.createElement("div");
-    notice.style.cssText = "position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:14px 20px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;max-width:92vw;text-align:right;";
+    notice.setAttribute("dir", dirVal);
+    notice.style.cssText = "position:fixed;top:260px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:14px 20px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;max-width:92vw;text-align:center;";
+
     var msg = document.createElement("span");
-    msg.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    msg.textContent = textMsg;
+
     var closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.textContent = "×";
     closeBtn.style.cssText = "background:rgba(0,0,0,0.28);color:#fff;border:1px solid rgba(255,255,255,0.45);border-radius:8px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0;";
-    closeBtn.onclick = function () { if (notice && notice.parentNode) notice.remove(); };
+    closeBtn.onclick = function () {
+      if (notice) {
+        if (notice.parentNode) notice.remove();
+      }
+    };
+
     notice.appendChild(msg);
     notice.appendChild(closeBtn);
     document.body.appendChild(notice);
-    setTimeout(function () { if (notice && notice.parentNode) notice.remove(); }, 10000);
+    setTimeout(function () {
+      if (notice) {
+        if (notice.parentNode) notice.remove();
+      }
+    }, 10000);
   } catch (e) {}
 })();
-</script>
-<script>
+</script><script>
 (function () {
   document.addEventListener("click", function (event) {
     var target = event.target;
