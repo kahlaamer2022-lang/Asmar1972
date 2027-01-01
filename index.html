@@ -2326,5 +2326,17 @@ function applyKvUnlockedBooks(books) {
   } catch (e) {}
 })();
 </script>
+<script>
+(function () {
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest("#downloadModalLink") : null;
+    if (!link) return;
+    try {
+      localStorage.setItem("asmar_pdf_done", JSON.stringify({ t: Date.now() }));
+    } catch (e) {}
+  }, true);
+})();
+</script>
 </body>
 </html>
