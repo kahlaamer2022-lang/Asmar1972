@@ -2319,10 +2319,18 @@ function applyKvUnlockedBooks(books) {
     if ((Date.now() - stamp) > 86400000) return;
     localStorage.removeItem("asmar_pdf_done");
     var notice = document.createElement("div");
-    notice.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
-    notice.style.cssText = "position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#0f766e,#15803d);color:#fff;border:2px solid #facc15;padding:14px 24px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);text-align:center;";
+    notice.style.cssText = "position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:14px 20px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;max-width:92vw;text-align:right;";
+    var msg = document.createElement("span");
+    msg.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.textContent = "×";
+    closeBtn.style.cssText = "background:rgba(0,0,0,0.28);color:#fff;border:1px solid rgba(255,255,255,0.45);border-radius:8px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0;";
+    closeBtn.onclick = function () { if (notice && notice.parentNode) notice.remove(); };
+    notice.appendChild(msg);
+    notice.appendChild(closeBtn);
     document.body.appendChild(notice);
-    setTimeout(function () { if (notice && notice.parentNode) notice.remove(); }, 6000);
+    setTimeout(function () { if (notice && notice.parentNode) notice.remove(); }, 10000);
   } catch (e) {}
 })();
 </script>
