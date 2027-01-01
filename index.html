@@ -2403,18 +2403,41 @@ function applyKvUnlockedBooks(books) {
 <script>
 (function () {
   try {
-    var nodes = document.querySelectorAll("div, p, span, small, strong");
-    var i = 0;
-    for (i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      var txt = el.textContent;
-      if (txt) {
-        if (txt.indexOf("المستخدم المسجل يدوياً") !== -1) {
-          el.style.color = "#dc2626";
+    function paintManualUserRed() {
+      var nodes = document.querySelectorAll("div, p, span, small, strong, label");
+      var i = 0;
+      for (i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var txt = el.textContent;
+        if (txt) {
+          var hitAr = txt.indexOf("المستخدم المسجل يدوياً");
+          var hitEn = txt.indexOf("Signed in manually");
+          var hitFr = txt.indexOf("Connect");
+          if (hitAr !== -1) {
+            el.style.setProperty("color", "#dc2626", "important");
+          }
+          if (hitEn !== -1) {
+            el.style.setProperty("color", "#dc2626", "important");
+          }
+          if (hitFr !== -1) {
+            if (txt.indexOf("manuel") !== -1) {
+              el.style.setProperty("color", "#dc2626", "important");
+            }
+          }
         }
-        if (txt.indexOf("Signed in manually") !== -1) {
-          el.style.color = "#dc2626";
-        }
+      }
+    }
+
+    paintManualUserRed();
+    setTimeout(paintManualUserRed, 500);
+    setTimeout(paintManualUserRed, 1500);
+
+    if (typeof MutationObserver !== "undefined") {
+      if (document.body) {
+        var obs = new MutationObserver(function () {
+          paintManualUserRed();
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
       }
     }
   } catch (e) {}
