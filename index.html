@@ -1776,7 +1776,19 @@ if (book && book.id) {
         } else if (document.body && document.body.classList) {
           document.body.classList.remove("download-modal-open");
         }
-if (banner) { banner.innerHTML = "<strong>تم الدفع بنجاح</strong> — <a href='" + downloadUrl + "'>تنزيل ملف PDF</a> | <button type='button' onclick='this.closest(\"#topDownloadBanner\").classList.remove(\"active\")'>العودة إلى المتجر</button>"; }
+if (banner) {
+  var bookTitle = (book && book.title) ? book.title : "المنتج";
+  var bookId = (book && book.id) ? String(book.id) : bookTitle;
+  banner.innerHTML = "<strong>تم الدفع بنجاح</strong> — <a id='asmarPdfLink' href='" + downloadUrl + "' download style='color:#fff;text-decoration:underline;font-weight:bold;'>تنزيل ملف PDF</a>";
+  var pdfLink = document.getElementById("asmarPdfLink");
+  if (pdfLink) {
+    pdfLink.addEventListener("click", function () {
+      try {
+        localStorage.setItem("asmar_pdf_done", JSON.stringify({ id: bookId, title: bookTitle, t: Date.now() }));
+      } catch (e) {}
+    });
+  }
+}
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -2296,5 +2308,19 @@ function applyKvUnlockedBooks(books) {
       }
     })();
   </script>
+(function () {
+  try {
+    var raw = localStorage.getItem("asmar_pdf_done");
+    if (!raw) return;
+    var info = JSON.parse(raw);
+    if (!info  !info.t  (Date.now() - info.t) > 86400000) return;
+    localStorage.removeItem("asmar_pdf_done");
+    var notice = document.createElement("div");
+    notice.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    notice.style.cssText = "position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#0f766e,#15803d);color:#fff;border:2px solid #facc15;padding:14px 24px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);text-align:center;";
+    document.body.appendChild(notice);
+    setTimeout(function () { if (notice && notice.parentNode) notice.remove(); }, 6000);
+  } catch (e) {}
+})();
 </body>
 </html>
