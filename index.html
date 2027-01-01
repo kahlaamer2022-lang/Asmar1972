@@ -1853,19 +1853,18 @@ if (book && book.id) {
             setStatus();
 
 if (currentSession.uid) {
-  fetchUserPurchases(currentSession.uid);
-}
-});
-         
-          .catch(function (err) {
-            clearTimeout(timer);
-            piSdkAuthenticated = false;
-            var detail = "";
-            if (err) {
-              detail = err.message || err.code || (typeof err === "string" ? err : "");
-            }
-            setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
-          });
+        fetchUserPurchases(currentSession.uid);
+      }
+    })
+    .catch(function (err) {
+      clearTimeout(timer);
+      piSdkAuthenticated = false;
+      var detail = "";
+      if (err) {
+        detail = err.message ? err.message : (err.code ? err.code : (typeof err === "string" ? err : ""));
+      }
+      setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
+    });
 function applyKvUnlockedBooks(books) {
   if (!books) return;
   if (!books.length) return;
