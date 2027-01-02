@@ -775,7 +775,7 @@
         <div id="downloadModalBookName" class="share-modal-desc"></div>
         <div class="pi-guide-actions">
           <a id="downloadModalLink" class="pi-guide-go-btn" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف PDF الآن</a>
-          <button id="bannerReturnBtn" class="pi-guide-close-btn" type="button">العودة إلى المتجر</button>
+          
         </div>
       </div>
     </div>
@@ -873,7 +873,7 @@
 
   <script>
     (function () {
-      // رابط المتجر الثابت للمشاركة والنسخ — غيّر هذا الرابط فقط عند الانتقال من النسخة التجريبية إلى النسخة الرسمية
+      // رابط المتجر الثابت للنسخة الرسمية (Production / Mainnet)
       var STORE_URL = "https://asmar1972-mainnet.kahlaamer2022.workers.dev";
       var PI_ECOSYSTEM_URL = "https://asmar6097.pinet.com";
       var PI_BACKEND_URL = (/^https?:\/\//i.test(window.location.origin || "") && window.location.origin !== "null")
@@ -932,7 +932,7 @@
           timeout: "انتهت مهلة الاتصال، تأكد من فتح المتجر داخل Pi Browser ثم أعد المحاولة.",
           cancelled: "تم إلغاء تسجيل الدخول أو تعذر الاتصال.",
           loginRequired: "يرجى الضغط على زر تسجيل الدخول عبر Pi Network أولاً قبل إتمام الطلب.",
-          payStarting: "جاري فتح نافذة الدفع عبر Pi Testnet...",
+          payStarting: "جاري فتح نافذة الدفع عبر Pi Mainnet...",
           payApproving: "جاري اعتماد الدفع من الخادم...",
           payCompleting: "جاري تأكيد وإتمام الدفع...",
           paySuccessStatus: "تم تأكيد الدفع بنجاح! يمكنك تحميل الملف من الإشعار في الأعلى.",
@@ -998,7 +998,7 @@
           timeout: "Connection timed out. Please open the store inside Pi Browser and try again.",
           cancelled: "Sign-in cancelled or connection failed.",
           loginRequired: "Please tap the Sign in via Pi Network button first before placing an order.",
-          payStarting: "Opening Pi Testnet payment window...",
+          payStarting: "Opening Pi Mainnet payment window...",
           payApproving: "Approving payment on server...",
           payCompleting: "Confirming and completing payment...",
           paySuccessStatus: "Payment confirmed! You can download your file from the top banner.",
@@ -1064,7 +1064,7 @@
           timeout: "Delai depasse. Ouvrez la boutique dans Pi Browser puis reessayez.",
           cancelled: "Connexion annulee ou echec de connexion.",
           loginRequired: "Veuillez appuyer sur le bouton Connexion via Pi Network avant de commander.",
-          payStarting: "Ouverture de la fenetre de paiement Pi Testnet...",
+          payStarting: "Ouverture de la fenetre de paiement Pi Mainnet...",
           payApproving: "Approbation du paiement sur le serveur...",
           payCompleting: "Confirmation et finalisation du paiement...",
           paySuccessStatus: "Paiement confirme ! Vous pouvez telecharger le fichier depuis la banniere en haut.",
@@ -1703,7 +1703,29 @@ enType: "Project Cost and Planning Tool - Digital PDF",
           }));
         } catch (_) {}
       }
+function fetchUserPurchases(uid) {
+  var cleanUid = uid ? String(uid).trim() : "";
+  if (!cleanUid) return;
+  fetch("/api/user/purchases?uid=" + encodeURIComponent(cleanUid), {
+    method: "GET",
+    cache: "no-store"
+  })
+    .then(function (res) {
+      if (!res.ok) return null;
+      return res.json();
+    })
+    .then(function (data) {
+      if (!data) return;
+      var books = Array.isArray(data.books) ? data.books : [];
+      window.ASMAR_UNLOCKED_BOOKS = books;
+      try {
+        localStorage.setItem("asmar_unlocked_books", JSON.stringify(books));
 
+      } catch (e) {}
+applyKvUnlockedBooks(books);
+    })
+    .catch(function () {});
+}
       function restoreLastOrder() {
         try {
           var raw = localStorage.getItem(LAST_ORDER_STORAGE_KEY);
@@ -1727,6 +1749,12 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       function showBanner(book) {
         var t = pack();
         lastOrderedBook = book;
+if (book && book.id) {
+  window.ASMAR_UNLOCKED_BOOKS = Array.isArray(window.ASMAR_UNLOCKED_BOOKS) ? window.ASMAR_UNLOCKED_BOOKS : [];
+  if (window.ASMAR_UNLOCKED_BOOKS.indexOf(String(book.id)) === -1) {
+    window.ASMAR_UNLOCKED_BOOKS.push(String(book.id));
+  }
+}
         closeSuccess();
         var downloadUrl = book.pdfUrl || book.url || "#";
         var banner = document.getElementById("topDownloadBanner");
@@ -1748,6 +1776,19 @@ enType: "Project Cost and Planning Tool - Digital PDF",
         } else if (document.body && document.body.classList) {
           document.body.classList.remove("download-modal-open");
         }
+if (banner) {
+  var bookTitle = (book && book.title) ? book.title : "المنتج";
+  var bookId = (book && book.id) ? String(book.id) : bookTitle;
+  banner.innerHTML = "<strong>تم الدفع بنجاح</strong> — <a id='asmarPdfLink' href='" + downloadUrl + "' download style='color:#fff;text-decoration:underline;font-weight:bold;'>تنزيل ملف PDF</a>";
+  var pdfLink = document.getElementById("asmarPdfLink");
+  if (pdfLink) {
+    pdfLink.addEventListener("click", function () {
+      try {
+        localStorage.setItem("asmar_pdf_done", JSON.stringify({ id: bookId, title: bookTitle, t: Date.now() }));
+      } catch (e) {}
+    });
+  }
+}
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1823,16 +1864,34 @@ enType: "Project Cost and Planning Tool - Digital PDF",
             };
             try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentSession)); } catch (_) {}
             setStatus();
-          })
-          .catch(function (err) {
-            clearTimeout(timer);
-            piSdkAuthenticated = false;
-            var detail = "";
-            if (err) {
-              detail = err.message || err.code || (typeof err === "string" ? err : "");
-            }
-            setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
-          });
+
+if (currentSession.uid) {
+        fetchUserPurchases(currentSession.uid);
+      }
+    })
+    .catch(function (err) {
+      clearTimeout(timer);
+      piSdkAuthenticated = false;
+      var detail = "";
+      if (err) {
+        detail = err.message ? err.message : (err.code ? err.code : (typeof err === "string" ? err : ""));
+      }
+      setStatus(t.cancelled + (detail ? " (" + detail + ")" : ""));
+    });
+function applyKvUnlockedBooks(books) {
+  if (!books) return;
+  if (!books.length) return;
+  var i = 0;
+  while (i < books.length) {
+    var bookId = String(books[i]);
+    var btn = document.querySelector('[data-book-id="' + bookId + '"]');
+    if (btn) {
+      btn.textContent = "تحميل / فتح";
+      btn.setAttribute("data-unlocked", "1");
+    }
+    i = i + 1;
+  }
+}
       }
 
       function orderBook(book) {
@@ -1899,6 +1958,7 @@ enType: "Project Cost and Planning Tool - Digital PDF",
                     setStatus(t.paySuccessStatus);
                     saveLastOrder(book);
                     showBanner(book);
+
                     return data;
                   })
                   .catch(function (err) {
@@ -2248,5 +2308,140 @@ enType: "Project Cost and Planning Tool - Digital PDF",
       }
     })();
   </script>
+<script>
+(function () {
+  try {
+    var raw = localStorage.getItem("asmar_pdf_done");
+    if (!raw) return;
+    var info = JSON.parse(raw);
+    if (!info) return;
+    var stamp = Number(info.t);
+    if (isNaN(stamp)) return;
+    if ((Date.now() - stamp) > 86400000) return;
+    localStorage.removeItem("asmar_pdf_done");
+
+    var notice = document.createElement("div");
+    notice.style.cssText = "position:fixed;top:190px;left:50%;transform:translateX(-50%);z-index:2147483647;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border:2px solid #facc15;padding:12px 16px;border-radius:14px;font-weight:bold;box-shadow:0 10px 25px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:space-between;gap:10px;width:94vw;max-width:520px;box-sizing:border-box;text-align:center;";
+
+    var msg = document.createElement("span");
+    msg.style.cssText = "flex:1;font-size:14px;line-height:1.4;word-break:break-word;";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.textContent = "×";
+    closeBtn.style.cssText = "background:rgba(0,0,0,0.28);color:#fff;border:1px solid rgba(255,255,255,0.45);border-radius:8px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0;";
+    closeBtn.onclick = function () {
+      if (notice) {
+        if (notice.parentNode) notice.remove();
+      }
+    };
+
+    function detectLang() {
+      var bodyText = "";
+      if (document.body) {
+        if (document.body.innerText) bodyText = document.body.innerText;
+      }
+      if (bodyText.indexOf("Complete Digital Store") !== -1) return "en";
+      if (bodyText.indexOf("Share Store Link") !== -1) return "en";
+      if (bodyText.indexOf("Boutique") !== -1) return "fr";
+      if (bodyText.indexOf("Partager") !== -1) return "fr";
+
+      var langVal = document.documentElement.getAttribute("lang");
+      if (!langVal) langVal = localStorage.getItem("asmar_lang");
+      if (!langVal) langVal = localStorage.getItem("lang");
+      if (!langVal) langVal = navigator.language;
+      if (!langVal) langVal = "ar";
+      var low = String(langVal).toLowerCase();
+      if (low.indexOf("fr") === 0) return "fr";
+      if (low.indexOf("en") === 0) return "en";
+      return "ar";
+    }
+
+    function applyLang() {
+      var langMode = detectLang();
+      if (langMode === "en") {
+        notice.setAttribute("dir", "ltr");
+        msg.textContent = "The product PDF file has been downloaded successfully";
+        return;
+      }
+      if (langMode === "fr") {
+        notice.setAttribute("dir", "ltr");
+        msg.textContent = "Le fichier PDF du produit a ete telecharge avec succes";
+        return;
+      }
+      notice.setAttribute("dir", "rtl");
+      msg.textContent = "اكتمل تنزيل ملف ال PDF للمنتج بنجاح";
+    }
+
+    applyLang();
+    notice.appendChild(msg);
+    notice.appendChild(closeBtn);
+    document.body.appendChild(notice);
+
+    setTimeout(applyLang, 400);
+    setTimeout(applyLang, 1200);
+    setTimeout(function () {
+      if (notice) {
+        if (notice.parentNode) notice.remove();
+      }
+    }, 10000);
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest("#downloadModalLink") : null;
+    if (!link) return;
+    try {
+      localStorage.setItem("asmar_pdf_done", JSON.stringify({ t: Date.now() }));
+    } catch (e) {}
+  }, true);
+})();
+</script>
+<script>
+(function () {
+  try {
+    function paintManualUserRed() {
+      var nodes = document.querySelectorAll("div, p, span, small, strong, label");
+      var i = 0;
+      for (i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var txt = el.textContent;
+        if (txt) {
+          var hitAr = txt.indexOf("المستخدم المسجل يدوياً");
+          var hitEn = txt.indexOf("Signed in manually");
+          var hitFr = txt.indexOf("Connect");
+          if (hitAr !== -1) {
+            el.style.setProperty("color", "#dc2626", "important");
+          }
+          if (hitEn !== -1) {
+            el.style.setProperty("color", "#dc2626", "important");
+          }
+          if (hitFr !== -1) {
+            if (txt.indexOf("manuel") !== -1) {
+              el.style.setProperty("color", "#dc2626", "important");
+            }
+          }
+        }
+      }
+    }
+
+    paintManualUserRed();
+    setTimeout(paintManualUserRed, 500);
+    setTimeout(paintManualUserRed, 1500);
+
+    if (typeof MutationObserver !== "undefined") {
+      if (document.body) {
+        var obs = new MutationObserver(function () {
+          paintManualUserRed();
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
